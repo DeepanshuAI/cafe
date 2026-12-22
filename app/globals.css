@@ -1,0 +1,307 @@
+@import "tailwindcss";
+
+@theme inline {
+  /* Core Brand Palette */
+  --color-espresso: #241a16;
+  --color-espresso-deep: #1a120f;
+  --color-espresso-soft: #312520;
+  --color-cream: #f5efe5;
+  --color-cream-muted: #ebe2d4;
+  --color-cream-line: #d9cec0;
+  --color-caramel: #ba7753;
+  --color-caramel-dark: #8e4f2f;
+  --color-sage: #838675;
+  --color-sage-dark: #55584a;
+  --color-taupe: #b8a99a;
+  --color-taupe-dark: #6b5e52;
+  --color-charcoal: #292724;
+  --color-charcoal-line: #3e3832;
+
+  /* Fonts injected by next/font/google */
+  --font-display: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+  --font-sans: var(--font-manrope), "Manrope", system-ui, -apple-system, sans-serif;
+}
+
+:root {
+  color-scheme: light;
+  --surface-espresso: #241a16;
+  --surface-charcoal: #292724;
+  --surface-cream: #f5efe5;
+  --ink-espresso: #241a16;
+  --ink-cream: #f5efe5;
+  --accent-caramel: #ba7753;
+  --accent-caramel-accessible: #8e4f2f;
+  --accent-sage: #838675;
+  --accent-sage-accessible: #55584a;
+  --rule-light: rgba(36, 26, 22, 0.14);
+  --rule-dark: rgba(245, 239, 229, 0.16);
+
+  /* Editorial Fluid Type Scale */
+  --type-hero: clamp(2.35rem, 1.35rem + 5.2vw, 6.9rem);
+  --type-display: clamp(2.4rem, 1.45rem + 3.9vw, 5.25rem);
+  --type-h2: clamp(2.05rem, 1.4rem + 2.6vw, 3.85rem);
+  --type-h3: clamp(1.45rem, 1.2rem + 1vw, 2.05rem);
+  --type-body: clamp(1rem, 0.96rem + 0.16vw, 1.09rem);
+  --type-small: 0.875rem;
+  --type-label: 0.72rem;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--surface-espresso);
+  overflow-x: clip;
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: var(--type-body);
+  line-height: 1.65;
+  color: var(--ink-espresso);
+  background-color: var(--surface-cream);
+  overflow-x: clip;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  text-wrap: balance;
+}
+
+/* Custom accessible selection */
+::selection {
+  background-color: #ba7753;
+  color: #f5efe5;
+}
+
+/* Clear, unmistakable WCAG 2.2 AA focus rings */
+:focus-visible {
+  outline: 2px solid #ba7753;
+  outline-offset: 3px;
+}
+
+.dark-section :focus-visible {
+  outline-color: #f5efe5;
+}
+
+/* Subtle warm matte vignette used sparingly on dark editorial chapters (zero raster filter cost) */
+.film-grain {
+  position: relative;
+}
+
+.film-grain::after {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    radial-gradient(ellipse 80% 55% at 50% 0%, rgba(186, 119, 83, 0.055), transparent 70%),
+    radial-gradient(ellipse 70% 50% at 50% 100%, rgba(16, 10, 8, 0.35), transparent 75%);
+}
+
+/* Lightweight GPU-composited entrance animations */
+@keyframes eoFadeUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 16px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes eoLineReveal {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 105%, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes eoHeroScale {
+  from {
+    transform: scale(1.06);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+@keyframes eoFloatSlow {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -5px, 0);
+  }
+}
+
+.eo-hero-scale {
+  animation: eoHeroScale 1.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.eo-line-1 {
+  animation: eoLineReveal 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.04s both;
+}
+
+.eo-line-2 {
+  animation: eoLineReveal 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.14s both;
+}
+
+.eo-fade-up {
+  animation: eoFadeUp 0.72s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.eo-float-slow {
+  animation: eoFloatSlow 4.5s ease-in-out infinite;
+}
+
+/* Scroll reveal states */
+.eo-reveal {
+  opacity: 0;
+  transform: translate3d(0, 20px, 0);
+  transition: opacity 0.68s cubic-bezier(0.22, 1, 0.36, 1), transform 0.68s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.eo-reveal.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.eo-curtain {
+  overflow: hidden;
+  contain: layout paint;
+  clip-path: inset(6% 0% 0% 0%);
+  opacity: 0.9;
+  transition: clip-path 0.85s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.65s ease;
+}
+
+.eo-curtain > * {
+  transform: scale(1.055);
+  transition: transform 1.05s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.eo-curtain.is-visible {
+  clip-path: inset(0% 0% 0% 0%);
+  opacity: 1;
+}
+
+.eo-curtain.is-visible > * {
+  transform: scale(1);
+}
+
+/* Editorial hairline divider */
+.hairline-light {
+  border-color: var(--rule-light);
+}
+
+.hairline-dark {
+  border-color: var(--rule-dark);
+}
+
+/* Typography utilities */
+.editorial-label {
+  font-family: var(--font-sans);
+  font-size: var(--type-label);
+  line-height: 1.4;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+
+.font-display-serif {
+  font-family: var(--font-display);
+}
+
+/* Custom refined underline reveal */
+.editorial-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.editorial-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -3px;
+  height: 1px;
+  background-color: currentColor;
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.editorial-link:hover::after,
+.editorial-link:focus-visible::after {
+  transform: scaleX(1);
+  transform-origin: left center;
+}
+
+/* Respect prefers-reduced-motion globally */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Hide scrollbars cleanly where custom horizontal scrolling is used */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Print stylesheet for /menu */
+@media print {
+  header,
+  footer,
+  .no-print,
+  .film-grain::after {
+    display: none !important;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #111111 !important;
+    font-size: 10.5pt !important;
+  }
+
+  main {
+    padding-top: 0 !important;
+  }
+
+  a {
+    color: inherit !important;
+    text-decoration: none !important;
+  }
+
+  .print-break-inside-avoid {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}
