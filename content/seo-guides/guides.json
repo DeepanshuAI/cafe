@@ -1,0 +1,152 @@
+[
+  {
+    "id": "haryana-overview",
+    "regionSlug": "haryana",
+    "slug": "cafe-culture-guide",
+    "urlPath": "/cafe-guides/haryana/cafe-culture-guide",
+    "title": "Haryana Café Culture Guide: From Highway Stops to Neighbourhood Roasters",
+    "metaDescription": "Editorial blueprint covering café discovery across Haryana's 23 districts — pending verified café listings, hours, and original photography before publication.",
+    "targetKeyword": "Best cafes in Haryana",
+    "secondaryKeywords": ["Cafes in Haryana", "Coffee shops in Haryana", "Best breakfast cafes in Haryana"],
+    "searchIntent": "Regional editorial discovery",
+    "city": "Multiple",
+    "district": "All 23 Districts",
+    "state": "Haryana",
+    "regionScope": "haryana",
+    "editorialSummary": "An evolving regional guide separating urban specialty coffee hubs (Gurugram, Faridabad, Panchkula), highway stopovers (Sonipat/Murthal, Karnal, Ambala), and university/local towns.",
+    "sections": [
+      {
+        "heading": "How Haryana's café landscape differs by corridor",
+        "body": "Replace this draft note with original reporting comparing NCR specialty coffee hubs, NH-44 travel stops, and regional town coffee culture. Verify every address, hour, and price before flipping status to published."
+      }
+    ],
+    "verifiedCafes": [],
+    "methodology": "Every listed café must be independently operating, physically verified with current Google Maps coordinates, accurate opening hours, and clearly separated from EMBER & ORCHID.",
+    "images": [],
+    "sources": ["https://haryana.gov.in"],
+    "lastUpdated": "2026-12-23",
+    "status": "draft",
+    "indexable": false,
+    "isEditorialGuide": true
+  },
+  {
+    "id": "gurugram-breakfast",
+    "regionSlug": "gurugram",
+    "slug": "best-breakfast-cafes",
+    "urlPath": "/cafe-guides/gurugram/best-breakfast-cafes",
+    "title": "Best Breakfast Cafés in Gurugram (Editorial Blueprint)",
+    "metaDescription": "Draft guide structure for verified breakfast and specialty coffee spots in Gurugram. Marked noindex until independent listings and photos are verified.",
+    "targetKeyword": "Best breakfast cafes in Gurugram",
+    "secondaryKeywords": ["Best cafes in Gurugram", "Morning coffee Gurugram"],
+    "searchIntent": "Local editorial discovery",
+    "city": "Gurugram",
+    "district": "Gurugram",
+    "state": "Haryana",
+    "regionScope": "haryana",
+    "editorialSummary": "Draft editorial shell for morning cafés across Golf Course Road, Galleria, Sector 29, and CyberHub.",
+    "sections": [
+      {
+        "heading": "Verification required before publishing",
+        "body": "Add at least 3–5 independently verified Gurugram cafés with real locations, current opening times, original descriptions, licensed photos, and external business links before setting status='published' and indexable=true."
+      }
+    ],
+    "verifiedCafes": [],
+    "methodology": "Selected based on breakfast menu quality, morning opening times, and verified public business details.",
+    "images": [],
+    "sources": ["https://gurugram.gov.in"],
+    "lastUpdated": "2026-12-23",
+    "status": "draft",
+    "indexable": false,
+    "isEditorialGuide": true
+  },
+  {
+    "id": "jaipur-best-cafes",
+    "regionSlug": "jaipur",
+    "slug": "best-cafes",
+    "urlPath": "/cafe-guides/jaipur/best-cafes",
+    "title": "A Coffee Lover's Guide to Jaipur (Editorial Blueprint)",
+    "metaDescription": "Draft blueprint for a verified Jaipur café travel guide. Excluded from search indexing until factual café details and original photography are supplied.",
+    "targetKeyword": "Cafe in Jaipur",
+    "secondaryKeywords": ["Best cafes in Jaipur", "Courtyard coffee shops Jaipur"],
+    "searchIntent": "Travel planning / editorial discovery",
+    "city": "Jaipur",
+    "district": "Jaipur",
+    "state": "Rajasthan",
+    "regionScope": "india",
+    "editorialSummary": "Draft travel guide blueprint highlighting restored courtyard cafés and specialty coffee bars in Jaipur.",
+    "sections": [
+      {
+        "heading": "Editorial checklist",
+        "body": "Document verified courtyard hours, seasonal rooftop seating, price bands, external websites, and original/licensed photos before publishing."
+      }
+    ],
+    "verifiedCafes": [],
+    "methodology": "First-hand verification or cross-checked official business sources prior to publication.",
+    "images": [],
+    "sources": [],
+    "lastUpdated": "2026-12-23",
+    "status": "draft",
+    "indexable": false,
+    "isEditorialGuide": true
+  },
+  {
+    "id": "goa-best-coffee-shops",
+    "regionSlug": "goa",
+    "slug": "best-coffee-shops",
+    "urlPath": "/cafe-guides/goa/best-coffee-shops",
+    "title": "Best Café Experiences in Goa (Editorial Blueprint)",
+    "metaDescription": "Draft editorial shell for a verified North & South Goa coffee guide. Noindex until factual listings and photos are verified.",
+    "targetKeyword": "Best coffee shops in Goa",
+    "secondaryKeywords": ["Best cafes in Goa", "Slow coffee North Goa"],
+    "searchIntent": "Travel planning / editorial discovery",
+    "city": "North & South Goa",
+    "district": "North Goa / South Goa",
+    "state": "Goa",
+    "regionScope": "india",
+    "editorialSummary": "Draft coastal café guide separating Assagao/Anjuna roasteries from quiet South Goa garden cafés.",
+    "sections": [
+      {
+        "heading": "Seasonal accuracy note",
+        "body": "Confirm monsoon closures and seasonal opening hours before publishing any Goa café listing."
+      }
+    ],
+    "verifiedCafes": [],
+    "methodology": "Independent café verification required; external businesses clearly distinguished from EMBER & ORCHID.",
+    "images": [],
+    "sources": [],
+    "lastUpdated": "2026-12-23",
+    "status": "draft",
+    "indexable": false,
+    "isEditorialGuide": true
+  },
+  {
+    "id": "manali-cafes-with-view",
+    "regionSlug": "manali",
+    "slug": "cafes-with-a-view",
+    "urlPath": "/cafe-guides/manali/cafes-with-a-view",
+    "title": "Coffee Shops Worth Discovering in Manali (Editorial Blueprint)",
+    "metaDescription": "Draft blueprint for verified mountain cafés in Old Manali and Vashisht. Kept noindex until real business details and photography are verified.",
+    "targetKeyword": "Best cafe in Manali",
+    "secondaryKeywords": ["Cafes with a view in Manali", "Old Manali coffee shops"],
+    "searchIntent": "Travel planning / editorial discovery",
+    "city": "Manali",
+    "district": "Kullu",
+    "state": "Himachal Pradesh",
+    "regionScope": "india",
+    "editorialSummary": "Draft mountain travel guide covering cedar interiors, bakeries, and quiet morning views in Manali.",
+    "sections": [
+      {
+        "heading": "Winter hours verification",
+        "body": "Verify off-season/winter closures, road access, and heating availability for each café before publishing."
+      }
+    ],
+    "verifiedCafes": [],
+    "methodology": "Independent verified listings with real Google Maps links and last-verified dates.",
+    "images": [],
+    "sources": [],
+    "lastUpdated": "2026-12-23",
+    "status": "draft",
+    "indexable": false,
+    "isEditorialGuide": true
+  }
+]

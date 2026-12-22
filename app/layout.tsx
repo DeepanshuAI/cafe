@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Cormorant_Garamond, Manrope } from "next/font/google";
 import "./globals.css";
 import { SITE_CONFIG } from "@/lib/business-config";
+import { WEBMASTER_VERIFICATION } from "@/lib/seo-config";
 import {
   buildOrganizationSchema,
   buildWebSiteSchema,
@@ -47,6 +48,15 @@ export const metadata: Metadata = {
     icon: [{ url: "/icon.svg", type: "image/svg+xml" }],
     apple: [{ url: "/icon.svg" }],
   },
+  ...(WEBMASTER_VERIFICATION.bingMetaToken
+    ? {
+        verification: {
+          other: {
+            "msvalidate.01": WEBMASTER_VERIFICATION.bingMetaToken,
+          },
+        },
+      }
+    : {}),
 };
 
 export default function RootLayout({

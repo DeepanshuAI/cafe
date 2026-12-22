@@ -1,5 +1,10 @@
 import { BUSINESS_CONFIG, SITE_CONFIG } from "@/lib/business-config";
 import { MENU_CATEGORIES, MENU_ITEMS } from "@/lib/menu-data";
+import {
+  SINGLE_LOCATION_LOCAL_SEO,
+  type VerifiedBranchLocation,
+} from "@/lib/seo-config";
+import type { SeoGuideEntry } from "@/lib/seo-content-cms";
 import { absoluteUrl } from "@/lib/seo";
 
 /**
@@ -144,7 +149,122 @@ export function buildCafeLocalBusinessSchema(): Record<string, unknown> {
     node.sameAs = sameAs;
   }
 
+  if (
+    SINGLE_LOCATION_LOCAL_SEO.verified &&
+    SINGLE_LOCATION_LOCAL_SEO.nearbyAreas.length > 0
+  ) {
+    node.areaServed = SINGLE_LOCATION_LOCAL_SEO.nearbyAreas.map((area) => ({
+      "@type": "Place",
+      name: area,
+    }));
+  }
+
   return node;
+}
+
+/**
+ * Generates branch-specific CafeOrCoffeeShop schema exclusively for genuinely
+ * operating physical branches in MULTI_LOCATION_CAFE mode.
+ */
+export function buildBranchLocalBusinessSchema(
+  branch: VerifiedBranchLocation
+): Record<string, unknown> {
+  return {
+    "@context": "https://schema.org",
+    "@type": "CafeOrCoffeeShop",
+    "@id": `${absoluteUrl(`/locations/${branch.slug}`)}#branch`,
+    name: `${SITE_CONFIG.brandName} — ${branch.branchName}`,
+    url: absoluteUrl(`/locations/${branch.slug}`),
+    image: absoluteUrl(branch.interiorImage),
+    telephone: branch.phoneE164,
+    hasMenu: absoluteUrl("/menu"),
+    hasMap: branch.googleMapsUrl,
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: branch.streetAddress,
+      addressLocality: branch.city,
+      addressRegion: branch.state,
+      postalCode: branch.postalCode,
+      addressCountry: branch.countryCode,
+    },
+    geo: {
+      "@type": "GeoCoordinates",
+      latitude: branch.coordinates.lat,
+      longitude: branch.coordinates.lng,
+    },
+    openingHoursSpecification: branch.hours
+      .filter((h) => h.opens && h.closes)
+      .map((h) => ({
+        "@type": "OpeningHoursSpecification",
+        dayOfWeek: h.dayOfWeek,
+        opens: h.opens,
+        closes: h.closes,
+      })),
+    parentOrganization: {
+      "@id": `${SITE_CONFIG.siteUrl}/#organization`,
+    },
+  };
+}
+
+/**
+ * Generates Article (+ optional ItemList) schema for editorial café guides.
+ * Deliberately NEVER uses CafeOrCoffeeShop / LocalBusiness so third-party
+ * cafés are never misrepresented as EMBER & ORCHID branches.
+ */
+export function buildEditorialGuideSchema(
+  guide: SeoGuideEntry
+): Record<string, unknown> {
+  const article: Record<string, unknown> = {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: guide.title,
+    description: guide.metaDescription,
+    url: absoluteUrl(guide.urlPath),
+    dateModified: guide.lastUpdated,
+    about: {
+      "@type": "Place",
+      name: `${guide.city}, ${guide.state}, India`,
+    },
+    publisher: {
+      "@id": `${SITE_CONFIG.siteUrl}/#organization`,
+    },
+  };
+
+  if (guide.verifiedCafes.length > 0) {
+    article.mainEntity = {
+      "@type": "ItemList",
+      name: guide.title,
+      itemListElement: guide.verifiedCafes.map((cafe, idx) => ({
+        "@type": "ListItem",
+        position: idx + 1,
+        name: cafe.name,
+        url: cafe.officialWebsiteUrl || cafe.googleMapsUrl,
+      })),
+    };
+  }
+
+  return article;
+}
+
+export function buildCollectionPageSchema({
+  name,
+  description,
+  path,
+}: {
+  name: string;
+  description: string;
+  path: string;
+}): Record<string, unknown> {
+  return {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    name,
+    description,
+    url: absoluteUrl(path),
+    isPartOf: {
+      "@id": `${SITE_CONFIG.siteUrl}/#website`,
+    },
+  };
 }
 
 export function buildMenuSchema(): Record<string, unknown> {
