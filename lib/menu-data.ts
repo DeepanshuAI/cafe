@@ -1,10 +1,12 @@
 /**
  * Centralized editable menu dataset for EMBER & ORCHID.
  *
- * NOTE: All dishes, drinks, prices, and dietary labels below are curated sample
- * placeholders intended for review and replacement before opening.
- * Set `verifiedBestseller: true` ONLY when supported by actual sales data.
+ * NOTE: Sample INR (₹) pricing is enabled alongside imaginary business details
+ * for demonstration. Confirm actual recipes, prices, and allergen notes before launch.
+ * Set `verifiedBestseller: true` ONLY when supported by actual POS sales data.
  */
+
+import { BUSINESS_CONFIG } from "@/lib/business-config";
 
 export type MenuCategoryId =
   | "coffee"
@@ -28,9 +30,8 @@ export interface MenuItem {
   name: string;
   description: string;
   tastingNotes: string;
-  /** Sample editable price; display clearly flags sample pricing across the UI. */
-  price: number;
-  currencySymbol: string;
+  /** Indicative INR price; shown when BUSINESS_CONFIG.showMenuPrices is enabled. */
+  price: number | null;
   dietaryTags: string[];
   allergenNotice: string;
   /** Unique photo path for featured cards; secondary text-led items may omit image to preserve uniqueness. */
@@ -44,7 +45,7 @@ export interface MenuItem {
 }
 
 export const MENU_CURRENCY_NOTE =
-  "Sample menu & placeholder prices — update in lib/menu-data.ts prior to launch.";
+  "Seasonal menu with indicative INR pricing — confirm daily availability and allergen details in-café.";
 
 export const MENU_CATEGORIES: MenuCategory[] = [
   {
@@ -106,10 +107,9 @@ export const MENU_ITEMS: MenuItem[] = [
     description:
       "Pulled low and slow for syrupy crema, balancing dark cocoa depth with toasted hazelnut sweetness and a quiet stone-fruit finish.",
     tastingNotes: "Dark cocoa · Hazelnut · Plum",
-    price: 4.5,
-    currencySymbol: "$",
+    price: 180,
     dietaryTags: ["Vegan", "Dairy-Free"],
-    allergenNotice: "Contains caffeine. Verify final bean origins with staff.",
+    allergenNotice: "Contains caffeine. Verify bean origins with staff.",
     image: "/images/menu-espresso.jpg",
     imageAlt:
       "Double shot espresso in a dark handmade stoneware demitasse with velvety caramel crema",
@@ -125,8 +125,7 @@ export const MENU_ITEMS: MenuItem[] = [
     description:
       "Equal parts ristretto and lightly textured microfoam kissed with green cardamom pod steeped gently into raw brown sugar.",
     tastingNotes: "Warm spice · Toffee · Silky finish",
-    price: 5.5,
-    currencySymbol: "$",
+    price: 240,
     dietaryTags: ["Vegetarian", "Oat Milk Option"],
     allergenNotice: "Contains dairy unless substituted with plant milk.",
     servingNote: "4.5 oz · Hot only",
@@ -139,8 +138,7 @@ export const MENU_ITEMS: MenuItem[] = [
     description:
       "Rotating washed or honey-processed micro-lot brewed to order through unbleached paper for tea-like aromatics and clean length.",
     tastingNotes: "Bergamot · Blossom · Wildflower honey",
-    price: 6.5,
-    currencySymbol: "$",
+    price: 290,
     dietaryTags: ["Vegan", "Dairy-Free"],
     allergenNotice: "Contains caffeine.",
     servingNote: "Carafe service for lingering",
@@ -153,10 +151,9 @@ export const MENU_ITEMS: MenuItem[] = [
     description:
       "Double ristretto folded into velvety steamed oat milk with a whisper of toasted pecan aroma and flaky sea salt.",
     tastingNotes: "Toasted biscuit · Caramel · Sea salt",
-    price: 6.0,
-    currencySymbol: "$",
+    price: 270,
     dietaryTags: ["Vegetarian", "Dairy-Free Option"],
-    allergenNotice: "Contains tree-nut notes in sample syrup; confirm ingredients.",
+    allergenNotice: "Contains tree-nut notes in syrup; confirm ingredients.",
     servingNote: "Hot or poured gently over one clear cube",
     isPlaceholder: true,
   },
@@ -169,8 +166,7 @@ export const MENU_ITEMS: MenuItem[] = [
     description:
       "First-harvest stone-milled green tea whisked by hand to an airy jade froth, softened with chilled or gently steamed milk.",
     tastingNotes: "Sweet umami · Fresh meadow · Cream",
-    price: 6.5,
-    currencySymbol: "$",
+    price: 320,
     dietaryTags: ["Vegetarian", "Oat Milk Option"],
     allergenNotice: "Contains dairy unless plant milk is selected.",
     featuredOnHome: true,
@@ -185,8 +181,7 @@ export const MENU_ITEMS: MenuItem[] = [
     description:
       "Slow-roasted Japanese green tea leaves offering naturally lower caffeine, toasted chestnut warmth, and zero bitterness.",
     tastingNotes: "Roasted grain · Maple · Soft smoke",
-    price: 6.0,
-    currencySymbol: "$",
+    price: 290,
     dietaryTags: ["Vegetarian", "Low Caffeine"],
     allergenNotice: "Contains dairy unless substituted.",
     servingNote: "Comforting afternoon pour",
@@ -199,8 +194,7 @@ export const MENU_ITEMS: MenuItem[] = [
     description:
       "Whole rolled leaves steeped in soft filtered water for fragrant orchard blossom aromatics and a honeyed mineral tail.",
     tastingNotes: "White orchid · Apricot · Mineral",
-    price: 5.5,
-    currencySymbol: "$",
+    price: 250,
     dietaryTags: ["Vegan", "Gluten-Free"],
     allergenNotice: "Naturally free of common allergens; confirm cross-contact.",
     servingNote: "Served with second steep carafe",
@@ -215,8 +209,7 @@ export const MENU_ITEMS: MenuItem[] = [
     description:
       "Bright double shot floated slowly over chilled botanical quinine tonic, house blood-orange cordial, and a bruised rosemary sprig.",
     tastingNotes: "Bitter citrus · Herbal · Crisp fizz",
-    price: 7.25,
-    currencySymbol: "$",
+    price: 330,
     dietaryTags: ["Vegan", "Dairy-Free"],
     allergenNotice: "Contains caffeine.",
     featuredOnHome: true,
@@ -231,8 +224,7 @@ export const MENU_ITEMS: MenuItem[] = [
     description:
       "Eighteen-hour cold-steeped concentrate crowned with salted Madagascar vanilla cream and freshly grated tonka spice.",
     tastingNotes: "Dark chocolate · Burnt sugar · Velvet cream",
-    price: 7.5,
-    currencySymbol: "$",
+    price: 310,
     dietaryTags: ["Vegetarian"],
     allergenNotice: "Contains dairy.",
     servingNote: "12 oz chilled glass",
@@ -245,8 +237,7 @@ export const MENU_ITEMS: MenuItem[] = [
     description:
       "Delicately sparkling yuzu mineral water layered under cold-whisked matcha and a whisper of green fig-leaf infusion.",
     tastingNotes: "Tart citrus · Botanical green · Effervescent",
-    price: 7.5,
-    currencySymbol: "$",
+    price: 340,
     dietaryTags: ["Vegan", "Dairy-Free"],
     allergenNotice: "Contains caffeine.",
     servingNote: "Tall flute · Seasonal concept",
@@ -261,8 +252,7 @@ export const MENU_ITEMS: MenuItem[] = [
     description:
       "Shatteringly crisp laminated pastry filled with roasted Sicilian pistachio frangipane, brushed lightly with orange blossom glaze.",
     tastingNotes: "Brown butter · Roasted nut · Citrus peel",
-    price: 6.75,
-    currencySymbol: "$",
+    price: 310,
     dietaryTags: ["Vegetarian", "Contains Nuts"],
     allergenNotice: "Contains wheat/gluten, dairy, eggs, and tree nuts.",
     featuredOnHome: true,
@@ -277,8 +267,7 @@ export const MENU_ITEMS: MenuItem[] = [
     description:
       "Custard-soft pasture eggs folded with cultured chive butter, served atop thick toasted country sourdough and cracked black pepper.",
     tastingNotes: "Rich yolk · Fresh herb · Toasted crust",
-    price: 12.5,
-    currencySymbol: "$",
+    price: 390,
     dietaryTags: ["Vegetarian"],
     allergenNotice: "Contains eggs, wheat/gluten, and dairy.",
     servingNote: "Served until early afternoon",
@@ -291,8 +280,7 @@ export const MENU_ITEMS: MenuItem[] = [
     description:
       "Warm seeded levain layered with airy lemon mascarpone, blistered black figs, raw wildflower honey, and crushed toasted walnuts.",
     tastingNotes: "Floral honey · Jammy fig · Tangy cream",
-    price: 11.75,
-    currencySymbol: "$",
+    price: 380,
     dietaryTags: ["Vegetarian", "Contains Nuts"],
     allergenNotice: "Contains dairy, wheat/gluten, and tree nuts.",
     servingNote: "Pairs naturally with hand pour",
@@ -307,8 +295,7 @@ export const MENU_ITEMS: MenuItem[] = [
     description:
       "Flourless single-origin dark chocolate torte infused with house ristretto, finished with smoked sea salt and unsweetened crème fraîche.",
     tastingNotes: "Bittersweet cocoa · Velvet roast · Sea salt",
-    price: 8.5,
-    currencySymbol: "$",
+    price: 360,
     dietaryTags: ["Vegetarian", "Gluten-Conscious"],
     allergenNotice: "Contains dairy and eggs. Confirm shared-kitchen cross-contact.",
     featuredOnHome: true,
@@ -323,8 +310,7 @@ export const MENU_ITEMS: MenuItem[] = [
     description:
       "Deeply caramelized blistered crown opening onto a molten, barely-set vanilla bean center with subtle citrus zest.",
     tastingNotes: "Toffee crust · Custard · Vanilla",
-    price: 8.75,
-    currencySymbol: "$",
+    price: 370,
     dietaryTags: ["Vegetarian"],
     allergenNotice: "Contains dairy and eggs.",
     servingNote: "Served at cool room temperature",
@@ -337,8 +323,7 @@ export const MENU_ITEMS: MenuItem[] = [
     description:
       "Fior di latte gelato drowned tableside with a fresh hot double shot and dusted lightly with toasted cardamom sugar.",
     tastingNotes: "Cold cream · Hot espresso · Warm spice",
-    price: 7.75,
-    currencySymbol: "$",
+    price: 320,
     dietaryTags: ["Vegetarian"],
     allergenNotice: "Contains dairy and caffeine.",
     servingNote: "Poured to order",
@@ -353,8 +338,7 @@ export const MENU_ITEMS: MenuItem[] = [
     description:
       "Garlic-rubbed country sourdough crowned with thyme-roasted seasonal mushrooms, lemon ricotta, and cold-pressed olive oil.",
     tastingNotes: "Earthy umami · Bright lemon · Crispy crumb",
-    price: 14.0,
-    currencySymbol: "$",
+    price: 440,
     dietaryTags: ["Vegetarian"],
     allergenNotice: "Contains wheat/gluten and dairy.",
     featuredOnHome: true,
@@ -369,8 +353,7 @@ export const MENU_ITEMS: MenuItem[] = [
     description:
       "Creamy torn burrata dressed in basil oil, aged sherry vinegar, and crushed pink pepper beside warm blistered flatbread.",
     tastingNotes: "Sweet tomato · Creamy milk · Peppery herb",
-    price: 14.5,
-    currencySymbol: "$",
+    price: 480,
     dietaryTags: ["Vegetarian"],
     allergenNotice: "Contains dairy and wheat/gluten.",
     servingNote: "Made for sharing at dusk",
@@ -383,8 +366,7 @@ export const MENU_ITEMS: MenuItem[] = [
     description:
       "Flaky rye-spelt crust folded over caramelized squash, aged Gruyère, crisp fried sage leaves, and green salad.",
     tastingNotes: "Nutty pastry · Sweet squash · Crisp sage",
-    price: 13.75,
-    currencySymbol: "$",
+    price: 420,
     dietaryTags: ["Vegetarian"],
     allergenNotice: "Contains wheat/gluten, dairy, and eggs.",
     servingNote: "Served warm",
@@ -392,6 +374,9 @@ export const MENU_ITEMS: MenuItem[] = [
   },
 ];
 
-export function formatPrice(item: Pick<MenuItem, "price" | "currencySymbol">): string {
-  return `${item.currencySymbol}${item.price.toFixed(2)}`;
+export function formatPrice(item: Pick<MenuItem, "price">): string | null {
+  if (!BUSINESS_CONFIG.showMenuPrices || item.price === null) {
+    return null;
+  }
+  return `${BUSINESS_CONFIG.currencySymbol}${item.price.toFixed(0)}`;
 }

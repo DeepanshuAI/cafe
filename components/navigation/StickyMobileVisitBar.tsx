@@ -3,7 +3,6 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { BookOpen, MapPin } from "lucide-react";
 
 /**
@@ -12,7 +11,6 @@ import { BookOpen, MapPin } from "lucide-react";
  */
 export function StickyMobileVisitBar() {
   const pathname = usePathname();
-  const prefersReduced = useReducedMotion();
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
@@ -29,33 +27,32 @@ export function StickyMobileVisitBar() {
   }
 
   return (
-    <AnimatePresence>
-      {visible ? (
-        <motion.div
-          initial={prefersReduced ? false : { y: 80, opacity: 0 }}
-          animate={{ y: 0, opacity: 1 }}
-          exit={prefersReduced ? undefined : { y: 80, opacity: 0 }}
-          transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-          className="no-print fixed inset-x-0 bottom-0 z-40 border-t border-cream/15 bg-espresso/96 px-4 py-3 backdrop-blur-md md:hidden"
+    <div
+      aria-hidden={!visible}
+      className={`no-print fixed inset-x-0 bottom-0 z-40 border-t border-cream/15 bg-espresso/96 px-4 py-3 backdrop-blur-md transition-all duration-300 md:hidden ${
+        visible
+          ? "translate-y-0 opacity-100"
+          : "pointer-events-none translate-y-full opacity-0"
+      }`}
+    >
+      <div className="grid grid-cols-2 gap-3">
+        <Link
+          href="/menu"
+          tabIndex={visible ? 0 : -1}
+          className="flex min-h-[44px] items-center justify-center gap-2 border border-cream/25 text-[11px] font-medium uppercase tracking-[0.18em] text-cream"
         >
-          <div className="grid grid-cols-2 gap-3">
-            <Link
-              href="/menu"
-              className="flex min-h-[44px] items-center justify-center gap-2 border border-cream/25 text-[11px] font-medium uppercase tracking-[0.18em] text-cream"
-            >
-              <BookOpen className="h-3.5 w-3.5 text-caramel" aria-hidden="true" />
-              Menu
-            </Link>
-            <Link
-              href="/visit#enquire"
-              className="flex min-h-[44px] items-center justify-center gap-2 bg-cream text-[11px] font-medium uppercase tracking-[0.18em] text-espresso"
-            >
-              <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
-              Visit Us
-            </Link>
-          </div>
-        </motion.div>
-      ) : null}
-    </AnimatePresence>
+          <BookOpen className="h-3.5 w-3.5 text-caramel" aria-hidden="true" />
+          Menu
+        </Link>
+        <Link
+          href="/visit#enquire"
+          tabIndex={visible ? 0 : -1}
+          className="flex min-h-[44px] items-center justify-center gap-2 bg-cream text-[11px] font-medium uppercase tracking-[0.18em] text-espresso"
+        >
+          <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
+          Visit Us
+        </Link>
+      </div>
+    </div>
   );
 }

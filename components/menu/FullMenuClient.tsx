@@ -1,9 +1,10 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { Suspense, useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import Image from "next/image";
-import { Info, Printer } from "lucide-react";
+import Link from "next/link";
+import { ArrowUpRight, Info, Printer } from "lucide-react";
 import {
   formatPrice,
   MENU_CATEGORIES,
@@ -11,6 +12,7 @@ import {
   MENU_ITEMS,
   type MenuCategoryId,
 } from "@/lib/menu-data";
+import { trackEvent } from "@/lib/analytics";
 import { EditorialButton } from "@/components/ui/EditorialButton";
 
 const DIETARY_FILTERS = [
@@ -23,16 +25,31 @@ const DIETARY_FILTERS = [
 
 type DietaryFilter = (typeof DIETARY_FILTERS)[number];
 
-export function FullMenuClient() {
+/**
+ * Isolated query-param reader wrapped in its own empty Suspense boundary so the
+ * full menu catalog remains 100% SSR-rendered in initial HTML for crawlers.
+ */
+function MenuQuerySync({
+  onCategory,
+}: {
+  onCategory: (cat: MenuCategoryId) => void;
+}) {
   const searchParams = useSearchParams();
-  const initialCategory = searchParams.get("category") as MenuCategoryId | null;
-  const validInitial = MENU_CATEGORIES.some((c) => c.id === initialCategory)
-    ? initialCategory!
-    : "all";
 
+  useEffect(() => {
+    const raw = searchParams.get("category") as MenuCategoryId | null;
+    if (raw && MENU_CATEGORIES.some((c) => c.id === raw)) {
+      onCategory(raw);
+    }
+  }, [searchParams, onCategory]);
+
+  return null;
+}
+
+export function FullMenuClient() {
   const [selectedCategory, setSelectedCategory] = useState<
     MenuCategoryId | "all"
-  >(validInitial);
+  >("all");
   const [dietaryFilter, setDietaryFilter] = useState<DietaryFilter>("All");
 
   const visibleCategories = useMemo(() => {
@@ -52,6 +69,10 @@ export function FullMenuClient() {
 
   return (
     <div className="mt-12">
+      <Suspense fallback={null}>
+        <MenuQuerySync onCategory={setSelectedCategory} />
+      </Suspense>
+
       {/* Controls Bar */}
       <div className="no-print sticky top-[68px] z-30 -mx-5 border-y border-espresso/14 bg-cream/95 px-5 py-4 backdrop-blur-md sm:-mx-8 sm:px-8 lg:-mx-12 lg:px-12">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
@@ -63,11 +84,14 @@ export function FullMenuClient() {
           >
             <button
               type="button"
-              onClick={() => setSelectedCategory("all")}
+              onClick={() => {
+                setSelectedCategory("all");
+                trackEvent("menu_category_select", { category: "all" });
+              }}
               className={`shrink-0 border-b-2 pb-1.5 font-sans text-[11px] font-medium uppercase tracking-[0.2em] transition-colors ${
                 selectedCategory === "all"
                   ? "border-espresso text-espresso"
-                  : "border-transparent text-espresso/60 hover:text-espresso"
+                  : "border-transparent text-espresso/75 hover:text-espresso"
               }`}
             >
               All Chapters
@@ -76,7 +100,10 @@ export function FullMenuClient() {
               <button
                 key={category.id}
                 type="button"
-                onClick={() => setSelectedCategory(category.id)}
+                onClick={() => {
+                  setSelectedCategory(category.id);
+                  trackEvent("menu_category_select", { category: category.id });
+                }}
                 className={`shrink-0 border-b-2 pb-1.5 font-sans text-[11px] font-medium uppercase tracking-[0.2em] transition-colors ${
                   selectedCategory === category.id
                     ? "border-espresso text-espresso"
@@ -123,14 +150,19 @@ export function FullMenuClient() {
         </div>
       </div>
 
-      {/* Transparency Banner */}
-      <div className="mt-8 flex items-start gap-3 border border-espresso/14 bg-cream-muted/55 px-5 py-4 text-xs text-espresso/80">
-        <Info className="mt-0.5 h-4 w-4 shrink-0 text-caramel-dark" aria-hidden="true" />
-        <p>
-          <strong>Editable Sample Menu:</strong> {MENU_CURRENCY_NOTE} Confirm
-          final recipes, pricing, and allergen separation practices with the
-          kitchen before publishing live.
-        </p>
+      {/* Menu Note */}
+      <div className="mt-8 flex flex-col justify-between gap-4 border border-espresso/14 bg-cream-muted/55 px-5 py-4 text-xs text-espresso/80 sm:flex-row sm:items-center">
+        <div className="flex items-start gap-3">
+          <Info className="mt-0.5 h-4 w-4 shrink-0 text-caramel-dark" aria-hidden="true" />
+          <p>{MENU_CURRENCY_NOTE}</p>
+        </div>
+        <Link
+          href="/coffee-journal/coffee-matcha-and-dessert-pairings"
+          className="no-print inline-flex shrink-0 items-center gap-1.5 font-medium text-caramel-dark hover:text-espresso"
+        >
+          <span>Drink & pairing notes</span>
+          <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+        </Link>
       </div>
 
       {/* Menu Sections */}
@@ -161,69 +193,69 @@ export function FullMenuClient() {
 
             {category.items.length === 0 ? (
               <p className="py-10 text-sm italic text-taupe-dark">
-                No sample items in {category.label} match the “{dietaryFilter}”
-                filter right now.
+                No items in {category.label} match the “{dietaryFilter}” filter
+                right now.
               </p>
             ) : (
               <div className="mt-8 grid gap-x-10 gap-y-10 md:grid-cols-2">
-                {category.items.map((item) => (
-                  <article
-                    key={item.id}
-                    className="print-break-inside-avoid flex flex-col justify-between border-b border-espresso/12 pb-8"
-                  >
-                    <div>
-                      {item.image ? (
-                        <div className="mb-5 relative aspect-[4/3] w-full overflow-hidden bg-cream-muted no-print">
-                          <Image
-                            src={item.image}
-                            alt={item.imageAlt || item.name}
-                            fill
-                            sizes="(max-width: 768px) 100vw, 45vw"
-                            className="object-cover"
-                          />
-                        </div>
-                      ) : null}
-
-                      <div className="flex items-baseline justify-between gap-4">
-                        <h3 className="font-display-serif text-2xl font-normal text-espresso sm:text-[1.9rem]">
-                          {item.name}
-                        </h3>
-                        <span className="shrink-0 font-sans text-sm font-medium tabular-nums text-espresso">
-                          {formatPrice(item)}
-                        </span>
-                      </div>
-
-                      <p className="mt-2.5 text-sm leading-relaxed text-espresso/80">
-                        {item.description}
-                      </p>
-
-                      <p className="mt-3 text-xs text-caramel-dark">
-                        Notes: {item.tastingNotes} · {item.servingNote}
-                      </p>
-                    </div>
-
-                    <div className="mt-4 space-y-2.5">
-                      <div className="flex flex-wrap gap-2">
-                        {item.dietaryTags.map((tag) => (
-                          <span
-                            key={tag}
-                            className="border border-espresso/18 px-2.5 py-0.5 font-sans text-[10px] font-medium uppercase tracking-[0.14em] text-espresso/75"
-                          >
-                            {tag}
-                          </span>
-                        ))}
-                        {item.isPlaceholder ? (
-                          <span className="px-1 py-0.5 font-sans text-[10px] uppercase tracking-[0.14em] text-taupe-dark">
-                            Sample price
-                          </span>
+                {category.items.map((item) => {
+                  const formattedPrice = formatPrice(item);
+                  return (
+                    <article
+                      key={item.id}
+                      className="print-break-inside-avoid flex flex-col justify-between border-b border-espresso/12 pb-8"
+                    >
+                      <div>
+                        {item.image ? (
+                          <div className="no-print relative mb-5 aspect-[4/3] w-full overflow-hidden bg-cream-muted">
+                            <Image
+                              src={item.image}
+                              alt={item.imageAlt || item.name}
+                              fill
+                              sizes="(max-width: 768px) 100vw, 45vw"
+                              className="object-cover"
+                            />
+                          </div>
                         ) : null}
+
+                        <div className="flex items-baseline justify-between gap-4">
+                          <h3 className="font-display-serif text-2xl font-normal text-espresso sm:text-[1.9rem]">
+                            {item.name}
+                          </h3>
+                          {formattedPrice ? (
+                            <span className="shrink-0 font-sans text-sm font-medium tabular-nums text-espresso">
+                              {formattedPrice}
+                            </span>
+                          ) : null}
+                        </div>
+
+                        <p className="mt-2.5 text-sm leading-relaxed text-espresso/80">
+                          {item.description}
+                        </p>
+
+                        <p className="mt-3 text-xs text-caramel-dark">
+                          Notes: {item.tastingNotes} · {item.servingNote}
+                        </p>
                       </div>
-                      <p className="text-[11px] leading-relaxed text-taupe-dark">
-                        Allergen note: {item.allergenNotice}
-                      </p>
-                    </div>
-                  </article>
-                ))}
+
+                      <div className="mt-4 space-y-2.5">
+                        <div className="flex flex-wrap gap-2">
+                          {item.dietaryTags.map((tag) => (
+                            <span
+                              key={tag}
+                              className="border border-espresso/18 px-2.5 py-0.5 font-sans text-[10px] font-medium uppercase tracking-[0.14em] text-espresso/75"
+                            >
+                              {tag}
+                            </span>
+                          ))}
+                        </div>
+                        <p className="text-[11px] leading-relaxed text-taupe-dark">
+                          Allergen note: {item.allergenNotice}
+                        </p>
+                      </div>
+                    </article>
+                  );
+                })}
               </div>
             )}
           </section>

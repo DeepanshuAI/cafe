@@ -1,8 +1,9 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { AlertCircle, CheckCircle2, Loader2 } from "lucide-react";
+import { AlertCircle, CheckCircle2, Info, Loader2 } from "lucide-react";
 import { BUSINESS_CONFIG } from "@/lib/business-config";
+import { trackEvent } from "@/lib/analytics";
 import { EditorialButton } from "@/components/ui/EditorialButton";
 
 interface FormState {
@@ -109,6 +110,12 @@ export function EnquiryForm() {
         return;
       }
 
+      if (payload.mode === "forwarded") {
+        trackEvent("enquiry_submit", {
+          party_size: Number(form.partySize),
+        });
+      }
+
       setReceipt({
         reference: payload.reference || "EO-REQUEST",
         message:
@@ -128,6 +135,7 @@ export function EnquiryForm() {
   };
 
   if (receipt) {
+    const isLiveForwarded = receipt.mode === "forwarded";
     return (
       <div
         role="status"
@@ -135,25 +143,34 @@ export function EnquiryForm() {
         className="border border-espresso/18 bg-cream p-8 text-espresso sm:p-10"
       >
         <div className="flex items-start gap-4">
-          <CheckCircle2
-            className="mt-1 h-6 w-6 shrink-0 text-sage-dark"
-            aria-hidden="true"
-          />
+          {isLiveForwarded ? (
+            <CheckCircle2
+              className="mt-1 h-6 w-6 shrink-0 text-sage-dark"
+              aria-hidden="true"
+            />
+          ) : (
+            <Info
+              className="mt-1 h-6 w-6 shrink-0 text-caramel-dark"
+              aria-hidden="true"
+            />
+          )}
           <div>
             <p className="editorial-label text-caramel-dark">
-              {receipt.mode === "forwarded"
+              {isLiveForwarded
                 ? "Request Sent · Awaiting Reply"
-                : "Preview Request Logged · Not Confirmed"}
+                : "Preview Validation Only · Delivery Pending Webhook"}
             </p>
             <h3 className="mt-2 font-display-serif text-3xl text-espresso">
-              Thank you — reference {receipt.reference}
+              {isLiveForwarded
+                ? `Thank you — reference ${receipt.reference}`
+                : `Request validated (${receipt.reference})`}
             </h3>
             <p className="mt-3 text-sm leading-relaxed text-espresso/80">
               {receipt.message}
             </p>
             <p className="mt-4 text-xs text-taupe-dark">
               Reminder: this form submits a visit enquiry request only and does
-              not guarantee or confirm a table reservation.
+              not confirm a table reservation.
             </p>
             <div className="mt-7">
               <EditorialButton
@@ -364,7 +381,7 @@ export function EnquiryForm() {
 
       <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <p className="text-[11px] leading-relaxed text-taupe-dark">
-          Submitting sends a request only—not a live confirmed booking.
+          Submitting sends a visit enquiry only—not a confirmed table booking.
         </p>
 
         <EditorialButton

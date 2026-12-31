@@ -10,6 +10,12 @@ import {
   KEYWORD_PAGE_MAP,
   SEO_KPI_FRAMEWORK,
 } from "@/lib/geo-seo-data";
+import {
+  BUSINESS_CONFIG,
+  IS_USING_PLACEHOLDER_SITE_URL,
+  SITE_CONFIG,
+} from "@/lib/business-config";
+import { COFFEE_JOURNAL_ARTICLES } from "@/lib/coffee-journal-data";
 import { SEO_MODE, SEO_MODE_META } from "@/lib/seo-config";
 import type { SeoGuideEntry } from "@/lib/seo-content-cms";
 
@@ -59,25 +65,29 @@ export function GeoSeoDashboardClient({ guides }: { guides: SeoGuideEntry[] }) {
             {SEO_MODE_META[SEO_MODE].summary}
           </p>
           <p className="mt-4 font-mono text-[11px] text-taupe">
-            NEXT_PUBLIC_SEO_MODE={SEO_MODE}
+            NEXT_PUBLIC_SEO_MODE={SEO_MODE} · SITE_URL={SITE_CONFIG.siteUrl}
+            {IS_USING_PLACEHOLDER_SITE_URL ? " (PLACEHOLDER — SET PROD URL)" : ""}
           </p>
         </div>
 
         <div className="border border-espresso/14 bg-cream-muted/45 p-6">
-          <p className="editorial-label text-caramel-dark">Haryana Districts</p>
+          <p className="editorial-label text-caramel-dark">Haryana &amp; Journal</p>
           <p className="mt-2 font-display-serif text-4xl">{counts.total}</p>
           <p className="mt-2 text-xs text-espresso/75">
             {counts.candidates} guide candidates · {counts.clustered} regional ·{" "}
-            {counts.hold} hold (no thin page)
+            {counts.hold} hold · {COFFEE_JOURNAL_ARTICLES.length} Coffee Journal
+            articles live
           </p>
         </div>
 
         <div className="border border-espresso/14 bg-cream-muted/45 p-6">
-          <p className="editorial-label text-caramel-dark">CMS Guide Queue</p>
-          <p className="mt-2 font-display-serif text-4xl">{guides.length}</p>
+          <p className="editorial-label text-caramel-dark">NAP &amp; CMS Status</p>
+          <p className="mt-2 font-display-serif text-3xl">
+            {BUSINESS_CONFIG.address.verified ? "Verified NAP" : "NAP Pending"}
+          </p>
           <p className="mt-2 text-xs text-espresso/75">
             {guides.filter((g) => g.status === "published" && g.indexable).length}{" "}
-            published & indexable ·{" "}
+            geo-guides published ·{" "}
             {guides.filter((g) => g.status === "draft").length} draft (noindex)
           </p>
         </div>

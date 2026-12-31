@@ -1,7 +1,11 @@
-import { Suspense } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
+import {
+  BUSINESS_CONFIG,
+  SITE_CONFIG,
+  getVerifiedCityState,
+} from "@/lib/business-config";
 import { buildPageMetadata } from "@/lib/seo";
 import {
   buildBreadcrumbSchema,
@@ -11,10 +15,13 @@ import {
 import { FullMenuClient } from "@/components/menu/FullMenuClient";
 import { EditorialLinkButton } from "@/components/ui/EditorialButton";
 
+const verifiedCityState = getVerifiedCityState();
+
 export const metadata: Metadata = buildPageMetadata({
-  title: "Menu — Coffee, Matcha, Pastries & All-Day Plates",
-  description:
-    "Browse the EMBER & ORCHID sample menu: single-origin espresso, ceremonial matcha, signature drinks, breakfast viennoiserie, desserts, and sourdough tartines.",
+  title: verifiedCityState
+    ? `Café Menu in ${BUSINESS_CONFIG.address.city} | Coffee & Pastries`
+    : "Café Menu — Espresso, Matcha & Pastries",
+  description: `Explore the ${SITE_CONFIG.brandName} menu${verifiedCityState ? ` in ${verifiedCityState}` : ""}: single-origin espresso, smoked cardamom cortado, ceremonial matcha, cold brew pours, pastries, desserts, and sourdough tartines.`,
   path: "/menu",
   image: "/images/menu-espresso.jpg",
   imageAlt: "House double espresso with velvety crema on travertine stone",
@@ -57,30 +64,25 @@ export default function MenuPage() {
         <header className="mt-8 grid gap-8 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-8">
             <p className="editorial-label text-caramel-dark">
-              EMBER & ORCHID · Kitchen & Bar
+              {SITE_CONFIG.brandName} · Kitchen & Bar
+              {verifiedCityState ? ` · ${verifiedCityState}` : ""}
             </p>
             <h1
               style={{ fontSize: "var(--type-display)" }}
               className="mt-4 font-display-serif font-light leading-[1.01] tracking-[-0.02em]"
             >
-              The <em className="italic font-normal">Menu.</em>
+              Coffee, Drinks &amp;{" "}
+              <em className="italic font-normal">Seasonal Kitchen Menu.</em>
             </h1>
           </div>
           <p className="text-base leading-relaxed text-espresso/78 lg:col-span-4">
-            A calm, seasonal selection composed around clear espresso, botanical
-            pours, warm pastry lamination, and savoury plates made to share.
+            A focused selection composed around single-origin espresso,
+            ceremonial matcha, warm laminated viennoiserie, desserts, and savoury
+            sourdough plates.
           </p>
         </header>
 
-        <Suspense
-          fallback={
-            <div className="mt-14 border-t border-espresso/14 py-12 text-sm text-taupe-dark">
-              Loading menu categories…
-            </div>
-          }
-        >
-          <FullMenuClient />
-        </Suspense>
+        <FullMenuClient />
 
         <div className="no-print mt-20 flex flex-col items-start justify-between gap-6 border-t border-espresso/16 pt-12 sm:flex-row sm:items-center">
           <div>
@@ -89,13 +91,18 @@ export default function MenuPage() {
               See something you’d like to linger over?
             </p>
           </div>
-          <EditorialLinkButton
-            href="/visit#enquire"
-            variant="primary-light"
-            withArrow
-          >
-            Plan Your Visit
-          </EditorialLinkButton>
+          <div className="flex flex-wrap gap-4">
+            <EditorialLinkButton
+              href="/visit#enquire"
+              variant="primary-light"
+              withArrow
+            >
+              Plan Your Visit
+            </EditorialLinkButton>
+            <EditorialLinkButton href="/coffee-journal" variant="outline-light">
+              Read Coffee Guides
+            </EditorialLinkButton>
+          </div>
         </div>
       </div>
     </div>

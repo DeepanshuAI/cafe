@@ -666,6 +666,30 @@ export const KEYWORD_PAGE_MAP: KeywordMappingRecord[] = [
     cannibalizationRule:
       "Editorial guides MUST use Article/ItemList schema (never LocalBusiness) and clearly separate third-party cafés from EMBER & ORCHID.",
   },
+  {
+    keywordPattern: "Difference between cappuccino and latte / Cappuccino vs latte vs flat white",
+    intent: "Informational — coffee drink comparison",
+    primaryOwnerRoute: "/coffee-journal/cappuccino-vs-latte-vs-flat-white",
+    activeInModes: ["SINGLE_LOCATION_CAFE", "MULTI_LOCATION_CAFE", "CAFE_DISCOVERY_GUIDE"],
+    cannibalizationRule:
+      "Owned solely by the dedicated journal comparison guide; links contextually to /menu?category=coffee without competing with the Menu page.",
+  },
+  {
+    keywordPattern: "What is cold brew / How cold brew is made / Cold brew vs iced coffee",
+    intent: "Informational — extraction & brewing education",
+    primaryOwnerRoute: "/coffee-journal/what-is-cold-brew-coffee",
+    activeInModes: ["SINGLE_LOCATION_CAFE", "MULTI_LOCATION_CAFE", "CAFE_DISCOVERY_GUIDE"],
+    cannibalizationRule:
+      "Owned solely by the cold brew explainer; links to /menu?category=signature-drinks for cold-steeped menu items.",
+  },
+  {
+    keywordPattern: "How to choose coffee beans / Best coffee brewing methods / Coffee pairings",
+    intent: "Informational — brewing & menu pairing education",
+    primaryOwnerRoute: "/coffee-journal/how-to-choose-coffee-beans-and-brewing-methods & /coffee-journal/coffee-matcha-and-dessert-pairings",
+    activeInModes: ["SINGLE_LOCATION_CAFE", "MULTI_LOCATION_CAFE", "CAFE_DISCOVERY_GUIDE"],
+    cannibalizationRule:
+      "Bean selection & brewing equipment belong on the beans guide; menu pairing intent belongs on the pairing guide.",
+  },
 ];
 
 export const SEO_KPI_FRAMEWORK = [

@@ -26,7 +26,7 @@ export function OurStorySection() {
               </CurtainImageReveal>
               <figcaption className="mt-3 flex items-baseline justify-between gap-4 border-b border-cream/12 pb-2.5 text-xs text-taupe">
                 <span>Unhurried milk texturing and small-batch service.</span>
-                <span className="editorial-label shrink-0">Concept Study</span>
+                <span className="editorial-label shrink-0">Barista Craft</span>
               </figcaption>
             </figure>
           </div>
@@ -49,17 +49,17 @@ export function OurStorySection() {
 
             <Reveal delay={0.12} className="mt-8 grid gap-7 sm:grid-cols-2">
               <p className="text-base leading-relaxed text-cream/80">
-                Ember & Orchid began with a simple question: why do so many
-                neighbourhood cafés feel rushed the moment you sit down? We set
-                out to balance precision coffee craft with the warmth of a quiet
+                Ember & Orchid began with a simple observation: too many
+                neighbourhood cafés feel rushed the moment you sit down. We
+                balanced precision coffee craft with the warmth of a quiet
                 living room—where textures stay honest and hospitality never
                 feels stiff.
               </p>
               <p className="text-base leading-relaxed text-cream/74">
-                Every choice is deliberately unhurried: balanced espresso over
-                loud bitterness, ceramic vessels that hold warmth, fresh
-                seasonal ingredients prepared cleanly, and room to finish a
-                book, a thought, or a conversation.
+                Every choice is deliberate: balanced single-origin espresso over
+                harsh bitterness, stoneware vessels that hold heat, seasonal
+                ingredients prepared cleanly, and room to finish a book or a
+                conversation.
               </p>
             </Reveal>
 
@@ -71,29 +71,35 @@ export function OurStorySection() {
                 <p className="font-display-serif text-2xl text-caramel sm:text-3xl">
                   Small-batch
                 </p>
-                <p className="mt-1 text-xs text-cream/70">Dialed daily</p>
+                <p className="mt-1 text-xs text-cream/75">Dialed daily</p>
               </div>
               <div>
                 <p className="font-display-serif text-2xl text-caramel sm:text-3xl">
                   Seasonal
                 </p>
-                <p className="mt-1 text-xs text-cream/70">Honest plates</p>
+                <p className="mt-1 text-xs text-cream/75">Honest plates</p>
               </div>
               <div>
                 <p className="font-display-serif text-2xl text-caramel sm:text-3xl">
                   Unhurried
                 </p>
-                <p className="mt-1 text-xs text-cream/70">Warm hospitality</p>
+                <p className="mt-1 text-xs text-cream/75">Warm hospitality</p>
               </div>
             </Reveal>
 
-            <Reveal delay={0.26} className="mt-10">
+            <Reveal delay={0.26} className="mt-10 flex flex-wrap gap-4">
               <EditorialLinkButton
                 href="/our-story"
                 variant="outline-dark"
                 withArrow
               >
                 Read Our Story
+              </EditorialLinkButton>
+              <EditorialLinkButton
+                href="/coffee-journal"
+                variant="ghost-dark"
+              >
+                Explore Coffee Journal
               </EditorialLinkButton>
             </Reveal>
           </div>

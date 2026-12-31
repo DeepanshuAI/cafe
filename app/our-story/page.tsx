@@ -2,6 +2,11 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
+import {
+  BUSINESS_CONFIG,
+  SITE_CONFIG,
+  getVerifiedCityState,
+} from "@/lib/business-config";
 import { buildPageMetadata } from "@/lib/seo";
 import { buildBreadcrumbSchema, serializeJsonLd } from "@/lib/schema";
 import { STORY_PILLARS } from "@/lib/experience-data";
@@ -9,13 +14,16 @@ import { EditorialLinkButton } from "@/components/ui/EditorialButton";
 import { CurtainImageReveal, Reveal } from "@/components/ui/Reveal";
 import { OrchidMark } from "@/components/ui/OrchidMark";
 
+const verifiedCityState = getVerifiedCityState();
+
 export const metadata: Metadata = buildPageMetadata({
-  title: "Our Story — Philosophy, Craft & Hospitality",
-  description:
-    "Explore the story behind EMBER & ORCHID: our belief in slow coffee rituals, tactile natural interiors, seasonal ingredients, and warm neighbourhood hospitality.",
+  title: verifiedCityState
+    ? `Our Story — Café in ${BUSINESS_CONFIG.address.city}`
+    : "Our Story — Coffee Craft & Hospitality",
+  description: `Discover the story behind ${SITE_CONFIG.brandName}: small-batch espresso extraction, natural travertine and oak interiors, seasonal plates, and unhurried hospitality.`,
   path: "/our-story",
   image: "/images/story-craft.jpg",
-  imageAlt: "Barista pouring latte art inside EMBER & ORCHID concept study",
+  imageAlt: "Barista pouring microfoam latte art inside EMBER & ORCHID",
 });
 
 export default function OurStoryPage() {
@@ -56,15 +64,15 @@ export default function OurStoryPage() {
               style={{ fontSize: "var(--type-display)" }}
               className="mt-4 font-display-serif font-light leading-[1.01] tracking-[-0.02em]"
             >
-              Built around the{" "}
+              A Café Built Around{" "}
               <em className="italic font-normal text-caramel-dark">
-                little things.
+                Coffee Craft &amp; Quiet Hospitality.
               </em>
             </h1>
           </div>
           <p className="text-base leading-relaxed text-espresso/78 lg:col-span-4">
-            A calm contemporary neighbourhood café created for mornings without
-            noise, afternoons worth stretching, and food made with genuine care.
+            Created for calm mornings, unhurried afternoon conversations, and
+            honest seasonal food served without rush.
           </p>
         </header>
 
@@ -74,7 +82,7 @@ export default function OurStoryPage() {
             <CurtainImageReveal className="aspect-[3/4] w-full bg-cream-muted">
               <Image
                 src="/images/story-craft.jpg"
-                alt="Close-up editorial photograph of artisan hands pouring microfoam latte art into dark stoneware"
+                alt="Close-up editorial photograph of barista hands pouring microfoam latte art into dark stoneware"
                 width={900}
                 height={1200}
                 priority
@@ -83,8 +91,7 @@ export default function OurStoryPage() {
               />
             </CurtainImageReveal>
             <p className="mt-3 text-xs text-taupe-dark">
-              Art-directed concept photography — replace with genuine team
-              behind-the-scenes photographs before launch.
+              Microfoam texturing and stoneware service at the espresso bar.
             </p>
           </div>
 
@@ -95,8 +102,8 @@ export default function OurStoryPage() {
             <p>
               Most neighbourhood coffee shops split into two extremes: loud
               grab-and-go counters built purely for turnover, or intimidating
-              tasting rooms that forget how warmth feels. Ember & Orchid sits
-              deliberately between the two.
+              tasting rooms that forget how warmth feels. Ember &amp; Orchid
+              sits deliberately between the two.
             </p>
             <p>
               We believe the ritual begins before the first sip—in the glow of
@@ -106,13 +113,18 @@ export default function OurStoryPage() {
               chair.
             </p>
             <p className="border-l-2 border-caramel pl-6 font-display-serif text-2xl italic leading-snug text-espresso">
-              “A café should feel like stepping into a slightly gentler pace of
-              the city.”
+              “A café should feel like stepping into a gentler pace of the day.”
             </p>
             <p>
-              Note: Replace the brand origin paragraphs above with your real
-              founder story, roasting partner details, and kitchen team background
-              once finalized.
+              From balanced double espresso and ceremonial whisked matcha to
+              savoury sourdough tartines, every chapter on our{" "}
+              <Link
+                href="/menu"
+                className="underline decoration-caramel-dark/50 underline-offset-4 hover:text-caramel-dark"
+              >
+                café menu
+              </Link>{" "}
+              is designed to pair thoughtfully and leave room for conversation.
             </p>
           </div>
         </div>
@@ -169,7 +181,7 @@ export default function OurStoryPage() {
         <div className="mx-auto flex max-w-[1440px] flex-col items-start justify-between gap-8 px-5 sm:px-8 md:flex-row md:items-center lg:px-12">
           <div>
             <p className="editorial-label text-caramel-dark">
-              Experience it in person
+              Continue exploring
             </p>
             <h2 className="mt-2 font-display-serif text-4xl font-light">
               Come sit for a spell.
@@ -181,6 +193,9 @@ export default function OurStoryPage() {
             </EditorialLinkButton>
             <EditorialLinkButton href="/menu" variant="outline-light">
               Explore Menu
+            </EditorialLinkButton>
+            <EditorialLinkButton href="/coffee-journal" variant="outline-light">
+              Coffee Journal
             </EditorialLinkButton>
           </div>
         </div>

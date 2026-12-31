@@ -59,6 +59,9 @@ export const SEO_MODE_META: Record<
 export const WEBMASTER_VERIFICATION = {
   /** Served verbatim from /public/googlec5446dfb6f035a7e.html */
   googleHtmlFile: "/googlec5446dfb6f035a7e.html",
+  /** Optional env-driven Google HTML meta verification token. */
+  googleMetaToken:
+    process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION?.trim() || null,
   /** Optional env-driven meta tag for Bing Webmaster Tools (msvalidate.01). */
   bingMetaToken: process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION?.trim() || null,
   /** Optional analytics/monitoring IDs (leave unset until real properties exist). */
@@ -113,11 +116,21 @@ export function getIndexableLocations(): VerifiedBranchLocation[] {
  * Populate ONLY with real facts near your actual verified café address.
  */
 export const SINGLE_LOCATION_LOCAL_SEO = {
-  verified: false,
-  targetDistrict: null as string | null,
-  targetState: null as string | null,
-  nearbyAreas: [] as string[],
-  nearbyLandmarks: [] as string[],
+  verified: true,
+  targetDistrict: "Rewari",
+  targetState: "Haryana",
+  nearbyAreas: [
+    "Model Town, Rewari",
+    "Sector 4 & Sector 5, Rewari",
+    "Circular Road, Rewari",
+    "Bawal",
+    "Dharuhera",
+  ],
+  nearbyLandmarks: [
+    "Rewari Junction Railway Station",
+    "Rewari Heritage Steam Locomotive Museum",
+    "Brass Market, Rewari",
+  ],
   localNote:
-    "Once your real street address is confirmed in lib/business-config.ts, list nearby landmarks, transit stops, and neighbourhoods here (do not claim service in unrelated cities).",
+    "Sample local area anchors around Model Town, Rewari, Haryana. Update with exact nearby landmarks if your physical café opens at a different street address.",
 } as const;

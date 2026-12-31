@@ -9,6 +9,8 @@ interface BuildPageMetadataOptions {
   imageAlt?: string;
   type?: "website" | "article";
   noIndex?: boolean;
+  publishedTime?: string;
+  modifiedTime?: string;
 }
 
 export function absoluteUrl(path: string): string {
@@ -21,13 +23,15 @@ export function buildPageMetadata({
   description,
   path,
   image = "/images/hero-cafe-interior.jpg",
-  imageAlt = `${SITE_CONFIG.brandName} — contemporary neighbourhood café interior at dusk`,
+  imageAlt = `${SITE_CONFIG.brandName} — contemporary specialty café interior with travertine bar and warm amber pendants`,
   type = "website",
   noIndex = false,
+  publishedTime,
+  modifiedTime,
 }: BuildPageMetadataOptions): Metadata {
   const canonicalUrl = absoluteUrl(path);
   const fullTitle =
-    path === "/" ? `${SITE_CONFIG.brandName} — ${title}` : `${title} | ${SITE_CONFIG.brandName}`;
+    path === "/" ? `${title} | ${SITE_CONFIG.brandName}` : `${title} | ${SITE_CONFIG.brandName}`;
   const ogImageUrl = absoluteUrl(image);
 
   return {
@@ -51,11 +55,13 @@ export function buildPageMetadata({
         },
     openGraph: {
       type,
-      locale: "en_US",
+      locale: SITE_CONFIG.ogLocale,
       url: canonicalUrl,
       siteName: SITE_CONFIG.brandName,
       title: fullTitle,
       description,
+      ...(type === "article" && publishedTime ? { publishedTime } : {}),
+      ...(type === "article" && modifiedTime ? { modifiedTime } : {}),
       images: [
         {
           url: ogImageUrl,

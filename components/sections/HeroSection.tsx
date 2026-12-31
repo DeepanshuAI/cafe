@@ -5,8 +5,10 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowDown, ArrowUpRight, MapPin } from "lucide-react";
 import {
+  BUSINESS_CONFIG,
   getLocationLabel,
   getOpeningStatus,
+  getVerifiedCityState,
   type LiveOpeningStatus,
 } from "@/lib/business-config";
 import { EditorialLinkButton } from "@/components/ui/EditorialButton";
@@ -64,12 +66,16 @@ export function HeroSection() {
   }, []);
 
   const locationLabel = getLocationLabel();
+  const verifiedCityState = getVerifiedCityState();
+  const eyebrowText = verifiedCityState
+    ? `Specialty Café in ${verifiedCityState}`
+    : `Specialty Coffee, Matcha & Seasonal Kitchen · ${BUSINESS_CONFIG.address.state}`;
 
   return (
     <section
       ref={sectionRef}
       aria-label="Welcome to Ember & Orchid"
-      className="dark-section relative flex h-[100svh] min-h-[640px] max-h-[980px] w-full flex-col justify-between overflow-hidden bg-espresso text-cream"
+      className="dark-section relative flex min-h-[100svh] w-full flex-col justify-between overflow-hidden bg-espresso text-cream md:h-[100svh] md:min-h-[640px] md:max-h-[980px]"
     >
       {/* Parallax Background Photograph — LCP priority */}
       <div
@@ -79,7 +85,7 @@ export function HeroSection() {
         <div className="eo-hero-scale relative h-full w-full">
           <Image
             src="/images/hero-cafe-interior.jpg"
-            alt="Moody contemporary specialty café interior at dusk with curved travertine espresso bar, glowing amber glass pendant lights, and a potted white orchid"
+            alt="EMBER & ORCHID specialty café interior at dusk with curved travertine espresso bar, glowing amber pendant lights, and white orchid"
             fill
             priority
             fetchPriority="high"
@@ -110,21 +116,22 @@ export function HeroSection() {
       {/* Center Editorial Content */}
       <div className="relative z-10 mx-auto flex w-full max-w-[1440px] flex-1 flex-col justify-center px-5 py-8 sm:px-8 lg:px-12">
         <div className="max-w-3xl">
-          <p
-            style={{ animationDelay: "40ms" }}
-            className="eo-fade-up editorial-label flex items-center gap-3 text-caramel"
-          >
-            <span className="inline-block h-px w-8 bg-caramel" aria-hidden="true" />
-            <span>A little escape from the ordinary</span>
+          <p className="eo-fade-up editorial-label flex items-center gap-3 text-caramel">
+            <span className="inline-block h-px w-8 shrink-0 bg-caramel" aria-hidden="true" />
+            <span>{eyebrowText}</span>
           </p>
 
           <h1
             style={{ fontSize: "var(--type-hero)" }}
-            className="mt-5 font-display-serif font-light leading-[0.99] tracking-[-0.02em] text-cream sm:mt-6"
+            className="mt-5 font-display-serif font-light leading-[1.0] tracking-[-0.02em] text-cream sm:mt-6"
           >
             <span className="block overflow-hidden">
-              <span className="eo-line-1 block">Find your moment.</span>
-            </span>
+              <span className="eo-line-1 block">
+                {verifiedCityState
+                  ? `Specialty coffee in ${BUSINESS_CONFIG.address.city}.`
+                  : "Specialty coffee & slow plates."}
+              </span>
+            </span>{" "}
             <span className="block overflow-hidden pb-1">
               <span className="eo-line-2 block">
                 Stay a{" "}
@@ -135,23 +142,18 @@ export function HeroSection() {
             </span>
           </h1>
 
-          <p
-            style={{ animationDelay: "260ms" }}
-            className="eo-fade-up mt-6 max-w-lg text-base leading-relaxed text-cream/85 sm:mt-7 sm:text-lg"
-          >
-            Thoughtfully brewed coffee, beautiful plates and little moments worth
-            slowing down for.
+          <p className="eo-fade-up mt-6 max-w-xl text-base leading-relaxed text-cream/85 sm:mt-7 sm:text-lg">
+            Thoughtfully brewed single-origin espresso, ceremonial matcha,
+            laminated pastries, and seasonal plates shaped for quiet mornings
+            and unhurried evenings.
           </p>
 
-          <div
-            style={{ animationDelay: "360ms" }}
-            className="eo-fade-up mt-9 flex flex-col gap-3.5 sm:mt-10 sm:flex-row sm:items-center sm:gap-5"
-          >
+          <div className="eo-fade-up mt-9 flex flex-col gap-3.5 sm:mt-10 sm:flex-row sm:items-center sm:gap-5">
             <EditorialLinkButton href="/menu" variant="primary-dark" withArrow>
               Explore the Menu
             </EditorialLinkButton>
-            <EditorialLinkButton href="/#the-space" variant="outline-dark">
-              Discover Our Space
+            <EditorialLinkButton href="/visit" variant="outline-dark">
+              Visit & Hours
             </EditorialLinkButton>
           </div>
         </div>

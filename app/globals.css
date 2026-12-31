@@ -37,8 +37,8 @@
   --rule-dark: rgba(245, 239, 229, 0.16);
 
   /* Editorial Fluid Type Scale */
-  --type-hero: clamp(2.35rem, 1.35rem + 5.2vw, 6.9rem);
-  --type-display: clamp(2.4rem, 1.45rem + 3.9vw, 5.25rem);
+  --type-hero: clamp(2.25rem, 1.3rem + 4.8vw, 6.4rem);
+  --type-display: clamp(2.3rem, 1.4rem + 3.7vw, 5.1rem);
   --type-h2: clamp(2.05rem, 1.4rem + 2.6vw, 3.85rem);
   --type-h3: clamp(1.45rem, 1.2rem + 1vw, 2.05rem);
   --type-body: clamp(1rem, 0.96rem + 0.16vw, 1.09rem);
@@ -88,7 +88,7 @@ h4 {
   outline-color: #f5efe5;
 }
 
-/* Subtle warm matte vignette used sparingly on dark editorial chapters (zero raster filter cost) */
+/* Subtle warm matte vignette used sparingly on dark editorial chapters */
 .film-grain {
   position: relative;
 }
@@ -104,32 +104,19 @@ h4 {
     radial-gradient(ellipse 70% 50% at 50% 100%, rgba(16, 10, 8, 0.35), transparent 75%);
 }
 
-/* Lightweight GPU-composited entrance animations */
-@keyframes eoFadeUp {
+/* Lightweight GPU-composited entrance animations (never hide initial hero text at opacity: 0) */
+@keyframes eoFadeLift {
   from {
-    opacity: 0;
-    transform: translate3d(0, 16px, 0);
+    transform: translate3d(0, 12px, 0);
   }
   to {
-    opacity: 1;
-    transform: translate3d(0, 0, 0);
-  }
-}
-
-@keyframes eoLineReveal {
-  from {
-    opacity: 0;
-    transform: translate3d(0, 105%, 0);
-  }
-  to {
-    opacity: 1;
     transform: translate3d(0, 0, 0);
   }
 }
 
 @keyframes eoHeroScale {
   from {
-    transform: scale(1.06);
+    transform: scale(1.04);
   }
   to {
     transform: scale(1);
@@ -145,31 +132,51 @@ h4 {
   }
 }
 
+@keyframes eoPanelIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
 .eo-hero-scale {
-  animation: eoHeroScale 1.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: eoHeroScale 1.25s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .eo-line-1 {
-  animation: eoLineReveal 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.04s both;
+  animation: eoFadeLift 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .eo-line-2 {
-  animation: eoLineReveal 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.14s both;
+  animation: eoFadeLift 0.78s cubic-bezier(0.22, 1, 0.36, 1) 0.06s both;
 }
 
 .eo-fade-up {
-  animation: eoFadeUp 0.72s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: eoFadeLift 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .eo-float-slow {
   animation: eoFloatSlow 4.5s ease-in-out infinite;
 }
 
-/* Scroll reveal states */
+.eo-panel-in {
+  animation: eoPanelIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Scroll reveal states: visible by default in SSR HTML so crawlers & fast paint never miss copy */
 .eo-reveal {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.eo-reveal.eo-reveal-pending {
   opacity: 0;
-  transform: translate3d(0, 20px, 0);
-  transition: opacity 0.68s cubic-bezier(0.22, 1, 0.36, 1), transform 0.68s cubic-bezier(0.22, 1, 0.36, 1);
+  transform: translate3d(0, 18px, 0);
 }
 
 .eo-reveal.is-visible {
@@ -180,14 +187,23 @@ h4 {
 .eo-curtain {
   overflow: hidden;
   contain: layout paint;
-  clip-path: inset(6% 0% 0% 0%);
-  opacity: 0.9;
-  transition: clip-path 0.85s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.65s ease;
+  opacity: 1;
+  clip-path: inset(0% 0% 0% 0%);
+  transition: clip-path 0.8s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.6s ease;
 }
 
 .eo-curtain > * {
-  transform: scale(1.055);
-  transition: transform 1.05s cubic-bezier(0.22, 1, 0.36, 1);
+  transform: scale(1);
+  transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.eo-curtain.eo-curtain-pending {
+  clip-path: inset(5% 0% 0% 0%);
+  opacity: 0.92;
+}
+
+.eo-curtain.eo-curtain-pending > * {
+  transform: scale(1.045);
 }
 
 .eo-curtain.is-visible {

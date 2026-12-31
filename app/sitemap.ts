@@ -1,41 +1,48 @@
 import type { MetadataRoute } from "next";
 import { absoluteUrl } from "@/lib/seo";
+import { COFFEE_JOURNAL_ARTICLES } from "@/lib/coffee-journal-data";
 import { getIndexableLocations, SEO_MODE } from "@/lib/seo-config";
 import { getPublishedIndexableGuides } from "@/lib/seo-content-cms";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const lastModified = new Date("2026-12-23");
+  const coreLastModified = new Date("2026-12-31");
 
   const coreEntries: MetadataRoute.Sitemap = [
     {
       url: absoluteUrl("/"),
-      lastModified,
+      lastModified: coreLastModified,
       changeFrequency: "weekly",
       priority: 1,
     },
     {
       url: absoluteUrl("/menu"),
-      lastModified,
+      lastModified: coreLastModified,
       changeFrequency: "weekly",
       priority: 0.9,
     },
     {
-      url: absoluteUrl("/our-story"),
-      lastModified,
-      changeFrequency: "monthly",
+      url: absoluteUrl("/coffee-journal"),
+      lastModified: coreLastModified,
+      changeFrequency: "weekly",
+      priority: 0.85,
+    },
+    ...COFFEE_JOURNAL_ARTICLES.map((article) => ({
+      url: absoluteUrl(`/coffee-journal/${article.slug}`),
+      lastModified: new Date(article.updatedAt),
+      changeFrequency: "monthly" as const,
       priority: 0.8,
+    })),
+    {
+      url: absoluteUrl("/our-story"),
+      lastModified: coreLastModified,
+      changeFrequency: "monthly",
+      priority: 0.75,
     },
     {
       url: absoluteUrl("/visit"),
-      lastModified,
+      lastModified: coreLastModified,
       changeFrequency: "weekly",
       priority: 0.9,
-    },
-    {
-      url: absoluteUrl("/privacy"),
-      lastModified,
-      changeFrequency: "yearly",
-      priority: 0.3,
     },
   ];
 
@@ -47,7 +54,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
             ? [
                 {
                   url: absoluteUrl("/locations"),
-                  lastModified,
+                  lastModified: coreLastModified,
                   changeFrequency: "weekly" as const,
                   priority: 0.85,
                 },
@@ -73,13 +80,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
       ? [
           {
             url: absoluteUrl("/cafe-guides"),
-            lastModified,
+            lastModified: coreLastModified,
             changeFrequency: "weekly",
             priority: 0.8,
           },
           ...guideRegions.map((region) => ({
             url: absoluteUrl(`/cafe-guides/${region}`),
-            lastModified,
+            lastModified: coreLastModified,
             changeFrequency: "weekly" as const,
             priority: 0.75,
           })),

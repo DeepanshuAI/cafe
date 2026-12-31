@@ -1,53 +1,41 @@
 # EMBER & ORCHID — Geo-SEO Deployment Checklist
 
 ## 1. Environment Variables (Hosting Dashboard)
-Set these variables before requesting indexing:
-- `NEXT_PUBLIC_SITE_URL`: Live canonical origin (no trailing slash), e.g. `https://yourdomain.com`.
+Set these variables in your production deployment dashboard (e.g., Vercel Environment Variables) **before** requesting indexing in Google Search Console:
+- `NEXT_PUBLIC_SITE_URL`: Live canonical origin without trailing slash (e.g., `https://yourdomain.com`).
+  - *Critical*: If left unset outside Vercel, canonical URLs, `sitemap.xml`, `robots.txt`, and JSON-LD fall back to `https://emberandorchid.example`, preventing proper indexing.
 - `NEXT_PUBLIC_SEO_MODE`:
-  - `SINGLE_LOCATION_CAFE` *(default)* — focuses strictly on one real physical café address.
-  - `MULTI_LOCATION_CAFE` — activates `/locations/[slug]` ONLY for verified branches added to `VERIFIED_LOCATIONS` in `lib/seo-config.ts`.
-  - `CAFE_DISCOVERY_GUIDE` — activates `/cafe-guides/` indexing ONLY for entries in `content/seo-guides/guides.json` where `status === "published"`, `indexable === true`, and `verifiedCafes.length > 0`.
-- `NEXT_PUBLIC_BING_SITE_VERIFICATION` *(optional)* — populates `<meta name="msvalidate.01" ...>` automatically for Bing Webmaster Tools.
-- `NEXT_PUBLIC_GA4_ID` *(optional)* — only set once a real analytics property exists.
-- `ENQUIRY_WEBHOOK_URL` *(server-side)* — routes `/api/enquiry` requests to your real inbox/CRM.
+  - `SINGLE_LOCATION_CAFE` *(default)* — optimizes around one verified physical café address plus `/coffee-journal` educational content.
+  - `MULTI_LOCATION_CAFE` — activates `/locations/[slug]` exclusively for real, verified physical branches added to `VERIFIED_LOCATIONS` in `lib/seo-config.ts`.
+  - `CAFE_DISCOVERY_GUIDE` — activates `/cafe-guides/` indexing exclusively for entries in `content/seo-guides/guides.json` where `status === "published"`, `indexable === true`, and `verifiedCafes.length > 0`.
+- `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` *(optional)* — adds `<meta name="google-site-verification" ...>` in addition to `/public/googlec5446dfb6f035a7e.html`.
+- `NEXT_PUBLIC_BING_SITE_VERIFICATION` *(optional)* — populates `<meta name="msvalidate.01" ...>` for Bing Webmaster Tools.
+- `NEXT_PUBLIC_GA4_ID` *(optional)* — loads GA4 non-blockingly and enables `menu_category_select`, `directions_click`, `phone_click`, `email_click`, and `enquiry_submit` conversion events.
+- `ENQUIRY_WEBHOOK_URL` *(server-side)* — forwards `/api/enquiry` visit requests to your real café inbox or CRM.
 
-## 2. Replace Placeholder Business Facts
-Edit `lib/business-config.ts`:
-- Verified street address, neighbourhood, city, postal code, country code (`verified: true`)
-- Verified WGS84 latitude/longitude (`verified: true`)
-- Real phone (`phoneE164`, `phoneDisplay`) and email (`verified: true`)
-- Real Google Maps URL & embed URL
-- Real opening hours schedule + IANA timezone (`hours.verified = true`)
-- Real Instagram URL (if active) and `priceRange`
-- Real customer reviews with permission in `REVIEWS_CONFIG`
+## 2. Replace Placeholder Business Facts (`lib/business-config.ts`)
+Update `BUSINESS_CONFIG` with verified facts (never fabricate addresses, numbers, or hours):
+- `address`: set `verified: true`, `street`, `neighbourhood`, `city`, `district`, `state`, `postalCode`, `displayLine1`, `displayLine2`, `shortLabel`.
+  - *Automatic SEO activation*: Once `address.verified = true` and `city` is populated, homepage/menu/visit page `<title>`, descriptions, H1s, visible NAP blocks, and `CafeOrCoffeeShop` JSON-LD `PostalAddress` activate automatically.
+- `coordinates`: set `verified: true`, `lat`, and `lng`.
+- `contact`: set `verified: true`, `phoneE164`, `phoneDisplay`, `email`, `emailDisplay`.
+- `links`: add verified `googleMapsUrl`, `googleMapsEmbedUrl`, and `instagramUrl`.
+- `hours`: set `verified: true`, keep `timeZone: "Asia/Kolkata"`, and set exact `opens`/`closes` times.
+- `showMenuPrices`: keep `false` until real INR prices are populated in `lib/menu-data.ts`, then set `true`.
+- `REVIEWS_CONFIG`: populate `items`, `verifiedAverageRating`, and `verifiedReviewCount` only from real verified customer reviews with permission.
 
 Edit `lib/seo-config.ts` → `SINGLE_LOCATION_LOCAL_SEO`:
-- Set `verified: true`, `targetDistrict`, `targetState`, `nearbyAreas`, and `nearbyLandmarks` once your real café address is confirmed.
+- Set `verified: true`, `targetDistrict`, `targetState`, `nearbyAreas`, and `nearbyLandmarks` near your real café address.
 
-## 3. Google Search Console
-1. Confirm `https://<your-domain>/googlec5446dfb6f035a7e.html` returns HTTP `200` with text `google-site-verification: googlec5446dfb6f035a7e.html`.
-2. Click **Verify** in Google Search Console.
-3. Submit sitemap: `https://<your-domain>/sitemap.xml`.
-4. Run **URL Inspection** on `/`, `/menu`, `/our-story`, and `/visit` to confirm live rendered HTML, canonicals, and schema.
-5. Monitor **Pages → Indexing** weekly (do not assume URLs in the sitemap are automatically indexed).
+## 3. Google Search Console & Bing Verification
+1. Confirm `https://<your-domain>/googlec5446dfb6f035a7e.html` returns HTTP `200` with `google-site-verification: googlec5446dfb6f035a7e.html`.
+2. Confirm `https://<your-domain>/robots.txt` points `Sitemap:` to your live domain (not `.example` or a preview `.vercel.app` URL).
+3. Submit `https://<your-domain>/sitemap.xml` in Google Search Console and Bing Webmaster Tools.
+4. Run **URL Inspection** on `/`, `/menu`, `/coffee-journal`, `/our-story`, and `/visit` to verify live rendered HTML, user-declared canonicals, and schema.
+5. Review `docs/SEARCH_CONSOLE_GBP_AUDIT.md` for full GSC triage, Google Business Profile setup, and ethical outreach steps.
 
-## 4. Bing Webmaster Tools
-1. Either import the verified property directly from Google Search Console, **or** set `NEXT_PUBLIC_BING_SITE_VERIFICATION` to your Bing meta token, redeploy, and verify.
-2. Submit `https://<your-domain>/sitemap.xml`.
-
-## 5. Google Business Profile (Physical Café Only)
-- Create/verify a Google Business Profile ONLY for your real physical address(es).
-- Match Name, Address, Phone (NAP), hours, and menu link verbatim with `lib/business-config.ts`.
-- Never create virtual offices or fake branch listings for cities where no physical café exists.
-
-## 6. Publishing Editorial Guides (Mode 3 Only)
-Edit `content/seo-guides/guides.json` without modifying application code:
-- Confirm every café listed is real, independently operating, and clearly distinguished from EMBER & ORCHID.
-- Supply verified addresses, opening hours, external websites/Maps links, original or licensed photos, methodology, sources, and `lastUpdated`.
-- Flip `status` to `"published"` and `indexable` to `true` only once the guide provides genuine, distinct value.
-- Incomplete/draft guides stay automatically `noindex` and excluded from `sitemap.xml`.
-
-## 7. Monthly Monitoring Cadence
-Track real measured data only (never fabricate projections as actuals):
-- **Weekly (GSC)**: impressions, clicks, CTR, average position, indexing errors, `/api/enquiry` conversions.
-- **Monthly (GSC + GBP + Analytics)**: non-branded queries, city/district visibility, menu page organic visits, directions & telephone clicks, referring domains.
+## 4. Publishing Geo Editorial Guides (`CAFE_DISCOVERY_GUIDE` Mode Only)
+Edit `content/seo-guides/guides.json`:
+- Confirm every café listed is an independently operated business with verified address, current opening hours, Google Maps URL, external website, and licensed/original photography.
+- Flip `status` to `"published"` and `indexable` to `true` only once the guide delivers substantial independent value.
+- Incomplete drafts automatically remain `noindex` and excluded from `sitemap.xml`.

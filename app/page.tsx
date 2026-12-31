@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { BUSINESS_CONFIG, SITE_CONFIG, getVerifiedCityState } from "@/lib/business-config";
 import { buildPageMetadata } from "@/lib/seo";
 import {
   buildCafeLocalBusinessSchema,
@@ -15,25 +16,37 @@ import { TestimonialsCarousel } from "@/components/sections/TestimonialsCarousel
 import { LocationSection } from "@/components/sections/LocationSection";
 import { FinalCtaSection } from "@/components/sections/FinalCtaSection";
 
+const verifiedCityState = getVerifiedCityState();
+const citySuffix = verifiedCityState ? ` in ${verifiedCityState}` : "";
+const neighbourhoodPrefix =
+  BUSINESS_CONFIG.address.verified && BUSINESS_CONFIG.address.neighbourhood
+    ? `${BUSINESS_CONFIG.address.neighbourhood}, `
+    : "";
+
 export const metadata: Metadata = buildPageMetadata({
-  title: "A Little Escape from the Ordinary | Neighbourhood Café",
-  description:
-    "Discover EMBER & ORCHID — a contemporary neighbourhood café offering thoughtfully brewed coffee, ceremonial matcha, seasonal plates, and warm evening calm.",
+  title: verifiedCityState
+    ? `Café in ${verifiedCityState} | Coffee, Matcha & Plates`
+    : "Specialty Coffee, Matcha & Café Plates",
+  description: verifiedCityState
+    ? `Discover ${SITE_CONFIG.brandName}, a welcoming café in ${neighbourhoodPrefix}${verifiedCityState}. Explore single-origin espresso, ceremonial matcha, baked pastries, desserts, and calm all-day dining.`
+    : `Discover ${SITE_CONFIG.brandName} — thoughtfully brewed espresso, ceremonial matcha, laminated pastries, desserts, and seasonal plates crafted for unhurried moments${citySuffix}.`,
   path: "/",
   image: "/images/hero-cafe-interior.jpg",
   imageAlt:
-    "EMBER & ORCHID contemporary café interior at golden dusk with travertine counter and warm amber pendant lights",
+    "EMBER & ORCHID specialty café interior at dusk with travertine counter and warm amber pendant lights",
 });
 
 export default function HomePage() {
-  const cafeJsonLd = serializeJsonLd(buildCafeLocalBusinessSchema());
+  const cafeSchema = buildCafeLocalBusinessSchema();
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: cafeJsonLd }}
-      />
+      {cafeSchema ? (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: serializeJsonLd(cafeSchema) }}
+        />
+      ) : null}
       <HeroSection />
       <BrandIntroSection />
       <SignatureExperiencesSection />

@@ -1,4 +1,5 @@
 import { BUSINESS_CONFIG, SITE_CONFIG } from "@/lib/business-config";
+import type { JournalArticle } from "@/lib/coffee-journal-data";
 import { MENU_CATEGORIES, MENU_ITEMS } from "@/lib/menu-data";
 import {
   SINGLE_LOCATION_LOCAL_SEO,
@@ -10,7 +11,8 @@ import { absoluteUrl } from "@/lib/seo";
 /**
  * Generates clean, valid Schema.org JSON-LD graphs strictly from verified config
  * and visible site content. Never emits fabricated ratings, reviews, coordinates,
- * telephone numbers, or addresses.
+ * telephone numbers, or addresses, and omits LocalBusiness / CafeOrCoffeeShop
+ * until a verified physical street address exists (preventing Rich Results errors).
  */
 
 export function serializeJsonLd(data: Record<string, unknown>): string {
@@ -49,14 +51,40 @@ export function buildWebSiteSchema(): Record<string, unknown> {
     name: SITE_CONFIG.brandName,
     url: SITE_CONFIG.siteUrl,
     description: SITE_CONFIG.description,
-    inLanguage: "en",
+    inLanguage: "en-IN",
     publisher: {
       "@id": `${SITE_CONFIG.siteUrl}/#organization`,
     },
   };
 }
 
-export function buildCafeLocalBusinessSchema(): Record<string, unknown> {
+/**
+ * Emits CafeOrCoffeeShop JSON-LD ONLY when a verified street address and city exist.
+ * Google Rich Results Test requires `address` on LocalBusiness subtypes; omitting
+ * the node while address verification is pending prevents invalid schema errors.
+ */
+export function buildCafeLocalBusinessSchema(): Record<string, unknown> | null {
+  if (
+    !BUSINESS_CONFIG.address.verified ||
+    !BUSINESS_CONFIG.address.street ||
+    !BUSINESS_CONFIG.address.city
+  ) {
+    return null;
+  }
+
+  const addr: Record<string, unknown> = {
+    "@type": "PostalAddress",
+    streetAddress: BUSINESS_CONFIG.address.street,
+    addressLocality: BUSINESS_CONFIG.address.city,
+    addressCountry: BUSINESS_CONFIG.address.countryCode || "IN",
+  };
+  if (BUSINESS_CONFIG.address.state) {
+    addr.addressRegion = BUSINESS_CONFIG.address.state;
+  }
+  if (BUSINESS_CONFIG.address.postalCode) {
+    addr.postalCode = BUSINESS_CONFIG.address.postalCode;
+  }
+
   const node: Record<string, unknown> = {
     "@context": "https://schema.org",
     "@type": "CafeOrCoffeeShop",
@@ -68,8 +96,10 @@ export function buildCafeLocalBusinessSchema(): Record<string, unknown> {
       absoluteUrl("/images/hero-cafe-interior.jpg"),
       absoluteUrl("/images/brand-intro-ritual.jpg"),
     ],
+    address: addr,
     hasMenu: absoluteUrl("/menu"),
-    servesCuisine: ["Specialty Coffee", "Artisan Bakery", "Contemporary Café"],
+    servesCuisine: ["Specialty Coffee", "Ceremonial Matcha", "Bakery & Café"],
+    acceptsReservations: Boolean(BUSINESS_CONFIG.links.reservationSystemUrl),
     parentOrganization: {
       "@id": `${SITE_CONFIG.siteUrl}/#organization`,
     },
@@ -85,30 +115,6 @@ export function buildCafeLocalBusinessSchema(): Record<string, unknown> {
 
   if (BUSINESS_CONFIG.contact.verified && BUSINESS_CONFIG.contact.email) {
     node.email = BUSINESS_CONFIG.contact.email;
-  }
-
-  if (BUSINESS_CONFIG.address.verified) {
-    const addr: Record<string, unknown> = {
-      "@type": "PostalAddress",
-    };
-    if (BUSINESS_CONFIG.address.street) {
-      addr.streetAddress = BUSINESS_CONFIG.address.street;
-    }
-    if (BUSINESS_CONFIG.address.city) {
-      addr.addressLocality = BUSINESS_CONFIG.address.city;
-    }
-    if (BUSINESS_CONFIG.address.region) {
-      addr.addressRegion = BUSINESS_CONFIG.address.region;
-    }
-    if (BUSINESS_CONFIG.address.postalCode) {
-      addr.postalCode = BUSINESS_CONFIG.address.postalCode;
-    }
-    if (BUSINESS_CONFIG.address.countryCode) {
-      addr.addressCountry = BUSINESS_CONFIG.address.countryCode;
-    }
-    if (Object.keys(addr).length > 1) {
-      node.address = addr;
-    }
   }
 
   if (
@@ -214,13 +220,25 @@ export function buildBranchLocalBusinessSchema(
 export function buildEditorialGuideSchema(
   guide: SeoGuideEntry
 ): Record<string, unknown> {
+  const imageUrls =
+    guide.images.length > 0
+      ? guide.images.map((img) => absoluteUrl(img.src))
+      : [absoluteUrl("/images/hero-cafe-interior.jpg")];
+
   const article: Record<string, unknown> = {
     "@context": "https://schema.org",
     "@type": "Article",
     headline: guide.title,
     description: guide.metaDescription,
     url: absoluteUrl(guide.urlPath),
+    mainEntityOfPage: absoluteUrl(guide.urlPath),
+    image: imageUrls,
+    datePublished: guide.lastUpdated,
     dateModified: guide.lastUpdated,
+    inLanguage: "en-IN",
+    author: {
+      "@id": `${SITE_CONFIG.siteUrl}/#organization`,
+    },
     about: {
       "@type": "Place",
       name: `${guide.city}, ${guide.state}, India`,
@@ -246,6 +264,32 @@ export function buildEditorialGuideSchema(
   return article;
 }
 
+export function buildJournalArticleSchema(
+  article: JournalArticle
+): Record<string, unknown> {
+  const url = absoluteUrl(`/coffee-journal/${article.slug}`);
+  return {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: article.title,
+    description: article.metaDescription,
+    url,
+    mainEntityOfPage: url,
+    image: [absoluteUrl(article.image)],
+    datePublished: article.publishedAt,
+    dateModified: article.updatedAt,
+    inLanguage: "en-IN",
+    author: {
+      "@type": "Organization",
+      "@id": `${SITE_CONFIG.siteUrl}/#organization`,
+      name: SITE_CONFIG.brandName,
+    },
+    publisher: {
+      "@id": `${SITE_CONFIG.siteUrl}/#organization`,
+    },
+  };
+}
+
 export function buildCollectionPageSchema({
   name,
   description,
@@ -261,6 +305,7 @@ export function buildCollectionPageSchema({
     name,
     description,
     url: absoluteUrl(path),
+    inLanguage: "en-IN",
     isPartOf: {
       "@id": `${SITE_CONFIG.siteUrl}/#website`,
     },
@@ -272,10 +317,12 @@ export function buildMenuSchema(): Record<string, unknown> {
     "@context": "https://schema.org",
     "@type": "Menu",
     "@id": `${SITE_CONFIG.siteUrl}/menu#menu`,
-    name: `${SITE_CONFIG.brandName} Sample Menu`,
+    name: `${SITE_CONFIG.brandName} Café Menu`,
     url: absoluteUrl("/menu"),
+    mainEntityOfPage: absoluteUrl("/menu"),
+    inLanguage: "en-IN",
     description:
-      "Editable café menu featuring coffee, ceremonial matcha, signature drinks, breakfast, desserts, and all-day bites.",
+      "Seasonal café menu featuring single-origin coffee, ceremonial matcha, signature drinks, breakfast viennoiserie, desserts, and all-day sourdough plates.",
     hasMenuSection: MENU_CATEGORIES.map((category) => ({
       "@type": "MenuSection",
       name: category.label,

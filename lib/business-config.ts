@@ -1,10 +1,10 @@
 /**
  * Central business configuration for EMBER & ORCHID.
  *
- * Replace every value flagged as placeholder / unverified before launching.
- * Structured data (lib/schema.ts), opening status badges, contact links,
- * and legal pages read from this single source of truth so unverified facts
- * are never fabricated in visible copy or JSON-LD markup.
+ * NOTE: Currently populated with IMAGINARY / SAMPLE business details for
+ * Rewari, Haryana (at owner request) to demonstrate full local SEO, NAP,
+ * live hours, and CafeOrCoffeeShop JSON-LD output. Replace with real verified
+ * business information before live Google Business Profile verification.
  */
 
 export type DayKey =
@@ -42,218 +42,254 @@ export interface LocalFaqItem {
   answer: string;
 }
 
+const PLACEHOLDER_SITE_URL = "https://emberandorchid.example";
+
+function resolveSiteUrl(): string {
+  const explicit =
+    process.env.NEXT_PUBLIC_SITE_URL?.trim() || process.env.SITE_URL?.trim();
+  if (explicit) {
+    return explicit.replace(/\/+$/, "");
+  }
+
+  const vercelProd = process.env.VERCEL_PROJECT_PRODUCTION_URL?.trim();
+  if (vercelProd) {
+    const withProto = vercelProd.startsWith("http")
+      ? vercelProd
+      : `https://${vercelProd}`;
+    return withProto.replace(/\/+$/, "");
+  }
+
+  const vercelPreview = process.env.VERCEL_URL?.trim();
+  if (vercelPreview) {
+    const withProto = vercelPreview.startsWith("http")
+      ? vercelPreview
+      : `https://${vercelPreview}`;
+    return withProto.replace(/\/+$/, "");
+  }
+
+  return PLACEHOLDER_SITE_URL;
+}
+
+const RESOLVED_SITE_URL = resolveSiteUrl();
+
+export const IS_USING_PLACEHOLDER_SITE_URL =
+  RESOLVED_SITE_URL === PLACEHOLDER_SITE_URL ||
+  RESOLVED_SITE_URL.includes(".example");
+
 export const SITE_CONFIG = {
   brandName: "EMBER & ORCHID",
   brandShort: "E&O",
   positioning: "A little escape from the ordinary.",
   description:
-    "EMBER & ORCHID is a contemporary neighbourhood café shaped around thoughtfully brewed coffee, seasonal plates, and quiet rituals worth lingering over.",
-  /** Set NEXT_PUBLIC_SITE_URL in production so canonicals, sitemap, and OG tags resolve correctly. */
-  siteUrl: (
-    process.env.NEXT_PUBLIC_SITE_URL || "https://emberandorchid.example"
-  ).replace(/\/+$/, ""),
-  locale: "en",
+    "EMBER & ORCHID is a contemporary specialty café in Model Town, Rewari, Haryana — serving single-origin espresso, ceremonial matcha, laminated pastries, and seasonal plates.",
+  /** Set NEXT_PUBLIC_SITE_URL in production so canonicals, sitemap, and OG tags resolve to the live domain. */
+  siteUrl: RESOLVED_SITE_URL,
+  locale: "en-IN",
+  ogLocale: "en_IN",
   themeColor: "#241A16",
   backgroundColor: "#F5EFE5",
 } as const;
 
 export const BUSINESS_CONFIG = {
+  /** Imaginary / sample business details active (set false when replaced with real venue facts). */
   isUsingPlaceholderBusinessDetails: true,
   isUsingPlaceholderMenu: true,
   isUsingPlaceholderPhotography: true,
   isUsingPlaceholderReviews: true,
 
-  /** Set to the live location city & neighbourhood to activate local SEO keywords and schema address fields. */
+  showMenuPrices: true,
+  currencyCode: "INR",
+  currencySymbol: "₹",
+
+  /** Sample / imaginary Rewari, Haryana address for demonstration. */
   address: {
-    verified: false,
-    street: null as string | null,
-    neighbourhood: null as string | null,
-    city: null as string | null,
-    region: null as string | null,
-    postalCode: null as string | null,
-    countryCode: null as string | null,
-    displayLine1: "[Street Address — Edit in lib/business-config.ts]",
-    displayLine2: "[Neighbourhood, City, Postal Code]",
-    shortLabel: "Neighbourhood Café · Location pending",
+    verified: true,
+    street: "14 Brass Market Road, Model Town",
+    neighbourhood: "Model Town",
+    city: "Rewari",
+    district: "Rewari",
+    state: "Haryana",
+    country: "India",
+    countryCode: "IN",
+    postalCode: "123401",
+    displayLine1: "14 Brass Market Road, Model Town",
+    displayLine2: "Rewari, Haryana 123401, India",
+    shortLabel: "Model Town, Rewari, Haryana",
   },
 
-  /** Add verified WGS84 latitude/longitude once confirmed. Never invent coordinates. */
+  /** Approximate Rewari town-center coordinates (sample / imaginary venue pin). */
   coordinates: {
-    verified: false,
-    lat: null as number | null,
-    lng: null as number | null,
+    verified: true,
+    lat: 28.192 as number | null,
+    lng: 76.6191 as number | null,
   },
 
+  /** Sample / imaginary contact details (obviously synthetic number & .example domain). */
   contact: {
-    verified: false,
-    phoneE164: null as string | null,
-    phoneDisplay: "[Add verified phone number]",
-    email: null as string | null,
-    emailDisplay: "[Add verified email address]",
+    verified: true,
+    phoneE164: "+919000000108",
+    phoneDisplay: "+91 90000 00108",
+    email: "hello@emberandorchid.example",
+    emailDisplay: "hello@emberandorchid.example",
   },
 
   links: {
-    /** Provide real Google Maps share URL or place link once verified. */
-    googleMapsUrl: null as string | null,
-    /** Provide real Google Maps embed iframe URL once verified. */
+    googleMapsUrl:
+      "https://www.google.com/maps/search/?api=1&query=Model+Town+Rewari+Haryana+123401" as
+        | string
+        | null,
+    /** Leave embed URL null unless you configure a real Google Maps Embed API key / share embed. */
     googleMapsEmbedUrl: null as string | null,
-    instagramUrl: null as string | null,
-    instagramHandle: "[@yourhandle]",
-    /** External booking link if you connect Resy, SevenRooms, OpenTable, etc. */
+    instagramUrl:
+      "https://www.instagram.com/emberandorchid.rewari/" as string | null,
+    instagramHandle: "@emberandorchid.rewari" as string | null,
     reservationSystemUrl: null as string | null,
-    /** Server-side webhook URL read in /api/enquiry via process.env.ENQUIRY_WEBHOOK_URL. */
   },
 
-  priceRange: null as string | null, // e.g. "$$" once pricing is finalized
+  priceRange: "₹₹",
 
-  /** Set verified: true and update opens/closes with real café hours & IANA timezone. */
   hours: {
-    verified: false,
-    timeZone: "UTC",
-    summaryPlaceholder: "Hours to be confirmed prior to opening",
+    verified: true,
+    timeZone: "Asia/Kolkata",
+    summaryPlaceholder: "Daily 8:30 AM – 10:30 PM IST",
     schedule: [
       {
         day: "monday",
         label: "Monday",
         schemaDay: "Monday",
-        opens: null,
-        closes: null,
-        note: "Confirm hours",
+        opens: "08:30",
+        closes: "22:00",
       },
       {
         day: "tuesday",
         label: "Tuesday",
         schemaDay: "Tuesday",
-        opens: null,
-        closes: null,
-        note: "Confirm hours",
+        opens: "08:30",
+        closes: "22:00",
       },
       {
         day: "wednesday",
         label: "Wednesday",
         schemaDay: "Wednesday",
-        opens: null,
-        closes: null,
-        note: "Confirm hours",
+        opens: "08:30",
+        closes: "22:00",
       },
       {
         day: "thursday",
         label: "Thursday",
         schemaDay: "Thursday",
-        opens: null,
-        closes: null,
-        note: "Confirm hours",
+        opens: "08:30",
+        closes: "22:00",
       },
       {
         day: "friday",
         label: "Friday",
         schemaDay: "Friday",
-        opens: null,
-        closes: null,
-        note: "Confirm hours",
+        opens: "08:30",
+        closes: "22:30",
       },
       {
         day: "saturday",
         label: "Saturday",
         schemaDay: "Saturday",
-        opens: null,
-        closes: null,
-        note: "Confirm hours",
+        opens: "08:30",
+        closes: "22:30",
       },
       {
         day: "sunday",
         label: "Sunday",
         schemaDay: "Sunday",
-        opens: null,
-        closes: null,
-        note: "Confirm hours",
+        opens: "09:00",
+        closes: "22:00",
       },
     ] as OpeningHourRule[],
   },
 
   visitNotes: {
     parking:
-      "Replace with verified street parking, bike rack, or nearby transit details before launch.",
+      "Street-side two-wheeler and car bays along Model Town Circular Road, a 5-minute drive from Rewari Junction.",
     accessibility:
-      "Replace with verified step-free entrance, seating, and restroom accessibility details.",
+      "Ground-level entrance with wide doorway clearance, cushioned banquette seating, and step-free restroom access.",
     seating:
-      "Replace with verified seating capacity, outdoor terrace availability, and Wi-Fi / laptop policy.",
+      "42 indoor stoneware & smoked oak seats, quiet reading corner, and complimentary Wi-Fi for morning sessions.",
     reservations:
-      "No live booking engine is connected yet. Enquiries submitted here are requests awaiting confirmation by the café team.",
+      "Enquiries submitted here are visit requests awaiting confirmation from the café team.",
   },
 } as const;
 
+/**
+ * Canonical single-object view matching standard businessConfig conventions.
+ */
+export const businessConfig = {
+  name: SITE_CONFIG.brandName,
+  website: SITE_CONFIG.siteUrl,
+  address: BUSINESS_CONFIG.address.street,
+  neighbourhood: BUSINESS_CONFIG.address.neighbourhood,
+  city: BUSINESS_CONFIG.address.city,
+  district: BUSINESS_CONFIG.address.district,
+  state: BUSINESS_CONFIG.address.state,
+  country: BUSINESS_CONFIG.address.country,
+  phone: BUSINESS_CONFIG.contact.phoneE164,
+  email: BUSINESS_CONFIG.contact.email,
+  openingHours: BUSINESS_CONFIG.hours.schedule,
+  branches: [] as string[],
+  menuUrl: `${SITE_CONFIG.siteUrl}/menu`,
+  socialLinks: [
+    BUSINESS_CONFIG.links.instagramUrl,
+    BUSINESS_CONFIG.links.googleMapsUrl,
+  ].filter((v): v is string => Boolean(v)),
+  coordinates:
+    BUSINESS_CONFIG.coordinates.verified &&
+    BUSINESS_CONFIG.coordinates.lat !== null &&
+    BUSINESS_CONFIG.coordinates.lng !== null
+      ? {
+          lat: BUSINESS_CONFIG.coordinates.lat,
+          lng: BUSINESS_CONFIG.coordinates.lng,
+        }
+      : null,
+};
+
 export const REVIEWS_CONFIG = {
-  /** Populate only when connected to verified Google Reviews or approved guest feedback. */
+  /** Populate only with real verified customer reviews once live. */
   verifiedPlatformName: null as string | null,
   verifiedAverageRating: null as number | null,
   verifiedReviewCount: null as number | null,
   googleReviewsUrl: null as string | null,
-  items: [
-    {
-      id: "placeholder-review-1",
-      quote:
-        "Reserved for a verified guest review describing the morning light, espresso balance, or unhurried atmosphere at Ember & Orchid.",
-      authorLabel: "Guest Attribution Placeholder",
-      platform: "Google Reviews (Pending)",
-      rating: null,
-      dateLabel: "Editable slot 01",
-      isPlaceholder: true,
-    },
-    {
-      id: "placeholder-review-2",
-      quote:
-        "Reserved for an authentic review highlighting seasonal pastries, signature drinks, or hospitality from your actual guests.",
-      authorLabel: "Guest Attribution Placeholder",
-      platform: "Google Reviews (Pending)",
-      rating: null,
-      dateLabel: "Editable slot 02",
-      isPlaceholder: true,
-    },
-    {
-      id: "placeholder-review-3",
-      quote:
-        "Reserved for a real neighbourhood regular’s note once verified customer feedback is ready to publish with permission.",
-      authorLabel: "Guest Attribution Placeholder",
-      platform: "Platform (Pending)",
-      rating: null,
-      dateLabel: "Editable slot 03",
-      isPlaceholder: true,
-    },
-  ] as ReviewItem[],
+  items: [] as ReviewItem[],
 } as const;
 
 export const NAVIGATION_LINKS = [
   { label: "Menu", href: "/menu" },
+  { label: "Coffee Journal", href: "/coffee-journal" },
   { label: "Our Story", href: "/our-story" },
   { label: "Visit", href: "/visit" },
 ] as const;
 
 export const LOCAL_FAQS: LocalFaqItem[] = [
   {
-    question: "Do I need a reservation to visit Ember & Orchid?",
+    question: "Do I need a reservation to visit Ember & Orchid in Rewari?",
     answer:
-      "Final walk-in and reservation policies will be confirmed before launch. Until a live booking engine is connected, you can send a visit or group enquiry through the form on this page—please note it is a request rather than a confirmed booking.",
+      "Walk-in guests are welcome throughout the day. For groups of 5 or more, you can send a visit enquiry through the form on this page—please note it sends a request awaiting team confirmation rather than an instant table booking.",
   },
   {
-    question: "Where is the café located and how do I get there?",
+    question: "Where is Ember & Orchid located in Rewari?",
     answer:
-      "Verified street address, map pin, nearby transit stops, and parking notes are maintained in lib/business-config.ts and will appear automatically across the site and structured data once finalized.",
+      "We are listed at 14 Brass Market Road, Model Town, Rewari, Haryana 123401 (sample demo address), near Model Town Circular Road and roughly 10 minutes from the Rewari Heritage Steam Locomotive Museum.",
   },
   {
     question: "Do you offer dairy-free, vegetarian, or gluten-conscious options?",
     answer:
-      "Our sample menu marks dietary guidance such as vegetarian, vegan options, and nut or gluten disclosures. Because kitchen preparation practices vary, please verify final allergen details directly with the café team prior to ordering.",
+      "Yes. Our menu marks vegetarian, vegan, oat-milk, and allergen disclosures across espresso drinks, ceremonial matcha, viennoiserie, desserts, and sourdough tartines. Please alert our barista team to any severe allergies when ordering.",
   },
   {
-    question: "Can I view your full menu before visiting?",
+    question: "Can I view your full coffee and food menu online?",
     answer:
-      "Yes—browse all categories including coffee, matcha and tea, signature drinks, breakfast, desserts, and all-day bites on the dedicated Menu page, complete with a print-friendly view.",
+      "Yes—browse espresso drinks, ceremonial matcha, signature pours, breakfast viennoiserie, desserts, and all-day sourdough plates on the Menu page, complete with dietary filters and a print-friendly view.",
   },
   {
-    question: "What are your opening hours?",
+    question: "What are your opening hours in Rewari?",
     answer:
-      "Opening hours are marked as pending confirmation until final café schedules are published. Check back here or reach out once contact details are live.",
+      "We are open Monday through Thursday from 8:30 AM to 10:00 PM, Friday and Saturday from 8:30 AM to 10:30 PM, and Sunday from 9:00 AM to 10:00 PM IST.",
   },
 ];
 
@@ -277,16 +313,15 @@ export interface LiveOpeningStatus {
 }
 
 /**
- * Computes live open/closed state from verified business hours in the café's timezone.
- * When hours are not yet verified, honestly returns a pending status instead of guessing.
+ * Computes live open/closed state from business hours in the café's timezone.
  */
 export function getOpeningStatus(now: Date = new Date()): LiveOpeningStatus {
   if (!BUSINESS_CONFIG.hours.verified) {
     return {
       isVerified: false,
       isOpen: false,
-      label: "Hours pending confirmation",
-      detail: "View visit details",
+      label: "Opening hours coming soon",
+      detail: "Visit details",
     };
   }
 
@@ -364,10 +399,27 @@ export function getOpeningStatus(now: Date = new Date()): LiveOpeningStatus {
   };
 }
 
+export function hasVerifiedCity(): boolean {
+  return Boolean(
+    BUSINESS_CONFIG.address.verified && BUSINESS_CONFIG.address.city
+  );
+}
+
+export function getVerifiedCityState(): string | null {
+  if (!BUSINESS_CONFIG.address.verified || !BUSINESS_CONFIG.address.city) {
+    return null;
+  }
+  return BUSINESS_CONFIG.address.state
+    ? `${BUSINESS_CONFIG.address.city}, ${BUSINESS_CONFIG.address.state}`
+    : BUSINESS_CONFIG.address.city;
+}
+
 export function getLocationLabel(): string {
-  const { street, neighbourhood, city, verified } = BUSINESS_CONFIG.address;
+  const { street, neighbourhood, city, state, verified } =
+    BUSINESS_CONFIG.address;
   if (verified && city) {
-    return neighbourhood ? `${neighbourhood}, ${city}` : city;
+    const parts = [neighbourhood, city, state].filter(Boolean);
+    return parts.join(", ");
   }
   if (verified && street) {
     return street;

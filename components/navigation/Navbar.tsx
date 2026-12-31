@@ -3,7 +3,6 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import {
   BUSINESS_CONFIG,
@@ -11,12 +10,10 @@ import {
   SITE_CONFIG,
 } from "@/lib/business-config";
 import { OrchidMark } from "@/components/ui/OrchidMark";
-import { EDITORIAL_EASE } from "@/components/ui/Reveal";
 
 export function Navbar() {
   const pathname = usePathname();
   const isHome = pathname === "/";
-  const prefersReduced = useReducedMotion();
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const toggleRef = useRef<HTMLButtonElement>(null);
@@ -56,7 +53,6 @@ export function Navbar() {
     };
   }, [menuOpen]);
 
-  // Transparent espresso text over light subpage heroes vs crisp cream text over dark home hero.
   const useLightText = isHome ? true : scrolled;
   const barClasses = isHome
     ? scrolled
@@ -89,7 +85,7 @@ export function Navbar() {
 
           <nav
             aria-label="Primary navigation"
-            className="hidden items-center gap-9 md:flex"
+            className="hidden items-center gap-8 lg:gap-9 md:flex"
           >
             {NAVIGATION_LINKS.map((link) => {
               const isActive =
@@ -98,23 +94,15 @@ export function Navbar() {
                 <Link
                   key={link.href}
                   href={link.href}
-                  className={`relative font-sans text-[11px] font-medium uppercase tracking-[0.22em] transition-opacity duration-300 ${
+                  className={`relative font-sans text-[11px] font-medium uppercase tracking-[0.2em] transition-opacity duration-300 ${
                     isActive
                       ? "opacity-100"
-                      : "opacity-78 hover:opacity-100"
+                      : "opacity-80 hover:opacity-100"
                   }`}
                 >
                   {link.label}
                   {isActive ? (
-                    <motion.span
-                      layoutId="active-nav-underline"
-                      transition={
-                        prefersReduced
-                          ? { duration: 0 }
-                          : { duration: 0.4, ease: EDITORIAL_EASE }
-                      }
-                      className="absolute -bottom-1.5 left-0 right-0 h-px bg-caramel"
-                    />
+                    <span className="absolute -bottom-1.5 left-0 right-0 h-px bg-caramel" />
                   ) : null}
                 </Link>
               );
@@ -154,108 +142,92 @@ export function Navbar() {
         </div>
       </header>
 
-      <AnimatePresence>
-        {menuOpen ? (
-          <motion.div
-            id="mobile-navigation-drawer"
-            role="dialog"
-            aria-modal="true"
-            aria-label="Mobile navigation"
-            initial={prefersReduced ? { opacity: 1 } : { opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={prefersReduced ? { opacity: 0 } : { opacity: 0 }}
-            transition={{ duration: 0.35, ease: EDITORIAL_EASE }}
-            className="no-print fixed inset-0 z-[80] flex flex-col justify-between bg-espresso px-6 py-6 text-cream md:hidden overflow-y-auto"
-          >
-            <div className="flex items-center justify-between border-b border-cream/15 pb-5">
-              <Link
-                href="/"
-                onClick={() => setMenuOpen(false)}
-                className="flex items-center gap-3"
-              >
-                <OrchidMark
-                  className="h-7 w-7"
-                  strokePrimary="#F5EFE5"
-                  strokeAccent="#BA7753"
-                />
-                <span className="font-display-serif text-lg tracking-[0.2em] uppercase">
-                  {SITE_CONFIG.brandName}
-                </span>
-              </Link>
-              <button
-                ref={closeRef}
-                type="button"
-                onClick={() => {
-                  setMenuOpen(false);
-                  toggleRef.current?.focus();
-                }}
-                aria-label="Close navigation menu"
-                className="inline-flex h-11 w-11 items-center justify-center border border-cream/25 text-cream transition-colors hover:border-caramel"
-              >
-                <X className="h-5 w-5" aria-hidden="true" />
-              </button>
-            </div>
+      {menuOpen ? (
+        <div
+          id="mobile-navigation-drawer"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Mobile navigation"
+          className="no-print eo-panel-in fixed inset-0 z-[80] flex flex-col justify-between overflow-y-auto bg-espresso px-6 py-6 text-cream md:hidden"
+        >
+          <div className="flex items-center justify-between border-b border-cream/15 pb-5">
+            <Link
+              href="/"
+              onClick={() => setMenuOpen(false)}
+              className="flex items-center gap-3"
+            >
+              <OrchidMark
+                className="h-7 w-7"
+                strokePrimary="#F5EFE5"
+                strokeAccent="#BA7753"
+              />
+              <span className="font-display-serif text-lg tracking-[0.2em] uppercase">
+                {SITE_CONFIG.brandName}
+              </span>
+            </Link>
+            <button
+              ref={closeRef}
+              type="button"
+              onClick={() => {
+                setMenuOpen(false);
+                toggleRef.current?.focus();
+              }}
+              aria-label="Close navigation menu"
+              className="inline-flex h-11 w-11 items-center justify-center border border-cream/25 text-cream transition-colors hover:border-caramel"
+            >
+              <X className="h-5 w-5" aria-hidden="true" />
+            </button>
+          </div>
 
-            <nav aria-label="Mobile menu links" className="my-10 flex flex-col">
-              {[
-                { label: "Home", href: "/", num: "00" },
-                ...NAVIGATION_LINKS.map((l, i) => ({
-                  ...l,
-                  num: `0${i + 1}`,
-                })),
-              ].map((item, idx) => {
-                const active = pathname === item.href;
-                return (
-                  <motion.div
-                    key={item.href}
-                    initial={
-                      prefersReduced ? undefined : { opacity: 0, y: 18 }
-                    }
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{
-                      duration: 0.45,
-                      delay: prefersReduced ? 0 : 0.05 * idx,
-                      ease: EDITORIAL_EASE,
-                    }}
-                    className="border-b border-cream/12"
+          <nav aria-label="Mobile menu links" className="my-10 flex flex-col">
+            {[
+              { label: "Home", href: "/", num: "00" },
+              ...NAVIGATION_LINKS.map((l, i) => ({
+                ...l,
+                num: `0${i + 1}`,
+              })),
+            ].map((item) => {
+              const active =
+                pathname === item.href ||
+                (item.href !== "/" && pathname.startsWith(`${item.href}/`));
+              return (
+                <div key={item.href} className="border-b border-cream/12">
+                  <Link
+                    href={item.href}
+                    onClick={() => setMenuOpen(false)}
+                    className={`flex items-baseline justify-between py-4 ${
+                      active ? "text-caramel" : "text-cream"
+                    }`}
                   >
-                    <Link
-                      href={item.href}
-                      onClick={() => setMenuOpen(false)}
-                      className={`flex items-baseline justify-between py-5 ${
-                        active ? "text-caramel" : "text-cream"
-                      }`}
-                    >
-                      <span className="font-display-serif text-4xl font-light tracking-tight">
-                        {item.label}
-                      </span>
-                      <span className="editorial-label text-taupe">
-                        {item.num}
-                      </span>
-                    </Link>
-                  </motion.div>
-                );
-              })}
-            </nav>
+                    <span className="font-display-serif text-3xl font-light tracking-tight">
+                      {item.label}
+                    </span>
+                    <span className="editorial-label text-taupe">
+                      {item.num}
+                    </span>
+                  </Link>
+                </div>
+              );
+            })}
+          </nav>
 
-            <div className="space-y-5 border-t border-cream/15 pt-6">
-              <p className="text-xs leading-relaxed text-taupe">
-                {BUSINESS_CONFIG.address.verified && BUSINESS_CONFIG.address.city
-                  ? `${BUSINESS_CONFIG.address.displayLine1}, ${BUSINESS_CONFIG.address.displayLine2}`
-                  : BUSINESS_CONFIG.address.shortLabel}
-              </p>
-              <Link
-                href="/visit#enquire"
-                onClick={() => setMenuOpen(false)}
-                className="flex min-h-[50px] w-full items-center justify-center gap-2 bg-cream px-6 py-3.5 font-sans text-[11px] font-medium uppercase tracking-[0.22em] text-espresso transition-colors hover:bg-caramel hover:text-cream"
-              >
-                <span>Plan Your Visit</span>
-                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-              </Link>
-            </div>
-          </motion.div>
-        ) : null}
-      </AnimatePresence>
+          <div className="space-y-5 border-t border-cream/15 pt-6">
+            <p className="text-xs leading-relaxed text-taupe">
+              {BUSINESS_CONFIG.address.verified && BUSINESS_CONFIG.address.city
+                ? `${BUSINESS_CONFIG.address.displayLine1}, ${BUSINESS_CONFIG.address.displayLine2}`
+                : BUSINESS_CONFIG.address.shortLabel}
+            </p>
+            <Link
+              href="/visit#enquire"
+              onClick={() => setMenuOpen(false)}
+              className="flex min-h-[50px] w-full items-center justify-center gap-2 bg-cream px-6 py-3.5 font-sans text-[11px] font-medium uppercase tracking-[0.22em] text-espresso transition-colors hover:bg-caramel hover:text-cream"
+            >
+              <span>Plan Your Visit</span>
+              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+          </div>
+        </div>
+      ) : null}
     </>
   );
 }

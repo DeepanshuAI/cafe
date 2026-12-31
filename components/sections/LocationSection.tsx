@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { ArrowUpRight, Check, Clock, Copy, MapPin, Phone } from "lucide-react";
 import { BUSINESS_CONFIG } from "@/lib/business-config";
+import { trackEvent } from "@/lib/analytics";
 import { EditorialLinkButton } from "@/components/ui/EditorialButton";
 import { OrchidMark } from "@/components/ui/OrchidMark";
 import { Reveal } from "@/components/ui/Reveal";
@@ -21,7 +22,9 @@ export function LocationSection() {
   const fullAddressText = hasVerifiedAddress
     ? [
         BUSINESS_CONFIG.address.street,
+        BUSINESS_CONFIG.address.neighbourhood,
         BUSINESS_CONFIG.address.city,
+        BUSINESS_CONFIG.address.state,
         BUSINESS_CONFIG.address.postalCode,
       ]
         .filter(Boolean)
@@ -79,7 +82,7 @@ export function LocationSection() {
                     <span className="block">
                       {BUSINESS_CONFIG.address.displayLine1}
                     </span>
-                    <span className="block text-espresso/70">
+                    <span className="block text-espresso/75">
                       {BUSINESS_CONFIG.address.displayLine2}
                     </span>
                   </address>
@@ -138,6 +141,9 @@ export function LocationSection() {
                   {hasPhone ? (
                     <a
                       href={`tel:${BUSINESS_CONFIG.contact.phoneE164}`}
+                      onClick={() =>
+                        trackEvent("phone_click", { source: "home_location" })
+                      }
                       className="editorial-link mt-1.5 text-espresso hover:text-caramel-dark"
                     >
                       {BUSINESS_CONFIG.contact.phoneDisplay}
@@ -157,6 +163,9 @@ export function LocationSection() {
                   href={BUSINESS_CONFIG.links.googleMapsUrl!}
                   target="_blank"
                   rel="noopener noreferrer"
+                  onClick={() =>
+                    trackEvent("directions_click", { source: "home_location" })
+                  }
                   className="group inline-flex min-h-[46px] items-center justify-center gap-2.5 bg-espresso px-7 py-3.5 font-sans text-[11px] font-medium uppercase tracking-[0.2em] text-cream transition-colors hover:bg-caramel-dark"
                 >
                   <span>Get Directions</span>
@@ -164,7 +173,7 @@ export function LocationSection() {
                 </a>
               ) : (
                 <EditorialLinkButton href="/visit" variant="primary-light" withArrow>
-                  Get Directions
+                  Visit Details & Hours
                 </EditorialLinkButton>
               )}
 
@@ -178,7 +187,7 @@ export function LocationSection() {
             </p>
           </div>
 
-          {/* Architectural Map / Exterior Placeholder Plate */}
+          {/* Map / Storefront Preview Plate */}
           <Reveal delay={0.12} className="lg:col-span-7">
             <div className="mb-3 flex items-center justify-between gap-4">
               <div
@@ -194,7 +203,7 @@ export function LocationSection() {
                   className={`px-4 py-1.5 font-sans text-[10px] font-medium uppercase tracking-[0.18em] transition-colors ${
                     plateMode === "map"
                       ? "bg-espresso text-cream"
-                      : "text-espresso/70 hover:text-espresso"
+                      : "text-espresso/75 hover:text-espresso"
                   }`}
                 >
                   Map View
@@ -207,14 +216,16 @@ export function LocationSection() {
                   className={`px-4 py-1.5 font-sans text-[10px] font-medium uppercase tracking-[0.18em] transition-colors ${
                     plateMode === "exterior"
                       ? "bg-espresso text-cream"
-                      : "text-espresso/70 hover:text-espresso"
+                      : "text-espresso/75 hover:text-espresso"
                   }`}
                 >
-                  Storefront Slot
+                  Storefront
                 </button>
               </div>
-              <span className="editorial-label text-taupe-dark hidden sm:inline">
-                Verified assets pending
+              <span className="editorial-label hidden text-taupe-dark sm:inline">
+                {hasVerifiedAddress
+                  ? `${BUSINESS_CONFIG.address.city}, ${BUSINESS_CONFIG.address.state}`
+                  : "Haryana, India"}
               </span>
             </div>
 
@@ -231,7 +242,6 @@ export function LocationSection() {
                 </div>
               ) : (
                 <div className="relative flex aspect-[16/10] w-full flex-col items-center justify-center overflow-hidden border border-espresso/16 bg-cream p-8 text-center">
-                  {/* Minimal Architectural Street-Grid Pattern (honest non-fake coordinates) */}
                   <svg
                     aria-hidden="true"
                     viewBox="0 0 800 500"
@@ -244,28 +254,56 @@ export function LocationSection() {
                       <line x1="150" y1="0" x2="150" y2="500" />
                       <line x1="340" y1="0" x2="340" y2="500" />
                       <line x1="560" y1="0" x2="560" y2="500" />
-                      <path d="M90 500 Q 320 260 720 40" stroke="#BA7753" strokeWidth="1.2" strokeDasharray="5 6" />
-                      <circle cx="400" cy="250" r="68" stroke="#838675" strokeDasharray="4 4" />
+                      <path
+                        d="M90 500 Q 320 260 720 40"
+                        stroke="#BA7753"
+                        strokeWidth="1.2"
+                        strokeDasharray="5 6"
+                      />
+                      <circle
+                        cx="400"
+                        cy="250"
+                        r="68"
+                        stroke="#838675"
+                        strokeDasharray="4 4"
+                      />
                       <circle cx="400" cy="250" r="126" stroke="#D9CEC0" />
                     </g>
                   </svg>
 
-                  <div className="relative z-10 flex max-w-md flex-col items-center bg-cream/92 px-7 py-6 border border-espresso/12">
+                  <div className="relative z-10 flex max-w-md flex-col items-center border border-espresso/12 bg-cream/92 px-7 py-6">
                     <span className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-espresso text-cream">
                       <MapPin className="h-5 w-5" aria-hidden="true" />
                     </span>
                     <p className="mt-4 editorial-label text-caramel-dark">
-                      Interactive Map Placeholder
+                      {hasMapsUrl ? "Directions & Location" : "Directions & Map"}
                     </p>
                     <p className="mt-2 font-display-serif text-2xl text-espresso">
-                      Verified location pin awaiting setup
+                      {hasVerifiedAddress
+                        ? `${BUSINESS_CONFIG.address.neighbourhood ? `${BUSINESS_CONFIG.address.neighbourhood}, ` : ""}${BUSINESS_CONFIG.address.city}`
+                        : "Interactive map & directions coming soon"}
                     </p>
-                    <p className="mt-2 text-xs leading-relaxed text-espresso/72">
-                      Add your real Google Maps embed URL and place link in{" "}
-                      <span className="font-medium">lib/business-config.ts</span>{" "}
-                      to display live directions—no fabricated coordinates are
-                      used.
+                    <p className="mt-2 text-xs leading-relaxed text-espresso/75">
+                      {hasMapsUrl
+                        ? `${BUSINESS_CONFIG.address.displayLine1}, ${BUSINESS_CONFIG.address.displayLine2}`
+                        : "Verified Google Maps directions and landmarks will appear here ahead of opening."}
                     </p>
+                    {hasMapsUrl ? (
+                      <a
+                        href={BUSINESS_CONFIG.links.googleMapsUrl!}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={() =>
+                          trackEvent("directions_click", {
+                            source: "home_map_card",
+                          })
+                        }
+                        className="mt-4 inline-flex items-center gap-1.5 bg-espresso px-5 py-2.5 font-sans text-[10px] font-medium uppercase tracking-[0.2em] text-cream transition-colors hover:bg-caramel-dark"
+                      >
+                        <span>Open in Google Maps</span>
+                        <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                      </a>
+                    ) : null}
                   </div>
                 </div>
               )
@@ -277,15 +315,14 @@ export function LocationSection() {
                   strokeAccent="#8E4F2F"
                 />
                 <p className="mt-4 editorial-label text-caramel-dark">
-                  Authentic Storefront Photography Slot
+                  Café Exterior
                 </p>
                 <p className="mt-2 max-w-md font-display-serif text-2xl text-espresso">
-                  Reserved for a real photograph of your café exterior
+                  Storefront photography will be published upon opening
                 </p>
-                <p className="mt-2 max-w-sm text-xs leading-relaxed text-espresso/72">
-                  We intentionally left this exterior slot open rather than
-                  showing a fabricated building that could mislead visiting
-                  guests.
+                <p className="mt-2 max-w-sm text-xs leading-relaxed text-espresso/75">
+                  Check the Visit page for opening announcements, accessibility
+                  notes, and visit enquiries.
                 </p>
               </div>
             )}

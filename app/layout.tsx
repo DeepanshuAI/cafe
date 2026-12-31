@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import Script from "next/script";
 import { Cormorant_Garamond, Manrope } from "next/font/google";
 import "./globals.css";
 import { SITE_CONFIG } from "@/lib/business-config";
@@ -36,10 +37,23 @@ export const viewport: Viewport = {
   initialScale: 1,
 };
 
+const verificationConfig: Metadata["verification"] = {
+  ...(WEBMASTER_VERIFICATION.googleMetaToken
+    ? { google: WEBMASTER_VERIFICATION.googleMetaToken }
+    : {}),
+  ...(WEBMASTER_VERIFICATION.bingMetaToken
+    ? {
+        other: {
+          "msvalidate.01": WEBMASTER_VERIFICATION.bingMetaToken,
+        },
+      }
+    : {}),
+};
+
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_CONFIG.siteUrl),
   title: {
-    default: `${SITE_CONFIG.brandName} — Contemporary Neighbourhood Café`,
+    default: `${SITE_CONFIG.brandName} — Specialty Coffee, Matcha & Seasonal Café`,
     template: `%s | ${SITE_CONFIG.brandName}`,
   },
   description: SITE_CONFIG.description,
@@ -48,14 +62,8 @@ export const metadata: Metadata = {
     icon: [{ url: "/icon.svg", type: "image/svg+xml" }],
     apple: [{ url: "/icon.svg" }],
   },
-  ...(WEBMASTER_VERIFICATION.bingMetaToken
-    ? {
-        verification: {
-          other: {
-            "msvalidate.01": WEBMASTER_VERIFICATION.bingMetaToken,
-          },
-        },
-      }
+  ...(Object.keys(verificationConfig).length > 0
+    ? { verification: verificationConfig }
     : {}),
 };
 
@@ -66,10 +74,12 @@ export default function RootLayout({
 }>) {
   const organizationJsonLd = serializeJsonLd(buildOrganizationSchema());
   const webSiteJsonLd = serializeJsonLd(buildWebSiteSchema());
+  const ga4Id = WEBMASTER_VERIFICATION.ga4MeasurementId;
 
   return (
     <html
-      lang="en"
+      lang={SITE_CONFIG.locale}
+      data-scroll-behavior="smooth"
       className={`${cormorant.variable} ${manrope.variable}`}
       suppressHydrationWarning
     >
@@ -89,6 +99,18 @@ export default function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: webSiteJsonLd }}
         />
+
+        {ga4Id ? (
+          <>
+            <Script
+              src={`https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(ga4Id)}`}
+              strategy="afterInteractive"
+            />
+            <Script id="ga4-init" strategy="afterInteractive">
+              {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}window.gtag=gtag;gtag('js',new Date());gtag('config','${ga4Id}',{anonymize_ip:true});`}
+            </Script>
+          </>
+        ) : null}
 
         <SmoothScrollProvider>
           <ScrollProgress />

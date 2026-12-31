@@ -75,18 +75,23 @@ export function CinematicFeatureSection() {
 
             <Reveal delay={0.12} className="mt-8 max-w-md lg:pl-12">
               <p className="text-base leading-relaxed text-cream/80">
-                Every espresso shot is weighed, tasted, and adjusted across the
-                day. Chocolate ganache settles slowly before service. Warm plates
-                leave the counter the moment texture and aroma peak—never rushed
-                into a queue.
+                Every espresso shot is weighed, tasted, and dialed in across the
+                day. Chocolate ganache settles slowly before service, and warm
+                plates leave the kitchen when texture and aroma peak.
               </p>
-              <div className="mt-8">
+              <div className="mt-8 flex flex-wrap gap-5">
                 <EditorialLinkButton
                   href="/menu?category=desserts"
                   variant="ghost-dark"
                   withArrow
                 >
                   Explore desserts & coffee
+                </EditorialLinkButton>
+                <EditorialLinkButton
+                  href="/coffee-journal/coffee-matcha-and-dessert-pairings"
+                  variant="ghost-dark"
+                >
+                  Pairing notes
                 </EditorialLinkButton>
               </div>
             </Reveal>
@@ -107,7 +112,7 @@ export function CinematicFeatureSection() {
               </CurtainImageReveal>
             </div>
             <p className="mt-4 text-right font-sans text-[11px] uppercase tracking-[0.18em] text-taupe lg:ml-auto lg:max-w-[680px]">
-              Art-directed placeholder · Warm ganache & espresso study
+              70% espresso ganache & flaky sea salt study
             </p>
           </div>
         </div>

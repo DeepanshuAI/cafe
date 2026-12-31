@@ -1,4 +1,6 @@
 import Image from "next/image";
+import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
 import { CurtainImageReveal, Reveal } from "@/components/ui/Reveal";
 import { OrchidMark } from "@/components/ui/OrchidMark";
 
@@ -32,15 +34,22 @@ export function BrandIntroSection() {
 
             <Reveal delay={0.14} className="mt-9 max-w-xl space-y-5">
               <p className="text-lg leading-relaxed text-espresso/88 sm:text-xl font-light">
-                Some days call for a little more than a caffeine fix. A quiet
-                corner, something freshly made, a conversation that lasts longer
-                than expected.
+                Some days call for more than a hurried caffeine stop. A quiet
+                table, single-origin espresso pulled with care, warm pastry, and
+                a conversation that stretches unhurriedly.
               </p>
               <p className="text-base leading-relaxed text-espresso/75">
-                That’s the kind of place we wanted to create—shaped around the
-                scent of warm pastry, the weight of stoneware in your palm, and
-                light that shifts gently from morning clarity to twilight calm.
+                EMBER & ORCHID pairs precision coffee and ceremonial matcha
+                craft with natural travertine, smoked oak, and warm acoustics
+                that move smoothly from morning light to twilight calm.
               </p>
+              <Link
+                href="/our-story"
+                className="editorial-link inline-flex items-center gap-2 pt-1 text-xs font-medium uppercase tracking-[0.2em] text-caramel-dark hover:text-espresso"
+              >
+                <span>Read our café philosophy</span>
+                <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </Link>
             </Reveal>
 
             <Reveal
@@ -52,12 +61,12 @@ export function BrandIntroSection() {
                 strokePrimary="#241A16"
                 strokeAccent="#8E4F2F"
               />
-              <p className="text-xs leading-relaxed text-espresso/72 max-w-sm">
+              <p className="max-w-sm text-xs leading-relaxed text-espresso/72">
                 <span className="editorial-label block text-espresso">
                   Ritual, not rush
                 </span>
-                Coffee is more than a beverage. Every detail—music, aroma,
-                texture, and company—belongs to the pour.
+                Every detail—extraction weight, milk texture, stoneware warmth,
+                and seasonal ingredients—belongs to the pour.
               </p>
             </Reveal>
           </div>
@@ -77,7 +86,7 @@ export function BrandIntroSection() {
               </CurtainImageReveal>
               <figcaption className="mt-3.5 flex items-baseline justify-between gap-4 border-b border-espresso/12 pb-2.5 text-xs text-taupe-dark">
                 <span>Morning light, linen shadows, and stoneware calm.</span>
-                <span className="editorial-label shrink-0">Concept Still</span>
+                <span className="editorial-label shrink-0">Interior Study</span>
               </figcaption>
             </figure>
           </div>

@@ -13,6 +13,8 @@ import {
 import {
   BUSINESS_CONFIG,
   LOCAL_FAQS,
+  SITE_CONFIG,
+  getVerifiedCityState,
 } from "@/lib/business-config";
 import { buildPageMetadata } from "@/lib/seo";
 import {
@@ -21,18 +23,22 @@ import {
   serializeJsonLd,
 } from "@/lib/schema";
 import { EnquiryForm } from "@/components/forms/EnquiryForm";
+import { TrackedAnchor } from "@/components/ui/TrackedLink";
+
+const verifiedCityState = getVerifiedCityState();
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Visit Us — Location, Hours, Directions & Enquiries",
-  description:
-    "Plan your visit to EMBER & ORCHID. Find location details, opening hours status, accessibility notes, local FAQs, and submit a visit enquiry request.",
+  title: verifiedCityState
+    ? `Visit Our Café in ${BUSINESS_CONFIG.address.city} | Hours & Directions`
+    : "Visit Us — Hours, Directions & Enquiries",
+  description: `Plan your visit to ${SITE_CONFIG.brandName}${verifiedCityState ? ` in ${verifiedCityState}` : ""}. Check location details, opening hours, accessibility notes, local FAQs, and send a table enquiry.`,
   path: "/visit",
   image: "/images/gallery-counter.jpg",
   imageAlt: "EMBER & ORCHID architectural travertine coffee counter",
 });
 
 export default function VisitPage() {
-  const cafeJsonLd = serializeJsonLd(buildCafeLocalBusinessSchema());
+  const cafeSchema = buildCafeLocalBusinessSchema();
   const breadcrumbJsonLd = serializeJsonLd(
     buildBreadcrumbSchema([
       { name: "Home", path: "/" },
@@ -50,10 +56,12 @@ export default function VisitPage() {
 
   return (
     <div className="bg-cream pt-28 pb-24 text-espresso md:pt-36 md:pb-32">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: cafeJsonLd }}
-      />
+      {cafeSchema ? (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: serializeJsonLd(cafeSchema) }}
+        />
+      ) : null}
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: breadcrumbJsonLd }}
@@ -76,18 +84,32 @@ export default function VisitPage() {
         <header className="mt-8 grid gap-8 border-b border-espresso/14 pb-12 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-8">
             <p className="editorial-label text-caramel-dark">
-              Visit & Enquiries
+              Visit &amp; Enquiries
+              {verifiedCityState ? ` · ${verifiedCityState}` : ""}
             </p>
             <h1
               style={{ fontSize: "var(--type-display)" }}
               className="mt-4 font-display-serif font-light leading-[1.01] tracking-[-0.02em]"
             >
-              Your little corner{" "}
-              <em className="italic font-normal">is waiting.</em>
+              {verifiedCityState ? (
+                <>
+                  Find Us in{" "}
+                  <em className="italic font-normal">
+                    {BUSINESS_CONFIG.address.city}.
+                  </em>
+                </>
+              ) : (
+                <>
+                  Visit Our Café —{" "}
+                  <em className="italic font-normal">
+                    Hours, Location &amp; Enquiries.
+                  </em>
+                </>
+              )}
             </h1>
           </div>
           <p className="text-base leading-relaxed text-espresso/78 lg:col-span-4">
-            Directions, verified hours status, accessibility guidance, and a
+            Directions, opening hours updates, accessibility guidance, and a
             simple request form for visits or small gatherings.
           </p>
         </header>
@@ -112,19 +134,21 @@ export default function VisitPage() {
                   </span>
                 </address>
                 {hasMapsUrl ? (
-                  <a
+                  <TrackedAnchor
                     href={BUSINESS_CONFIG.links.googleMapsUrl!}
                     target="_blank"
                     rel="noopener noreferrer"
+                    eventName="directions_click"
+                    eventParams={{ source: "visit_page" }}
                     className="editorial-link mt-4 text-xs uppercase tracking-[0.2em] text-caramel-dark hover:text-espresso"
                   >
                     Open in Google Maps
                     <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-                  </a>
+                  </TrackedAnchor>
                 ) : (
                   <p className="mt-3 text-xs text-taupe-dark">
-                    Add verified Google Maps URL in{" "}
-                    <span className="font-medium">lib/business-config.ts</span>.
+                    Verified Google Maps directions will appear here once the
+                    location opens.
                   </p>
                 )}
               </div>
@@ -145,10 +169,8 @@ export default function VisitPage() {
                 <p className="mt-3 flex items-start gap-2 text-xs text-caramel-dark">
                   <Info className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                   <span>
-                    Hours are pending confirmation. Update{" "}
-                    <code>hours.verified = true</code> and schedule times in{" "}
-                    <code>lib/business-config.ts</code> to enable live open/closed
-                    indicators.
+                    Opening hours will be finalized and published here ahead of
+                    launch.
                   </span>
                 </p>
               ) : null}
@@ -164,7 +186,7 @@ export default function VisitPage() {
                       rule.opens &&
                       rule.closes
                         ? `${rule.opens} – ${rule.closes}`
-                        : rule.note || "Pending confirmation"}
+                        : rule.note || "To be confirmed"}
                     </dd>
                   </div>
                 ))}
@@ -177,12 +199,14 @@ export default function VisitPage() {
               <div className="flex items-center gap-3 text-sm">
                 <Phone className="h-4 w-4 text-caramel-dark" aria-hidden="true" />
                 {hasPhone ? (
-                  <a
+                  <TrackedAnchor
                     href={`tel:${BUSINESS_CONFIG.contact.phoneE164}`}
+                    eventName="phone_click"
+                    eventParams={{ source: "visit_page" }}
                     className="editorial-link text-espresso hover:text-caramel-dark"
                   >
                     {BUSINESS_CONFIG.contact.phoneDisplay}
-                  </a>
+                  </TrackedAnchor>
                 ) : (
                   <span className="text-espresso/75">
                     {BUSINESS_CONFIG.contact.phoneDisplay}
@@ -192,12 +216,14 @@ export default function VisitPage() {
               <div className="flex items-center gap-3 text-sm">
                 <Mail className="h-4 w-4 text-caramel-dark" aria-hidden="true" />
                 {hasEmail ? (
-                  <a
+                  <TrackedAnchor
                     href={`mailto:${BUSINESS_CONFIG.contact.email}`}
+                    eventName="email_click"
+                    eventParams={{ source: "visit_page" }}
                     className="editorial-link text-espresso hover:text-caramel-dark"
                   >
                     {BUSINESS_CONFIG.contact.emailDisplay}
-                  </a>
+                  </TrackedAnchor>
                 ) : (
                   <span className="text-espresso/75">
                     {BUSINESS_CONFIG.contact.emailDisplay}
@@ -223,23 +249,52 @@ export default function VisitPage() {
               <div className="relative flex aspect-[16/10] w-full flex-col items-center justify-center border border-dashed border-espresso/30 bg-cream-muted/55 p-8 text-center">
                 <MapPin className="h-7 w-7 text-caramel-dark" aria-hidden="true" />
                 <p className="mt-4 editorial-label text-caramel-dark">
-                  Google Maps Integration Slot
+                  Location &amp; Directions
                 </p>
                 <p className="mt-2 max-w-md font-display-serif text-2xl text-espresso">
-                  Interactive map activates once verified coordinates are supplied
+                  {verifiedCityState
+                    ? `${BUSINESS_CONFIG.address.displayLine1}, ${verifiedCityState}`
+                    : "Interactive map & street directions coming soon"}
                 </p>
-                <p className="mt-2 max-w-md text-xs leading-relaxed text-espresso/72">
-                  Set <code>links.googleMapsEmbedUrl</code> and{" "}
-                  <code>links.googleMapsUrl</code> in{" "}
-                  <code>lib/business-config.ts</code>. No fabricated map pin or
-                  coordinates are displayed.
+                <p className="mt-2 max-w-md text-xs leading-relaxed text-espresso/75">
+                  {hasMapsUrl ? (
+                    <>
+                      Open direct map navigation or browse our{" "}
+                      <Link href="/menu" className="underline hover:text-caramel-dark">
+                        full menu
+                      </Link>{" "}
+                      before sending a visit enquiry below.
+                    </>
+                  ) : (
+                    <>
+                      Verified Google Maps coordinates, landmarks, and transit notes
+                      will be published here prior to opening. Meanwhile, browse our{" "}
+                      <Link href="/menu" className="underline hover:text-caramel-dark">
+                        full menu
+                      </Link>{" "}
+                      or send a visit enquiry below.
+                    </>
+                  )}
                 </p>
+                {hasMapsUrl ? (
+                  <TrackedAnchor
+                    href={BUSINESS_CONFIG.links.googleMapsUrl!}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    eventName="directions_click"
+                    eventParams={{ source: "visit_map_card" }}
+                    className="mt-5 inline-flex items-center gap-2 bg-espresso px-6 py-3 font-sans text-[11px] font-medium uppercase tracking-[0.2em] text-cream transition-colors hover:bg-caramel-dark"
+                  >
+                    <span>Open Google Maps</span>
+                    <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  </TrackedAnchor>
+                ) : null}
               </div>
             )}
 
             <div className="grid gap-6 sm:grid-cols-3">
               <div className="border-t border-espresso/16 pt-4">
-                <h3 className="editorial-label text-espresso">Parking & Transit</h3>
+                <h3 className="editorial-label text-espresso">Parking &amp; Transit</h3>
                 <p className="mt-2 text-xs leading-relaxed text-espresso/75">
                   {BUSINESS_CONFIG.visitNotes.parking}
                 </p>
@@ -268,7 +323,7 @@ export default function VisitPage() {
         >
           <div className="lg:col-span-5">
             <p className="editorial-label text-caramel-dark">
-              Request, not booking
+              Visit Request
             </p>
             <h2
               id="enquire-heading"
@@ -279,8 +334,8 @@ export default function VisitPage() {
             </h2>
             <p className="mt-5 text-sm leading-relaxed text-espresso/78">
               Share your preferred date, time, party size, and any seating or
-              dietary notes. Because no live booking engine is connected yet,
-              submitting sends a request only and does not confirm a table.
+              dietary notes. Submitting sends a visit request awaiting reply
+              from the café team rather than an instant confirmed reservation.
             </p>
           </div>
           <div className="lg:col-span-7">
