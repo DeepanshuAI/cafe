@@ -637,26 +637,26 @@ export const KEYWORD_PAGE_MAP: KeywordMappingRecord[] = [
   {
     keywordPattern: "Best cafes in Gurugram / Best breakfast cafes in Gurugram",
     intent: "Commercial discovery (or branch if verified)",
-    primaryOwnerRoute: "/locations/gurugram OR /cafe-guides/gurugram/best-breakfast-cafes",
-    activeInModes: ["MULTI_LOCATION_CAFE", "CAFE_DISCOVERY_GUIDE"],
+    primaryOwnerRoute: "/cafe-guides/gurugram/best-breakfast-cafes",
+    activeInModes: ["SINGLE_LOCATION_CAFE", "MULTI_LOCATION_CAFE", "CAFE_DISCOVERY_GUIDE"],
     cannibalizationRule:
-      "Never index both a thin branch page and a duplicate guide for the exact same query; separate transactional visit intent from editorial roundup intent.",
+      "Owned by the verified Gurugram editorial guide; single-city wrapper /cafe-guides/gurugram stays noindex.",
   },
   {
-    keywordPattern: "Best breakfast cafes in Haryana / Best cafes in Haryana / Coffee shops in Haryana",
+    keywordPattern: "Best cafes in Haryana / Coffee shops in Haryana",
     intent: "Regional discovery",
-    primaryOwnerRoute: "/cafe-guides/haryana",
-    activeInModes: ["CAFE_DISCOVERY_GUIDE"],
+    primaryOwnerRoute: "/cafe-guides/haryana & /cafe-guides/haryana/cafe-culture-guide",
+    activeInModes: ["SINGLE_LOCATION_CAFE", "MULTI_LOCATION_CAFE", "CAFE_DISCOVERY_GUIDE"],
     cannibalizationRule:
-      "State hub owns broad Haryana intent; individual town guides own town-specific modifiers only once verified listings exist.",
+      "State hub (/cafe-guides/haryana) aggregates district links; overview article owns regional corridor discovery.",
   },
   {
-    keywordPattern: "Best cafe in Sonipat / Coffee shops in Rewari / Cafes in Faridabad / Coffee shops in Rohtak",
-    intent: "Town-level discovery",
-    primaryOwnerRoute: "/cafe-guides/haryana/[town-slug]",
-    activeInModes: ["CAFE_DISCOVERY_GUIDE"],
+    keywordPattern: "Cafes in Faridabad / Sonipat / Rohtak / Karnal / Panchkula / Kurukshetra / Hisar / Ambala",
+    intent: "District-level discovery",
+    primaryOwnerRoute: "/cafe-guides/[district]/best-cafes",
+    activeInModes: ["SINGLE_LOCATION_CAFE", "MULTI_LOCATION_CAFE", "CAFE_DISCOVERY_GUIDE"],
     cannibalizationRule:
-      "Keep unpublished until each town has ≥3 verified independent cafés, real photos, opening hours, and distinct neighbourhood context.",
+      "Published only with >=3 independently verified venues, real addresses, and distinct local commentary; single-city [region] hubs stay noindex.",
   },
   {
     keywordPattern: "Cafe in Jaipur / Best coffee shops in Goa / Best cafe in Manali / Cafes in Delhi",

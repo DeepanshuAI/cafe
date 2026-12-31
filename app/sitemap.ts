@@ -69,32 +69,48 @@ export default function sitemap(): MetadataRoute.Sitemap {
         ]
       : [];
 
-  // Mode 3: CAFE_DISCOVERY_GUIDE — add ONLY published, indexable, verified guides.
+  // Editorial discovery guides — index hub + regional Haryana/India hubs + verified published guides
+  // (single-city region wrappers remain noindex to prevent 1-item page cannibalization).
   const publishedGuides = getPublishedIndexableGuides();
-  const guideRegions = Array.from(
-    new Set(publishedGuides.map((g) => g.regionSlug))
+  const hasHaryanaGuides = publishedGuides.some(
+    (g) => g.regionScope === "haryana"
   );
+  const hasIndiaGuides = publishedGuides.some((g) => g.regionScope === "india");
 
   const guideEntries: MetadataRoute.Sitemap =
-    SEO_MODE === "CAFE_DISCOVERY_GUIDE" && publishedGuides.length > 0
+    publishedGuides.length > 0
       ? [
           {
             url: absoluteUrl("/cafe-guides"),
             lastModified: coreLastModified,
             changeFrequency: "weekly",
-            priority: 0.8,
+            priority: 0.85,
           },
-          ...guideRegions.map((region) => ({
-            url: absoluteUrl(`/cafe-guides/${region}`),
-            lastModified: coreLastModified,
-            changeFrequency: "weekly" as const,
-            priority: 0.75,
-          })),
+          ...(hasHaryanaGuides
+            ? [
+                {
+                  url: absoluteUrl("/cafe-guides/haryana"),
+                  lastModified: coreLastModified,
+                  changeFrequency: "weekly" as const,
+                  priority: 0.85,
+                },
+              ]
+            : []),
+          ...(hasIndiaGuides
+            ? [
+                {
+                  url: absoluteUrl("/cafe-guides/india"),
+                  lastModified: coreLastModified,
+                  changeFrequency: "weekly" as const,
+                  priority: 0.8,
+                },
+              ]
+            : []),
           ...publishedGuides.map((guide) => ({
             url: absoluteUrl(guide.urlPath),
             lastModified: new Date(guide.lastUpdated),
             changeFrequency: "monthly" as const,
-            priority: 0.7,
+            priority: 0.8,
           })),
         ]
       : [];

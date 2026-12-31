@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { ArrowUpRight, Check, Clock, Copy, MapPin, Phone } from "lucide-react";
 import { BUSINESS_CONFIG } from "@/lib/business-config";
 import { trackEvent } from "@/lib/analytics";
@@ -184,6 +185,16 @@ export function LocationSection() {
 
             <p className="mt-5 text-xs text-taupe-dark">
               {BUSINESS_CONFIG.visitNotes.reservations}
+            </p>
+            <p className="mt-3 text-xs text-espresso/75">
+              Exploring coffee across the state? Browse our{" "}
+              <Link
+                href="/cafe-guides/haryana"
+                className="underline decoration-caramel-dark/50 underline-offset-4 hover:text-caramel-dark"
+              >
+                Haryana Café Guides
+              </Link>{" "}
+              covering Gurugram, Faridabad, Sonipat, Rohtak, Karnal, and Panchkula.
             </p>
           </div>
 

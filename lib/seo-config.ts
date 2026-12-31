@@ -1,13 +1,12 @@
 /**
  * Configurable Geo-SEO Operating Mode.
  *
- * - SINGLE_LOCATION_CAFE (default): Optimizes strictly around one real physical
- *   address. Disables fake branch pages and keeps editorial draft guides out of
- *   the search index and XML sitemap.
+ * - SINGLE_LOCATION_CAFE (default): Optimizes physical local SEO strictly
+ *   around one verified street address. Prevents fake branch pages while still
+ *   allowing verified, published editorial guides in /cafe-guides/ to index.
  * - MULTI_LOCATION_CAFE: Activates /locations/[slug] exclusively for real,
  *   verified physical branches stored in VERIFIED_LOCATIONS.
- * - CAFE_DISCOVERY_GUIDE: Activates /cafe-guides/ editorial hubs and only
- *   indexes guides that are status="published", indexable=true, and verified.
+ * - CAFE_DISCOVERY_GUIDE: Discovery-first editorial mode.
  */
 
 export type SeoMode =
@@ -29,28 +28,35 @@ function resolveSeoMode(): SeoMode {
 
 export const SEO_MODE: SeoMode = resolveSeoMode();
 
+/**
+ * Editorial guides in /cafe-guides/ with status="published", indexable=true,
+ * and >=3 verified independent listings are indexed by default unless disabled.
+ */
+export const EDITORIAL_GUIDES_ENABLED =
+  process.env.NEXT_PUBLIC_DISABLE_CAFE_GUIDES?.trim().toLowerCase() !== "true";
+
 export const SEO_MODE_META: Record<
   SeoMode,
   { label: string; summary: string; indexLocations: boolean; indexGuides: boolean }
 > = {
   SINGLE_LOCATION_CAFE: {
-    label: "Single-Location Café",
+    label: "Single-Location Café + Haryana Discovery Guides",
     summary:
-      "Focuses local SEO strictly on one verified physical address and Google Business Profile. No branch pages or speculative city pages are indexed.",
+      "Focuses physical LocalBusiness SEO on one verified street address while publishing verified, independently researched Haryana editorial café guides under /cafe-guides/.",
     indexLocations: false,
-    indexGuides: false,
+    indexGuides: EDITORIAL_GUIDES_ENABLED,
   },
   MULTI_LOCATION_CAFE: {
-    label: "Multi-Location Café",
+    label: "Multi-Location Café + Editorial Guides",
     summary:
-      "Enables dedicated /locations/[slug] pages strictly for genuinely operating physical branches with unique NAP, hours, photos, and schema.",
+      "Enables dedicated /locations/[slug] pages strictly for genuinely operating physical branches alongside verified editorial guides.",
     indexLocations: true,
-    indexGuides: false,
+    indexGuides: EDITORIAL_GUIDES_ENABLED,
   },
   CAFE_DISCOVERY_GUIDE: {
     label: "Café Discovery & Travel Guide",
     summary:
-      "Enables editorial /cafe-guides/ hubs separated cleanly from physical café branches. Only verified, published guides are indexed.",
+      "Editorial /cafe-guides/ hub mode separated cleanly from physical café branches. Only verified, published guides are indexed.",
     indexLocations: false,
     indexGuides: true,
   },
@@ -112,8 +118,7 @@ export function getIndexableLocations(): VerifiedBranchLocation[] {
 }
 
 /**
- * Optional local SEO landmark & area anchors for SINGLE_LOCATION_CAFE mode.
- * Populate ONLY with real facts near your actual verified café address.
+ * Local SEO landmark & area anchors for SINGLE_LOCATION_CAFE mode.
  */
 export const SINGLE_LOCATION_LOCAL_SEO = {
   verified: true,

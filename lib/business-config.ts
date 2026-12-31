@@ -260,6 +260,7 @@ export const REVIEWS_CONFIG = {
 
 export const NAVIGATION_LINKS = [
   { label: "Menu", href: "/menu" },
+  { label: "Haryana Guides", href: "/cafe-guides/haryana" },
   { label: "Coffee Journal", href: "/coffee-journal" },
   { label: "Our Story", href: "/our-story" },
   { label: "Visit", href: "/visit" },

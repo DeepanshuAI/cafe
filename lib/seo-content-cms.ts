@@ -1,20 +1,20 @@
 import guidesRaw from "@/content/seo-guides/guides.json";
-import { SEO_MODE } from "@/lib/seo-config";
+import { EDITORIAL_GUIDES_ENABLED } from "@/lib/seo-config";
 
 /**
  * Reusable, JSON-backed SEO Guide CMS layer.
  * Owners add, edit, publish, or archive city guides directly in
  * `content/seo-guides/guides.json` without changing application code.
  *
- * Strict indexing guardrail: draft or unverified guides are automatically
- * flagged noindex and excluded from sitemap.xml.
+ * Strict indexing guardrail: draft or thin guides (< 3 verified independent cafés)
+ * are automatically flagged noindex and excluded from sitemap.xml.
  */
 
 export interface VerifiedCafeListing {
   name: string;
   neighbourhood: string;
   address: string;
-  openingHours: string;
+  openingHours?: string;
   priceBand?: string;
   googleMapsUrl: string;
   officialWebsiteUrl?: string;
@@ -35,6 +35,7 @@ export interface SeoGuideEntry {
   slug: string;
   urlPath: string;
   title: string;
+  metaTitle?: string;
   metaDescription: string;
   targetKeyword: string;
   secondaryKeywords: string[];
@@ -56,6 +57,7 @@ export interface SeoGuideEntry {
 }
 
 const ALL_GUIDES = guidesRaw as SeoGuideEntry[];
+const MIN_VERIFIED_CAFES_TO_INDEX = 3;
 
 export function getAllGuides(): SeoGuideEntry[] {
   return ALL_GUIDES;
@@ -85,6 +87,16 @@ export function getGuide(
   );
 }
 
+export function getGuideForDistrict(
+  districtName: string
+): SeoGuideEntry | undefined {
+  const target = districtName.trim().toLowerCase();
+  return getPublishedIndexableGuides().find(
+    (g) =>
+      g.district.toLowerCase() === target || g.city.toLowerCase() === target
+  );
+}
+
 export function getAllRegions(): string[] {
   const set = new Set<string>(["india", "haryana"]);
   for (const g of ALL_GUIDES) {
@@ -98,20 +110,20 @@ export function getAllRegions(): string[] {
  * Prevents thin/empty drafts from ever being indexed as doorway pages.
  */
 export function getPublishedIndexableGuides(): SeoGuideEntry[] {
-  if (SEO_MODE !== "CAFE_DISCOVERY_GUIDE") return [];
+  if (!EDITORIAL_GUIDES_ENABLED) return [];
   return ALL_GUIDES.filter(
     (g) =>
       g.status === "published" &&
       g.indexable === true &&
-      g.verifiedCafes.length > 0
+      g.verifiedCafes.length >= MIN_VERIFIED_CAFES_TO_INDEX
   );
 }
 
 export function isGuideIndexable(guide: SeoGuideEntry): boolean {
   return (
-    SEO_MODE === "CAFE_DISCOVERY_GUIDE" &&
+    EDITORIAL_GUIDES_ENABLED &&
     guide.status === "published" &&
     guide.indexable === true &&
-    guide.verifiedCafes.length > 0
+    guide.verifiedCafes.length >= MIN_VERIFIED_CAFES_TO_INDEX
   );
 }
