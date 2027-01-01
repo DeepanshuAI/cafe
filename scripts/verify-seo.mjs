@@ -131,6 +131,15 @@ async function main() {
     `unverified city guides remain draft/non-indexable (found ${publishedGuides.length} published)`
   );
 
+  // Google Search Console static HTML verification file check
+  const gscHtmlPath = path.join(PUBLIC_DIR, "google3f7b76571664309b.html");
+  assert(
+    fs.existsSync(gscHtmlPath) &&
+      fs.readFileSync(gscHtmlPath, "utf8").trim() ===
+        "google-site-verification: google3f7b76571664309b.html",
+    "public/google3f7b76571664309b.html contains exact Google Search Console verification token"
+  );
+
   // 2. Verify build artifact existence when running offline
   if (!baseUrl) {
     assert(

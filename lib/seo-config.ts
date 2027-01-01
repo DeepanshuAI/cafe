@@ -67,8 +67,8 @@ export const SEO_MODE_META: Record<
 };
 
 export const WEBMASTER_VERIFICATION = {
-  /** Served verbatim from /public/googlec5446dfb6f035a7e.html */
-  googleHtmlFile: "/googlec5446dfb6f035a7e.html",
+  /** Served verbatim from /public/google3f7b76571664309b.html (and legacy /googlec5446dfb6f035a7e.html) */
+  googleHtmlFile: "/google3f7b76571664309b.html",
   /** Optional env-driven Google HTML meta verification token. */
   googleMetaToken:
     process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION?.trim() || null,

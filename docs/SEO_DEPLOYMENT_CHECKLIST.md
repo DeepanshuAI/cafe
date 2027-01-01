@@ -8,7 +8,7 @@ Set these variables in your production deployment dashboard (e.g., Vercel Enviro
   - `SINGLE_LOCATION_CAFE` *(default)* — optimizes around one verified physical café address plus `/coffee-journal` educational content.
   - `MULTI_LOCATION_CAFE` — activates `/locations/[slug]` exclusively for real, verified physical branches added to `VERIFIED_LOCATIONS` in `lib/seo-config.ts`.
   - `CAFE_DISCOVERY_GUIDE` — activates `/cafe-guides/` indexing exclusively for entries in `content/seo-guides/guides.json` where `status === "published"`, `indexable === true`, and `verifiedCafes.length > 0`.
-- `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` *(optional)* — adds `<meta name="google-site-verification" ...>` in addition to `/public/googlec5446dfb6f035a7e.html`.
+- `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` *(optional)* — adds `<meta name="google-site-verification" ...>` in addition to `/public/google3f7b76571664309b.html`.
 - `NEXT_PUBLIC_BING_SITE_VERIFICATION` *(optional)* — populates `<meta name="msvalidate.01" ...>` for Bing Webmaster Tools.
 - `NEXT_PUBLIC_GA4_ID` *(optional)* — loads GA4 non-blockingly and enables `menu_category_select`, `directions_click`, `phone_click`, `email_click`, and `enquiry_submit` conversion events.
 - `ENQUIRY_WEBHOOK_URL` *(server-side)* — forwards `/api/enquiry` visit requests to your real café inbox or CRM.
@@ -28,7 +28,7 @@ Edit `lib/seo-config.ts` → `SINGLE_LOCATION_LOCAL_SEO`:
 - Set `verified: true`, `targetDistrict`, `targetState`, `nearbyAreas`, and `nearbyLandmarks` near your real café address.
 
 ## 3. Google Search Console & Bing Verification
-1. Confirm `https://<your-domain>/googlec5446dfb6f035a7e.html` returns HTTP `200` with `google-site-verification: googlec5446dfb6f035a7e.html`.
+1. Confirm `https://<your-domain>/google3f7b76571664309b.html` returns HTTP `200` with `google-site-verification: google3f7b76571664309b.html`.
 2. Confirm `https://<your-domain>/robots.txt` points `Sitemap:` to your live domain (not `.example` or a preview `.vercel.app` URL).
 3. Submit `https://<your-domain>/sitemap.xml` in Google Search Console and Bing Webmaster Tools.
 4. Run **URL Inspection** on `/`, `/menu`, `/coffee-journal`, `/our-story`, and `/visit` to verify live rendered HTML, user-declared canonicals, and schema.
