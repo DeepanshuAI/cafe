@@ -27,7 +27,7 @@
   - [ ] Confirm `/locations`, `/cafe-guides`, and `/seo-strategy` appear under **Excluded by 'noindex' tag** only when intentionally gated (never treat intentional `noindex` exclusions as errors).
   - [ ] Check for **Soft 404**, **Server error (5xx)**, or unexpected **Redirect** chains.
 - **URL Inspection (Live Test)**
-  - [ ] User-declared canonical === Google-selected canonical === live custom `https://` domain (NOT `emberandorchid.example`).
+  - [ ] User-declared canonical === Google-selected canonical === live production `https://` origin (`https://cafe-green-seven.vercel.app` or your connected custom domain).
   - [ ] Rendered HTML screenshot and HTML source show full menu items and page copy (not loading spinners or hidden text).
 
 ### Diagnostic Decision Logic

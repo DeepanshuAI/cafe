@@ -5,7 +5,7 @@ import { getIndexableLocations, SEO_MODE } from "@/lib/seo-config";
 import { getPublishedIndexableGuides } from "@/lib/seo-content-cms";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const coreLastModified = new Date("2026-12-31");
+  const coreLastModified = new Date("2027-01-01");
 
   const coreEntries: MetadataRoute.Sitemap = [
     {

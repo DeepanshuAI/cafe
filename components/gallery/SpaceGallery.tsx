@@ -67,7 +67,7 @@ export function SpaceGallery() {
               style={{ fontSize: "var(--type-display)" }}
               className="mt-4 font-display-serif font-light leading-[1.02] tracking-[-0.02em]"
             >
-              Come for the coffee.
+              Come for the coffee.{" "}
               <br />
               Stay for the{" "}
               <em className="italic font-normal">atmosphere.</em>
@@ -76,8 +76,9 @@ export function SpaceGallery() {
 
           <Reveal delay={0.12} className="lg:col-span-4">
             <p className="text-sm leading-relaxed text-espresso/75">
-              Limewashed walls, honed stone, smoked oak, and warm shadow play.
-              Select any frame to open the full-screen architectural study.
+              Crafted for calm Model Town and Rewari café mornings—limewashed
+              walls, honed stone, smoked oak, and warm shadow play. Select any
+              frame to inspect the space.
             </p>
           </Reveal>
         </div>

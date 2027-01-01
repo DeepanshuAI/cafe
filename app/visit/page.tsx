@@ -31,7 +31,7 @@ export const metadata: Metadata = buildPageMetadata({
   title: verifiedCityState
     ? `Visit Our Café in ${BUSINESS_CONFIG.address.city} | Hours & Directions`
     : "Visit Us — Hours, Directions & Enquiries",
-  description: `Plan your visit to ${SITE_CONFIG.brandName}${verifiedCityState ? ` in ${verifiedCityState}` : ""}. Check location details, opening hours, accessibility notes, local FAQs, and send a table enquiry.`,
+  description: `Plan your visit to ${SITE_CONFIG.brandName}, a specialty coffee shop and breakfast café${verifiedCityState ? ` in Model Town, ${verifiedCityState}` : ""}. Check location details, opening hours, local FAQs, and send a visit enquiry.`,
   path: "/visit",
   image: "/images/gallery-counter.jpg",
   imageAlt: "EMBER & ORCHID architectural travertine coffee counter",
@@ -109,8 +109,9 @@ export default function VisitPage() {
             </h1>
           </div>
           <p className="text-base leading-relaxed text-espresso/78 lg:col-span-4">
-            Directions, opening hours updates, accessibility guidance, and a
-            simple request form for visits or small gatherings.
+            Coffee, breakfast viennoiserie, and evening desserts in Model Town,
+            Rewari, Haryana — view directions, daily opening hours, local FAQs,
+            and visit enquiries below.
           </p>
         </header>
 
@@ -252,9 +253,9 @@ export default function VisitPage() {
                   Location &amp; Directions
                 </p>
                 <p className="mt-2 max-w-md font-display-serif text-2xl text-espresso">
-                  {verifiedCityState
-                    ? `${BUSINESS_CONFIG.address.displayLine1}, ${verifiedCityState}`
-                    : "Interactive map & street directions coming soon"}
+                  {BUSINESS_CONFIG.address.verified
+                    ? `${BUSINESS_CONFIG.address.displayLine1}, ${verifiedCityState ?? ""}`
+                    : `${BUSINESS_CONFIG.address.targetArea}, Haryana`}
                 </p>
                 <p className="mt-2 max-w-md text-xs leading-relaxed text-espresso/75">
                   {hasMapsUrl ? (
@@ -267,10 +268,11 @@ export default function VisitPage() {
                     </>
                   ) : (
                     <>
-                      Verified Google Maps coordinates, landmarks, and transit notes
-                      will be published here prior to opening. Meanwhile, browse our{" "}
+                      Exact street coordinates near Model Town, Rewari will be
+                      published once confirmed by the owner. Meanwhile, browse
+                      our{" "}
                       <Link href="/menu" className="underline hover:text-caramel-dark">
-                        full menu
+                        coffee, breakfast &amp; dessert menu
                       </Link>{" "}
                       or send a visit enquiry below.
                     </>

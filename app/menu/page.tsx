@@ -19,9 +19,9 @@ const verifiedCityState = getVerifiedCityState();
 
 export const metadata: Metadata = buildPageMetadata({
   title: verifiedCityState
-    ? `Café Menu in ${BUSINESS_CONFIG.address.city} | Coffee & Pastries`
+    ? `Café Menu in ${BUSINESS_CONFIG.address.city} | Coffee, Breakfast & Desserts`
     : "Café Menu — Espresso, Matcha & Pastries",
-  description: `Explore the ${SITE_CONFIG.brandName} menu${verifiedCityState ? ` in ${verifiedCityState}` : ""}: single-origin espresso, smoked cardamom cortado, ceremonial matcha, cold brew pours, pastries, desserts, and sourdough tartines.`,
+  description: `Explore the ${SITE_CONFIG.brandName} café menu${verifiedCityState ? ` in ${verifiedCityState}` : ""}: single-origin espresso, smoked cardamom cortado, ceremonial matcha, breakfast pastries, desserts, and sourdough tartines.`,
   path: "/menu",
   image: "/images/menu-espresso.jpg",
   imageAlt: "House double espresso with velvety crema on travertine stone",
@@ -71,14 +71,14 @@ export default function MenuPage() {
               style={{ fontSize: "var(--type-display)" }}
               className="mt-4 font-display-serif font-light leading-[1.01] tracking-[-0.02em]"
             >
-              Coffee, Drinks &amp;{" "}
-              <em className="italic font-normal">Seasonal Kitchen Menu.</em>
+              Coffee, Breakfast &amp;{" "}
+              <em className="italic font-normal">Seasonal Desserts Menu.</em>
             </h1>
           </div>
           <p className="text-base leading-relaxed text-espresso/78 lg:col-span-4">
-            A focused selection composed around single-origin espresso,
-            ceremonial matcha, warm laminated viennoiserie, desserts, and savoury
-            sourdough plates.
+            A focused café selection in Rewari composed around single-origin
+            espresso, ceremonial matcha, warm morning viennoiserie, evening
+            desserts, and savoury sourdough plates.
           </p>
         </header>
 

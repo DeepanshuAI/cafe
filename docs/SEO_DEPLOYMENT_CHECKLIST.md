@@ -2,8 +2,8 @@
 
 ## 1. Environment Variables (Hosting Dashboard)
 Set these variables in your production deployment dashboard (e.g., Vercel Environment Variables) **before** requesting indexing in Google Search Console:
-- `NEXT_PUBLIC_SITE_URL`: Live canonical origin without trailing slash (e.g., `https://yourdomain.com`).
-  - *Critical*: If left unset outside Vercel, canonical URLs, `sitemap.xml`, `robots.txt`, and JSON-LD fall back to `https://emberandorchid.example`, preventing proper indexing.
+- `NEXT_PUBLIC_SITE_URL`: Live canonical origin without trailing slash (e.g., `https://cafe-green-seven.vercel.app` or your custom domain once connected).
+  - *Default behavior*: Resolved automatically in priority order: `NEXT_PUBLIC_SITE_URL` / `SITE_URL` -> `VERCEL_PROJECT_PRODUCTION_URL` -> `VERCEL_URL` -> `https://cafe-green-seven.vercel.app`.
 - `NEXT_PUBLIC_SEO_MODE`:
   - `SINGLE_LOCATION_CAFE` *(default)* — optimizes around one verified physical café address plus `/coffee-journal` educational content.
   - `MULTI_LOCATION_CAFE` — activates `/locations/[slug]` exclusively for real, verified physical branches added to `VERIFIED_LOCATIONS` in `lib/seo-config.ts`.
@@ -35,7 +35,7 @@ Edit `lib/seo-config.ts` → `SINGLE_LOCATION_LOCAL_SEO`:
 5. Review `docs/SEARCH_CONSOLE_GBP_AUDIT.md` for full GSC triage, Google Business Profile setup, and ethical outreach steps.
 
 ## 4. Publishing Geo Editorial Guides (`CAFE_DISCOVERY_GUIDE` Mode Only)
-Edit `content/seo-guides/guides.json`:
-- Confirm every café listed is an independently operated business with verified address, current opening hours, Google Maps URL, external website, and licensed/original photography.
-- Flip `status` to `"published"` and `indexable` to `true` only once the guide delivers substantial independent value.
+All regional city directories in `content/seo-guides/guides.json` are set to `"status": "draft"` and `"indexable": false` by default so thin or unverified city directories never dilute Rewari local authority. Publish a guide ONLY if:
+- `NEXT_PUBLIC_SEO_MODE=CAFE_DISCOVERY_GUIDE` (or `NEXT_PUBLIC_ENABLE_CAFE_GUIDES=true`) is explicitly enabled, AND
+- At least 3 independently operated cafés in that city have first-hand verified complete street addresses, verified opening hours, direct official URLs, and genuine/licensed photography.
 - Incomplete drafts automatically remain `noindex` and excluded from `sitemap.xml`.

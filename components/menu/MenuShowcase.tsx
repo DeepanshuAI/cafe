@@ -124,9 +124,9 @@ export function MenuShowcase() {
 
           <Reveal delay={0.1} className="lg:col-span-5 lg:pl-8">
             <p className="text-base leading-relaxed text-espresso/80">
-              A few favourites. A lot of care in every detail. Explore each
-              chapter of our tasting menu below, or browse the complete kitchen
-              and espresso selection.
+              Specialty coffee, ceremonial matcha, breakfast viennoiserie, and
+              desserts in Rewari—open any chapter below to inspect tasting
+              notes and allergen disclosures.
             </p>
             <p className="mt-3 text-xs text-taupe-dark">
               {MENU_CURRENCY_NOTE}

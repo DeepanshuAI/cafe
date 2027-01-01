@@ -1,57 +1,11 @@
-"use client";
-
-import { useEffect, useRef } from "react";
 import Image from "next/image";
 import { CurtainImageReveal, Reveal } from "@/components/ui/Reveal";
 import { EditorialLinkButton } from "@/components/ui/EditorialButton";
+import { ParallaxFrame } from "@/components/ui/ParallaxFrame";
 
 export function CinematicFeatureSection() {
-  const sectionRef = useRef<HTMLElement>(null);
-  const mediaRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    if (!sectionRef.current || !mediaRef.current) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    if (!window.matchMedia("(min-width: 1024px) and (pointer: fine)").matches) {
-      return;
-    }
-
-    let cleanup: (() => void) | undefined;
-    let cancelled = false;
-
-    Promise.all([import("gsap"), import("gsap/ScrollTrigger")]).then(
-      ([{ default: gsap }, { ScrollTrigger }]) => {
-        if (cancelled || !sectionRef.current || !mediaRef.current) return;
-        gsap.registerPlugin(ScrollTrigger);
-        const ctx = gsap.context(() => {
-          gsap.fromTo(
-            mediaRef.current,
-            { y: -24 },
-            {
-              y: 24,
-              ease: "none",
-              scrollTrigger: {
-                trigger: sectionRef.current,
-                start: "top bottom",
-                end: "bottom top",
-                scrub: true,
-              },
-            }
-          );
-        }, sectionRef);
-        cleanup = () => ctx.revert();
-      }
-    );
-
-    return () => {
-      cancelled = true;
-      cleanup?.();
-    };
-  }, []);
-
   return (
     <section
-      ref={sectionRef}
       aria-labelledby="cinematic-feature-heading"
       className="dark-section film-grain relative overflow-hidden bg-charcoal py-24 text-cream md:py-36"
     >
@@ -99,7 +53,7 @@ export function CinematicFeatureSection() {
 
           {/* Dramatic Macro Photograph */}
           <div className="lg:col-span-7 lg:col-start-6">
-            <div ref={mediaRef}>
+            <ParallaxFrame fromY={-24} toY={24}>
               <CurtainImageReveal className="aspect-[3/4] w-full max-w-[680px] lg:ml-auto">
                 <Image
                   src="/images/cinematic-pour.jpg"
@@ -110,7 +64,7 @@ export function CinematicFeatureSection() {
                   className="h-full w-full object-cover"
                 />
               </CurtainImageReveal>
-            </div>
+            </ParallaxFrame>
             <p className="mt-4 text-right font-sans text-[11px] uppercase tracking-[0.18em] text-taupe lg:ml-auto lg:max-w-[680px]">
               70% espresso ganache & flaky sea salt study
             </p>

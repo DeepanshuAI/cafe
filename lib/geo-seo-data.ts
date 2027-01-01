@@ -627,44 +627,36 @@ export const INDIA_TOURISM_DESTINATIONS: IndiaDestinationRecord[] = [
 
 export const KEYWORD_PAGE_MAP: KeywordMappingRecord[] = [
   {
-    keywordPattern: "Cafe in [Actual City] / Best coffee near [Actual Landmark] / Cafes near me",
-    intent: "Local transactional",
-    primaryOwnerRoute: "/ and /visit",
+    keywordPattern: "Best cafe in Rewari / Cafe in Rewari Haryana / Coffee shop in Rewari / Best coffee in Rewari",
+    intent: "Local discovery & café overview",
+    primaryOwnerRoute: "/",
     activeInModes: ["SINGLE_LOCATION_CAFE", "MULTI_LOCATION_CAFE"],
     cannibalizationRule:
-      "Homepage owns broad brand + primary city intent; /visit owns directions, hours, landmarks, and booking enquiries.",
+      "Homepage owns primary Rewari specialty coffee shop intent, atmosphere highlights, and tasting showcase.",
   },
   {
-    keywordPattern: "Best cafes in Gurugram / Best breakfast cafes in Gurugram",
-    intent: "Commercial discovery (or branch if verified)",
-    primaryOwnerRoute: "/cafe-guides/gurugram/best-breakfast-cafes",
+    keywordPattern: "Cafe near Model Town Rewari / Coffee shop directions & hours in Rewari",
+    intent: "Local transactional — directions & visit request",
+    primaryOwnerRoute: "/visit",
+    activeInModes: ["SINGLE_LOCATION_CAFE", "MULTI_LOCATION_CAFE"],
+    cannibalizationRule:
+      "/visit owns Rewari directions, Model Town area guidance, hours table, local FAQs, and visit request form.",
+  },
+  {
+    keywordPattern: "Breakfast cafe in Rewari / Coffee and desserts in Rewari / Café menu Rewari",
+    intent: "Commercial investigation — menu & dietary browse",
+    primaryOwnerRoute: "/menu",
     activeInModes: ["SINGLE_LOCATION_CAFE", "MULTI_LOCATION_CAFE", "CAFE_DISCOVERY_GUIDE"],
     cannibalizationRule:
-      "Owned by the verified Gurugram editorial guide; single-city wrapper /cafe-guides/gurugram stays noindex.",
+      "/menu (canonical consolidated across ?category= filters) owns all coffee, matcha, breakfast pastry, dessert, and sourdough queries.",
   },
   {
-    keywordPattern: "Best cafes in Haryana / Coffee shops in Haryana",
-    intent: "Regional discovery",
-    primaryOwnerRoute: "/cafe-guides/haryana & /cafe-guides/haryana/cafe-culture-guide",
-    activeInModes: ["SINGLE_LOCATION_CAFE", "MULTI_LOCATION_CAFE", "CAFE_DISCOVERY_GUIDE"],
-    cannibalizationRule:
-      "State hub (/cafe-guides/haryana) aggregates district links; overview article owns regional corridor discovery.",
-  },
-  {
-    keywordPattern: "Cafes in Faridabad / Sonipat / Rohtak / Karnal / Panchkula / Kurukshetra / Hisar / Ambala",
-    intent: "District-level discovery",
-    primaryOwnerRoute: "/cafe-guides/[district]/best-cafes",
-    activeInModes: ["SINGLE_LOCATION_CAFE", "MULTI_LOCATION_CAFE", "CAFE_DISCOVERY_GUIDE"],
-    cannibalizationRule:
-      "Published only with >=3 independently verified venues, real addresses, and distinct local commentary; single-city [region] hubs stay noindex.",
-  },
-  {
-    keywordPattern: "Cafe in Jaipur / Best coffee shops in Goa / Best cafe in Manali / Cafes in Delhi",
-    intent: "National travel & editorial discovery",
-    primaryOwnerRoute: "/cafe-guides/[destination]/[guide-slug]",
+    keywordPattern: "Haryana city guides (Gurugram, Faridabad, Sonipat, Rohtak, Karnal, Panchkula, etc.)",
+    intent: "Paused editorial drafts (requires CAFE_DISCOVERY_GUIDE mode + verified venues)",
+    primaryOwnerRoute: "/cafe-guides/[region]/[slug] (draft · noindex)",
     activeInModes: ["CAFE_DISCOVERY_GUIDE"],
     cannibalizationRule:
-      "Editorial guides MUST use Article/ItemList schema (never LocalBusiness) and clearly separate third-party cafés from EMBER & ORCHID.",
+      "All 10 regional guides remain draft/noindex in SINGLE_LOCATION_CAFE mode to avoid thin or unverified directory dilution.",
   },
   {
     keywordPattern: "Difference between cappuccino and latte / Cappuccino vs latte vs flat white",
@@ -683,7 +675,7 @@ export const KEYWORD_PAGE_MAP: KeywordMappingRecord[] = [
       "Owned solely by the cold brew explainer; links to /menu?category=signature-drinks for cold-steeped menu items.",
   },
   {
-    keywordPattern: "How to choose coffee beans / Best coffee brewing methods / Coffee pairings",
+    keywordPattern: "How to choose coffee beans / Best coffee brewing methods / Coffee and dessert pairings",
     intent: "Informational — brewing & menu pairing education",
     primaryOwnerRoute: "/coffee-journal/how-to-choose-coffee-beans-and-brewing-methods & /coffee-journal/coffee-matcha-and-dessert-pairings",
     activeInModes: ["SINGLE_LOCATION_CAFE", "MULTI_LOCATION_CAFE", "CAFE_DISCOVERY_GUIDE"],

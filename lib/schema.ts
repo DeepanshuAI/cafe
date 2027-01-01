@@ -332,6 +332,15 @@ export function buildMenuSchema(): Record<string, unknown> {
           "@type": "MenuItem",
           name: item.name,
           description: item.description,
+          ...(BUSINESS_CONFIG.showMenuPrices && item.price !== null
+            ? {
+                offers: {
+                  "@type": "Offer",
+                  price: item.price,
+                  priceCurrency: BUSINESS_CONFIG.currencyCode,
+                },
+              }
+            : {}),
         })
       ),
     })),

@@ -24,7 +24,7 @@ export function BrandIntroSection() {
                 style={{ fontSize: "var(--type-display)" }}
                 className="mt-6 font-display-serif font-light leading-[0.98] tracking-[-0.025em] text-espresso"
               >
-                More than coffee.
+                More than coffee.{" "}
                 <br />
                 <em className="italic font-normal text-caramel-dark">
                   A feeling.
@@ -35,13 +35,14 @@ export function BrandIntroSection() {
             <Reveal delay={0.14} className="mt-9 max-w-xl space-y-5">
               <p className="text-lg leading-relaxed text-espresso/88 sm:text-xl font-light">
                 Some days call for more than a hurried caffeine stop. A quiet
-                table, single-origin espresso pulled with care, warm pastry, and
-                a conversation that stretches unhurriedly.
+                table, single-origin espresso pulled with care, warm breakfast
+                pastry, and a conversation that stretches unhurriedly.
               </p>
               <p className="text-base leading-relaxed text-espresso/75">
-                EMBER & ORCHID pairs precision coffee and ceremonial matcha
-                craft with natural travertine, smoked oak, and warm acoustics
-                that move smoothly from morning light to twilight calm.
+                Designed as an unhurried coffee shop and breakfast café in
+                Rewari, Haryana, EMBER &amp; ORCHID pairs precision espresso and
+                ceremonial matcha craft with natural travertine, smoked oak, and
+                calm acoustics from morning light to twilight.
               </p>
               <Link
                 href="/our-story"

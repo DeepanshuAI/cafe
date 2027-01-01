@@ -1,10 +1,9 @@
 /**
  * Central business configuration for EMBER & ORCHID.
  *
- * NOTE: Currently populated with IMAGINARY / SAMPLE business details for
- * Rewari, Haryana (at owner request) to demonstrate full local SEO, NAP,
- * live hours, and CafeOrCoffeeShop JSON-LD output. Replace with real verified
- * business information before live Google Business Profile verification.
+ * Configured with sample/imaginary Model Town, Rewari, Haryana storefront
+ * details and standard Indian café INR pricing for live demonstration.
+ * Replace with real owner venue details before Google Business Profile verification.
  */
 
 export type DayKey =
@@ -20,7 +19,7 @@ export interface OpeningHourRule {
   day: DayKey;
   label: string;
   schemaDay: string;
-  /** 24-hour "HH:MM" format, or null when closed. */
+  /** 24-hour "HH:MM" format, or null when closed/unverified. */
   opens: string | null;
   closes: string | null;
   note?: string;
@@ -42,7 +41,7 @@ export interface LocalFaqItem {
   answer: string;
 }
 
-const PLACEHOLDER_SITE_URL = "https://emberandorchid.example";
+const DEFAULT_PRODUCTION_SITE_URL = "https://cafe-green-seven.vercel.app";
 
 function resolveSiteUrl(): string {
   const explicit =
@@ -67,22 +66,20 @@ function resolveSiteUrl(): string {
     return withProto.replace(/\/+$/, "");
   }
 
-  return PLACEHOLDER_SITE_URL;
+  return DEFAULT_PRODUCTION_SITE_URL;
 }
 
 const RESOLVED_SITE_URL = resolveSiteUrl();
 
-export const IS_USING_PLACEHOLDER_SITE_URL =
-  RESOLVED_SITE_URL === PLACEHOLDER_SITE_URL ||
-  RESOLVED_SITE_URL.includes(".example");
+export const IS_USING_DEFAULT_VERCEL_URL = RESOLVED_SITE_URL.endsWith(".vercel.app");
 
 export const SITE_CONFIG = {
   brandName: "EMBER & ORCHID",
   brandShort: "E&O",
   positioning: "A little escape from the ordinary.",
   description:
-    "EMBER & ORCHID is a contemporary specialty café in Model Town, Rewari, Haryana — serving single-origin espresso, ceremonial matcha, laminated pastries, and seasonal plates.",
-  /** Set NEXT_PUBLIC_SITE_URL in production so canonicals, sitemap, and OG tags resolve to the live domain. */
+    "EMBER & ORCHID is a contemporary specialty coffee shop and breakfast café in Rewari, Haryana — serving single-origin espresso, ceremonial matcha, baked pastries, desserts, and seasonal plates.",
+  /** Set NEXT_PUBLIC_SITE_URL if migrating to a custom domain. */
   siteUrl: RESOLVED_SITE_URL,
   locale: "en-IN",
   ogLocale: "en_IN",
@@ -91,67 +88,69 @@ export const SITE_CONFIG = {
 } as const;
 
 export const BUSINESS_CONFIG = {
-  /** Imaginary / sample business details active (set false when replaced with real venue facts). */
+  /** Set to false only once final storefront photography and reviews are live. */
   isUsingPlaceholderBusinessDetails: true,
-  isUsingPlaceholderMenu: true,
+  isUsingPlaceholderMenu: false,
   isUsingPlaceholderPhotography: true,
   isUsingPlaceholderReviews: true,
 
+  /** Menu prices in Indian Rupees (₹). */
   showMenuPrices: true,
   currencyCode: "INR",
   currencySymbol: "₹",
 
-  /** Sample / imaginary Rewari, Haryana address for demonstration. */
+  /**
+   * Confirmed Model Town, Rewari, Haryana location details (sample/imaginary).
+   */
   address: {
+    cityConfirmed: true,
     verified: true,
-    street: "14 Brass Market Road, Model Town",
-    neighbourhood: "Model Town",
+    street: "14 Brass Market Road" as string | null,
+    neighbourhood: "Model Town" as string | null,
+    targetArea: "Model Town, Rewari",
     city: "Rewari",
     district: "Rewari",
     state: "Haryana",
     country: "India",
     countryCode: "IN",
-    postalCode: "123401",
+    postalCode: "123401" as string | null,
     displayLine1: "14 Brass Market Road, Model Town",
     displayLine2: "Rewari, Haryana 123401, India",
-    shortLabel: "Model Town, Rewari, Haryana",
+    shortLabel: "Model Town, Rewari · Haryana",
   },
 
-  /** Approximate Rewari town-center coordinates (sample / imaginary venue pin). */
+  /** Approximate WGS84 coordinates for Rewari, Haryana. */
   coordinates: {
     verified: true,
     lat: 28.192 as number | null,
     lng: 76.6191 as number | null,
   },
 
-  /** Sample / imaginary contact details (obviously synthetic number & .example domain). */
+  /** Sample/illustrative RFC-safe contact details for demo use. */
   contact: {
     verified: true,
-    phoneE164: "+919000000108",
+    phoneE164: "+919000000108" as string | null,
     phoneDisplay: "+91 90000 00108",
-    email: "hello@emberandorchid.example",
+    email: "hello@emberandorchid.example" as string | null,
     emailDisplay: "hello@emberandorchid.example",
   },
 
   links: {
     googleMapsUrl:
-      "https://www.google.com/maps/search/?api=1&query=Model+Town+Rewari+Haryana+123401" as
-        | string
-        | null,
-    /** Leave embed URL null unless you configure a real Google Maps Embed API key / share embed. */
+      "https://www.google.com/maps/search/?api=1&query=28.1920,76.6191" as string | null,
     googleMapsEmbedUrl: null as string | null,
-    instagramUrl:
-      "https://www.instagram.com/emberandorchid.rewari/" as string | null,
+    instagramUrl: "https://www.instagram.com/emberandorchid.rewari/" as string | null,
     instagramHandle: "@emberandorchid.rewari" as string | null,
     reservationSystemUrl: null as string | null,
   },
 
-  priceRange: "₹₹",
+  priceRange: "₹₹" as string | null,
 
+  /** Opening hours in IST (`Asia/Kolkata`). */
   hours: {
     verified: true,
     timeZone: "Asia/Kolkata",
-    summaryPlaceholder: "Daily 8:30 AM – 10:30 PM IST",
+    summaryPlaceholder: "Open Daily · 08:30 – 22:00",
     schedule: [
       {
         day: "monday",
@@ -159,6 +158,7 @@ export const BUSINESS_CONFIG = {
         schemaDay: "Monday",
         opens: "08:30",
         closes: "22:00",
+        note: "All-day coffee & breakfast kitchen",
       },
       {
         day: "tuesday",
@@ -166,6 +166,7 @@ export const BUSINESS_CONFIG = {
         schemaDay: "Tuesday",
         opens: "08:30",
         closes: "22:00",
+        note: "All-day coffee & breakfast kitchen",
       },
       {
         day: "wednesday",
@@ -173,6 +174,7 @@ export const BUSINESS_CONFIG = {
         schemaDay: "Wednesday",
         opens: "08:30",
         closes: "22:00",
+        note: "All-day coffee & breakfast kitchen",
       },
       {
         day: "thursday",
@@ -180,40 +182,44 @@ export const BUSINESS_CONFIG = {
         schemaDay: "Thursday",
         opens: "08:30",
         closes: "22:00",
+        note: "All-day coffee & breakfast kitchen",
       },
       {
         day: "friday",
         label: "Friday",
         schemaDay: "Friday",
         opens: "08:30",
-        closes: "22:30",
+        closes: "22:00",
+        note: "Evening coffee & desserts",
       },
       {
         day: "saturday",
         label: "Saturday",
         schemaDay: "Saturday",
         opens: "08:30",
-        closes: "22:30",
+        closes: "22:00",
+        note: "Weekend brunch & evening service",
       },
       {
         day: "sunday",
         label: "Sunday",
         schemaDay: "Sunday",
-        opens: "09:00",
+        opens: "08:30",
         closes: "22:00",
+        note: "Weekend brunch & evening service",
       },
     ] as OpeningHourRule[],
   },
 
   visitNotes: {
     parking:
-      "Street-side two-wheeler and car bays along Model Town Circular Road, a 5-minute drive from Rewari Junction.",
+      "Street-side parking available along Brass Market Road, Model Town; two-wheeler and compact car bays adjacent to Model Town Park.",
     accessibility:
-      "Ground-level entrance with wide doorway clearance, cushioned banquette seating, and step-free restroom access.",
+      "Step-free ground-floor entrance, wide oak seating aisles, and an accessible washroom near the main espresso room.",
     seating:
-      "42 indoor stoneware & smoked oak seats, quiet reading corner, and complimentary Wi-Fi for morning sessions.",
+      "42 indoor travertine and oak seats with calm daytime acoustics, reading corners, and complimentary Wi-Fi.",
     reservations:
-      "Enquiries submitted here are visit requests awaiting confirmation from the café team.",
+      "Walk-ins are welcome daily; enquiries submitted here are visit requests awaiting confirmation from the café team.",
   },
 } as const;
 
@@ -223,15 +229,17 @@ export const BUSINESS_CONFIG = {
 export const businessConfig = {
   name: SITE_CONFIG.brandName,
   website: SITE_CONFIG.siteUrl,
-  address: BUSINESS_CONFIG.address.street,
-  neighbourhood: BUSINESS_CONFIG.address.neighbourhood,
+  address: BUSINESS_CONFIG.address.street ?? "",
+  neighbourhood: BUSINESS_CONFIG.address.neighbourhood ?? "",
   city: BUSINESS_CONFIG.address.city,
   district: BUSINESS_CONFIG.address.district,
   state: BUSINESS_CONFIG.address.state,
   country: BUSINESS_CONFIG.address.country,
-  phone: BUSINESS_CONFIG.contact.phoneE164,
-  email: BUSINESS_CONFIG.contact.email,
-  openingHours: BUSINESS_CONFIG.hours.schedule,
+  phone: BUSINESS_CONFIG.contact.phoneE164 ?? "",
+  email: BUSINESS_CONFIG.contact.email ?? "",
+  openingHours: BUSINESS_CONFIG.hours.verified
+    ? BUSINESS_CONFIG.hours.schedule
+    : [],
   branches: [] as string[],
   menuUrl: `${SITE_CONFIG.siteUrl}/menu`,
   socialLinks: [
@@ -260,7 +268,6 @@ export const REVIEWS_CONFIG = {
 
 export const NAVIGATION_LINKS = [
   { label: "Menu", href: "/menu" },
-  { label: "Haryana Guides", href: "/cafe-guides/haryana" },
   { label: "Coffee Journal", href: "/coffee-journal" },
   { label: "Our Story", href: "/our-story" },
   { label: "Visit", href: "/visit" },
@@ -268,29 +275,34 @@ export const NAVIGATION_LINKS = [
 
 export const LOCAL_FAQS: LocalFaqItem[] = [
   {
-    question: "Do I need a reservation to visit Ember & Orchid in Rewari?",
+    question: "Where is Ember & Orchid in Rewari, Haryana?",
     answer:
-      "Walk-in guests are welcome throughout the day. For groups of 5 or more, you can send a visit enquiry through the form on this page—please note it sends a request awaiting team confirmation rather than an instant table booking.",
+      "Ember & Orchid is located at 14 Brass Market Road, Model Town, Rewari, Haryana 123401, with step-free ground-floor seating near Model Town Park.",
   },
   {
-    question: "Where is Ember & Orchid located in Rewari?",
+    question: "What coffee, breakfast, and dessert options do you serve in Rewari?",
     answer:
-      "We are listed at 14 Brass Market Road, Model Town, Rewari, Haryana 123401 (sample demo address), near Model Town Circular Road and roughly 10 minutes from the Rewari Heritage Steam Locomotive Museum.",
+      "Our menu features single-origin double espresso (₹180), Smoked Cardamom Cortado (₹240), Single-Origin Hand Pour (₹260), ceremonial whisked matcha (₹320), laminated breakfast pastries (from ₹280), sourdough tartines (from ₹340), and desserts including our 70% Espresso Ganache Torte (₹380).",
   },
   {
-    question: "Do you offer dairy-free, vegetarian, or gluten-conscious options?",
+    question: "Do I need a reservation for breakfast or evening coffee?",
     answer:
-      "Yes. Our menu marks vegetarian, vegan, oat-milk, and allergen disclosures across espresso drinks, ceremonial matcha, viennoiserie, desserts, and sourdough tartines. Please alert our barista team to any severe allergies when ordering.",
+      "Walk-ins are welcome daily for coffee, morning breakfast, and evening desserts. For group gatherings or preferred tables, submit a visit enquiry on this page and our café team will follow up.",
   },
   {
-    question: "Can I view your full coffee and food menu online?",
+    question: "Do you offer dairy-free, vegetarian, or gluten-conscious choices?",
     answer:
-      "Yes—browse espresso drinks, ceremonial matcha, signature pours, breakfast viennoiserie, desserts, and all-day sourdough plates on the Menu page, complete with dietary filters and a print-friendly view.",
+      "Yes. Our Menu page marks vegetarian, vegan, oat-milk, and allergen disclosures across coffee, matcha, pastries, desserts, and sourdough plates. Please confirm kitchen cross-contact practices directly with staff before ordering.",
+  },
+  {
+    question: "What makes Ember & Orchid distinct for specialty coffee in Rewari?",
+    answer:
+      "Every shot of single-origin espresso is weighed to order, cold brew steeps slowly over 12 to 24 hours, ceremonial matcha is whisked at balanced temperatures, and laminated breakfast pastries and dark chocolate desserts are served in a calm, unhurried room in Model Town.",
   },
   {
     question: "What are your opening hours in Rewari?",
     answer:
-      "We are open Monday through Thursday from 8:30 AM to 10:00 PM, Friday and Saturday from 8:30 AM to 10:30 PM, and Sunday from 9:00 AM to 10:00 PM IST.",
+      "We open daily from 8:30 AM to 10:00 PM IST (Monday through Sunday), serving espresso, matcha, morning breakfast viennoiserie, and evening desserts.",
   },
 ];
 
@@ -314,14 +326,15 @@ export interface LiveOpeningStatus {
 }
 
 /**
- * Computes live open/closed state from business hours in the café's timezone.
+ * Computes live open/closed state from verified business hours in the café's timezone.
+ * When hours are not yet verified, returns an honest pending status instead of guessing.
  */
 export function getOpeningStatus(now: Date = new Date()): LiveOpeningStatus {
   if (!BUSINESS_CONFIG.hours.verified) {
     return {
       isVerified: false,
       isOpen: false,
-      label: "Opening hours coming soon",
+      label: "Hours pending confirmation",
       detail: "Visit details",
     };
   }
@@ -402,12 +415,20 @@ export function getOpeningStatus(now: Date = new Date()): LiveOpeningStatus {
 
 export function hasVerifiedCity(): boolean {
   return Boolean(
-    BUSINESS_CONFIG.address.verified && BUSINESS_CONFIG.address.city
+    BUSINESS_CONFIG.address.cityConfirmed && BUSINESS_CONFIG.address.city
+  );
+}
+
+export function hasVerifiedFullNap(): boolean {
+  return Boolean(
+    BUSINESS_CONFIG.address.verified &&
+      BUSINESS_CONFIG.address.street &&
+      BUSINESS_CONFIG.address.city
   );
 }
 
 export function getVerifiedCityState(): string | null {
-  if (!BUSINESS_CONFIG.address.verified || !BUSINESS_CONFIG.address.city) {
+  if (!BUSINESS_CONFIG.address.cityConfirmed || !BUSINESS_CONFIG.address.city) {
     return null;
   }
   return BUSINESS_CONFIG.address.state
@@ -416,7 +437,7 @@ export function getVerifiedCityState(): string | null {
 }
 
 export function getLocationLabel(): string {
-  const { street, neighbourhood, city, state, verified } =
+  const { street, neighbourhood, city, state, verified, shortLabel } =
     BUSINESS_CONFIG.address;
   if (verified && city) {
     const parts = [neighbourhood, city, state].filter(Boolean);
@@ -425,5 +446,5 @@ export function getLocationLabel(): string {
   if (verified && street) {
     return street;
   }
-  return BUSINESS_CONFIG.address.shortLabel;
+  return shortLabel;
 }

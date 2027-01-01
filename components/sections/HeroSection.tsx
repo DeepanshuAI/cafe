@@ -1,91 +1,37 @@
-"use client";
-
-import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowDown, ArrowUpRight, MapPin } from "lucide-react";
 import {
   BUSINESS_CONFIG,
   getLocationLabel,
-  getOpeningStatus,
   getVerifiedCityState,
-  type LiveOpeningStatus,
 } from "@/lib/business-config";
 import { EditorialLinkButton } from "@/components/ui/EditorialButton";
+import { ParallaxFrame } from "@/components/ui/ParallaxFrame";
+import { LiveOpeningBadge } from "@/components/sections/LiveOpeningBadge";
 
 export function HeroSection() {
-  const sectionRef = useRef<HTMLElement>(null);
-  const bgRef = useRef<HTMLDivElement>(null);
-  const [status, setStatus] = useState<LiveOpeningStatus>(() =>
-    getOpeningStatus()
-  );
-
-  useEffect(() => {
-    setStatus(getOpeningStatus(new Date()));
-    const interval = window.setInterval(() => {
-      setStatus(getOpeningStatus(new Date()));
-    }, 60_000);
-    return () => window.clearInterval(interval);
-  }, []);
-
-  // Load GSAP ScrollTrigger dynamically only on desktop fine-pointer devices.
-  useEffect(() => {
-    if (!sectionRef.current || !bgRef.current) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    if (!window.matchMedia("(min-width: 1024px) and (pointer: fine)").matches) {
-      return;
-    }
-
-    let cleanup: (() => void) | undefined;
-    let cancelled = false;
-
-    Promise.all([import("gsap"), import("gsap/ScrollTrigger")]).then(
-      ([{ default: gsap }, { ScrollTrigger }]) => {
-        if (cancelled || !sectionRef.current || !bgRef.current) return;
-        gsap.registerPlugin(ScrollTrigger);
-        const ctx = gsap.context(() => {
-          gsap.to(bgRef.current, {
-            yPercent: 10,
-            ease: "none",
-            scrollTrigger: {
-              trigger: sectionRef.current,
-              start: "top top",
-              end: "bottom top",
-              scrub: true,
-            },
-          });
-        }, sectionRef);
-        cleanup = () => ctx.revert();
-      }
-    );
-
-    return () => {
-      cancelled = true;
-      cleanup?.();
-    };
-  }, []);
-
   const locationLabel = getLocationLabel();
   const verifiedCityState = getVerifiedCityState();
   const eyebrowText = verifiedCityState
-    ? `Specialty Café in ${verifiedCityState}`
+    ? `Specialty Coffee Shop & Breakfast Café · ${verifiedCityState}`
     : `Specialty Coffee, Matcha & Seasonal Kitchen · ${BUSINESS_CONFIG.address.state}`;
 
   return (
     <section
-      ref={sectionRef}
       aria-label="Welcome to Ember & Orchid"
       className="dark-section relative flex min-h-[100svh] w-full flex-col justify-between overflow-hidden bg-espresso text-cream md:h-[100svh] md:min-h-[640px] md:max-h-[980px]"
     >
       {/* Parallax Background Photograph — LCP priority */}
-      <div
-        ref={bgRef}
+      <ParallaxFrame
+        yPercent={10}
+        start="top top"
         className="absolute inset-0 -top-[5%] h-[110%] w-full"
       >
         <div className="eo-hero-scale relative h-full w-full">
           <Image
             src="/images/hero-cafe-interior.jpg"
-            alt="EMBER & ORCHID specialty café interior at dusk with curved travertine espresso bar, glowing amber pendant lights, and white orchid"
+            alt="EMBER & ORCHID specialty café interior in Rewari at dusk with curved travertine espresso bar, glowing amber pendant lights, and white orchid"
             fill
             priority
             fetchPriority="high"
@@ -94,7 +40,7 @@ export function HeroSection() {
             className="object-cover object-[66%_center] md:object-center"
           />
         </div>
-      </div>
+      </ParallaxFrame>
 
       {/* Targeted Scrims — preserving right-side architectural glow */}
       <div
@@ -143,9 +89,9 @@ export function HeroSection() {
           </h1>
 
           <p className="eo-fade-up mt-6 max-w-xl text-base leading-relaxed text-cream/85 sm:mt-7 sm:text-lg">
-            Thoughtfully brewed single-origin espresso, ceremonial matcha,
-            laminated pastries, and seasonal plates shaped for quiet mornings
-            and unhurried evenings.
+            A calm café in Model Town, Rewari — thoughtfully brewed
+            single-origin espresso, ceremonial matcha, breakfast viennoiserie,
+            and evening desserts made for slowing down.
           </p>
 
           <div className="eo-fade-up mt-9 flex flex-col gap-3.5 sm:mt-10 sm:flex-row sm:items-center sm:gap-5">
@@ -177,20 +123,7 @@ export function HeroSection() {
               href="/visit#hours"
               className="inline-flex items-center gap-2 transition-colors hover:text-cream"
             >
-              <span
-                aria-hidden="true"
-                className={`h-2 w-2 rounded-full ${
-                  status.isVerified
-                    ? status.isOpen
-                      ? "bg-sage"
-                      : "bg-caramel"
-                    : "bg-taupe"
-                }`}
-              />
-              <span suppressHydrationWarning>
-                {status.label}
-                {status.detail ? ` · ${status.detail}` : ""}
-              </span>
+              <LiveOpeningBadge />
               <ArrowUpRight className="h-3 w-3 opacity-65" aria-hidden="true" />
             </Link>
           </div>

@@ -1,12 +1,13 @@
 /**
  * Configurable Geo-SEO Operating Mode.
  *
- * - SINGLE_LOCATION_CAFE (default): Optimizes physical local SEO strictly
- *   around one verified street address. Prevents fake branch pages while still
- *   allowing verified, published editorial guides in /cafe-guides/ to index.
- * - MULTI_LOCATION_CAFE: Activates /locations/[slug] exclusively for real,
- *   verified physical branches stored in VERIFIED_LOCATIONS.
- * - CAFE_DISCOVERY_GUIDE: Discovery-first editorial mode.
+ * - SINGLE_LOCATION_CAFE (default): Optimizes physical LocalBusiness SEO strictly
+ *   for one Rewari, Haryana location. Disables unverified branch pages and keeps
+ *   unverified city directory drafts out of the search index and sitemap.xml.
+ * - MULTI_LOCATION_CAFE: Activates /locations/[slug] exclusively for verified
+ *   physical branches stored in VERIFIED_LOCATIONS.
+ * - CAFE_DISCOVERY_GUIDE: Enables verified /cafe-guides/ editorial hubs ONLY
+ *   when explicitly opted in and backed by first-hand verified listings.
  */
 
 export type SeoMode =
@@ -29,34 +30,37 @@ function resolveSeoMode(): SeoMode {
 export const SEO_MODE: SeoMode = resolveSeoMode();
 
 /**
- * Editorial guides in /cafe-guides/ with status="published", indexable=true,
- * and >=3 verified independent listings are indexed by default unless disabled.
+ * Editorial third-party city guides remain disabled (noindex) by default so
+ * unverified directory shells never dilute Rewari local authority or risk
+ * thin-content classification. Enable explicitly ONLY after verified venues,
+ * genuine hours, and original photography are supplied.
  */
 export const EDITORIAL_GUIDES_ENABLED =
-  process.env.NEXT_PUBLIC_DISABLE_CAFE_GUIDES?.trim().toLowerCase() !== "true";
+  SEO_MODE === "CAFE_DISCOVERY_GUIDE" ||
+  process.env.NEXT_PUBLIC_ENABLE_CAFE_GUIDES?.trim().toLowerCase() === "true";
 
 export const SEO_MODE_META: Record<
   SeoMode,
   { label: string; summary: string; indexLocations: boolean; indexGuides: boolean }
 > = {
   SINGLE_LOCATION_CAFE: {
-    label: "Single-Location Café + Haryana Discovery Guides",
+    label: "Single-Location Café (Rewari, Haryana)",
     summary:
-      "Focuses physical LocalBusiness SEO on one verified street address while publishing verified, independently researched Haryana editorial café guides under /cafe-guides/.",
+      "Focuses local SEO strictly on EMBER & ORCHID in Rewari, Haryana plus original Coffee Journal education. Unverified third-party city directories remain noindex.",
     indexLocations: false,
     indexGuides: EDITORIAL_GUIDES_ENABLED,
   },
   MULTI_LOCATION_CAFE: {
-    label: "Multi-Location Café + Editorial Guides",
+    label: "Multi-Location Café",
     summary:
-      "Enables dedicated /locations/[slug] pages strictly for genuinely operating physical branches alongside verified editorial guides.",
+      "Enables dedicated /locations/[slug] pages strictly for genuinely operating physical branches with unique NAP, hours, photos, and schema.",
     indexLocations: true,
     indexGuides: EDITORIAL_GUIDES_ENABLED,
   },
   CAFE_DISCOVERY_GUIDE: {
     label: "Café Discovery & Travel Guide",
     summary:
-      "Editorial /cafe-guides/ hub mode separated cleanly from physical café branches. Only verified, published guides are indexed.",
+      "Enables editorial /cafe-guides/ hubs separated cleanly from physical café branches. Only verified, published guides with genuine venue details are indexed.",
     indexLocations: false,
     indexGuides: true,
   },
@@ -118,7 +122,7 @@ export function getIndexableLocations(): VerifiedBranchLocation[] {
 }
 
 /**
- * Local SEO landmark & area anchors for SINGLE_LOCATION_CAFE mode.
+ * Local SEO anchors for EMBER & ORCHID in Model Town, Rewari, Haryana.
  */
 export const SINGLE_LOCATION_LOCAL_SEO = {
   verified: true,
@@ -126,16 +130,16 @@ export const SINGLE_LOCATION_LOCAL_SEO = {
   targetState: "Haryana",
   nearbyAreas: [
     "Model Town, Rewari",
-    "Sector 4 & Sector 5, Rewari",
-    "Circular Road, Rewari",
-    "Bawal",
-    "Dharuhera",
-  ],
-  nearbyLandmarks: [
-    "Rewari Junction Railway Station",
-    "Rewari Heritage Steam Locomotive Museum",
+    "Sector 1, Rewari",
+    "Sector 3, Rewari",
+    "Sector 4, Rewari",
     "Brass Market, Rewari",
   ],
+  nearbyLandmarks: [
+    "Model Town Park",
+    "Brass Market Road",
+    "Rewari Junction Railway Station",
+  ],
   localNote:
-    "Sample local area anchors around Model Town, Rewari, Haryana. Update with exact nearby landmarks if your physical café opens at a different street address.",
+    "Located at 14 Brass Market Road, Model Town, Rewari (Haryana 123401), serving guests across Model Town, Sectors 1–4, and Southern Haryana.",
 } as const;

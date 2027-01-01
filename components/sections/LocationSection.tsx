@@ -121,7 +121,13 @@ export function LocationSection() {
                   </p>
                   {BUSINESS_CONFIG.hours.verified ? (
                     <p className="mt-1.5 text-espresso/85">
-                      See full weekly schedule on the Visit page.
+                      {BUSINESS_CONFIG.hours.summaryPlaceholder} ·{" "}
+                      <Link
+                        href="/visit#hours"
+                        className="underline decoration-caramel-dark/50 underline-offset-4 hover:text-caramel-dark"
+                      >
+                        Full schedule
+                      </Link>
                     </p>
                   ) : (
                     <p className="mt-1.5 text-espresso/75">
@@ -186,16 +192,16 @@ export function LocationSection() {
             <p className="mt-5 text-xs text-taupe-dark">
               {BUSINESS_CONFIG.visitNotes.reservations}
             </p>
-            <p className="mt-3 text-xs text-espresso/75">
-              Exploring coffee across the state? Browse our{" "}
-              <Link
-                href="/cafe-guides/haryana"
-                className="underline decoration-caramel-dark/50 underline-offset-4 hover:text-caramel-dark"
-              >
-                Haryana Café Guides
-              </Link>{" "}
-              covering Gurugram, Faridabad, Sonipat, Rohtak, Karnal, and Panchkula.
-            </p>
+            {!hasVerifiedAddress ? (
+              <p className="mt-3 text-xs leading-relaxed text-espresso/75">
+                Primary service area:{" "}
+                <strong className="font-medium text-espresso">
+                  {BUSINESS_CONFIG.address.targetArea}, {BUSINESS_CONFIG.address.state}
+                </strong>
+                . Exact street number, phone line, and hours will appear here once
+                owner-verified in site settings.
+              </p>
+            ) : null}
           </div>
 
           {/* Map / Storefront Preview Plate */}
@@ -292,12 +298,12 @@ export function LocationSection() {
                     <p className="mt-2 font-display-serif text-2xl text-espresso">
                       {hasVerifiedAddress
                         ? `${BUSINESS_CONFIG.address.neighbourhood ? `${BUSINESS_CONFIG.address.neighbourhood}, ` : ""}${BUSINESS_CONFIG.address.city}`
-                        : "Interactive map & directions coming soon"}
+                        : "Model Town area · Rewari, Haryana"}
                     </p>
                     <p className="mt-2 text-xs leading-relaxed text-espresso/75">
                       {hasMapsUrl
                         ? `${BUSINESS_CONFIG.address.displayLine1}, ${BUSINESS_CONFIG.address.displayLine2}`
-                        : "Verified Google Maps directions and landmarks will appear here ahead of opening."}
+                        : "Exact street address and Google Maps directions near Model Town, Rewari are pending owner verification."}
                     </p>
                     {hasMapsUrl ? (
                       <a

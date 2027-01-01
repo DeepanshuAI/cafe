@@ -167,9 +167,9 @@ export default async function CafeGuideDetailPage({ params }: GuideDetailProps) 
             <Info className="mt-0.5 h-4 w-4 shrink-0 text-caramel-dark" />
             <p>
               <strong>Editorial Draft Safeguard:</strong> This destination guide
-              is marked <code>noindex</code> and excluded from{" "}
-              <code>sitemap.xml</code> until at least 3 independently verified
-              café venues are documented.
+              is set to <code>draft</code> (<code>noindex</code>) and excluded
+              from <code>sitemap.xml</code> while venue verification is incomplete
+              and regional guide publishing is disabled.
             </p>
           </div>
         ) : null}

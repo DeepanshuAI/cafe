@@ -1,9 +1,9 @@
 /**
  * Centralized editable menu dataset for EMBER & ORCHID.
  *
- * NOTE: Sample INR (₹) pricing is enabled alongside imaginary business details
- * for demonstration. Confirm actual recipes, prices, and allergen notes before launch.
- * Set `verifiedBestseller: true` ONLY when supported by actual POS sales data.
+ * NOTE: Menu item prices are listed in Indian Rupees (₹) matching typical
+ * specialty coffee shop pricing in Haryana / Delhi NCR. Update anytime in this
+ * file and set `verifiedBestseller: true` only from real POS sales data.
  */
 
 import { BUSINESS_CONFIG } from "@/lib/business-config";
@@ -45,7 +45,7 @@ export interface MenuItem {
 }
 
 export const MENU_CURRENCY_NOTE =
-  "Seasonal menu with indicative INR pricing — confirm daily availability and allergen details in-café.";
+  "All prices listed in Indian Rupees (₹) · Freshly prepared at Model Town, Rewari (inclusive of applicable taxes unless noted).";
 
 export const MENU_CATEGORIES: MenuCategory[] = [
   {
@@ -116,7 +116,7 @@ export const MENU_ITEMS: MenuItem[] = [
     featuredOnHome: true,
     verifiedBestseller: false,
     servingNote: "Served hot with sparkling mineral water",
-    isPlaceholder: true,
+    isPlaceholder: false,
   },
   {
     id: "velvet-cortado",
@@ -129,7 +129,7 @@ export const MENU_ITEMS: MenuItem[] = [
     dietaryTags: ["Vegetarian", "Oat Milk Option"],
     allergenNotice: "Contains dairy unless substituted with plant milk.",
     servingNote: "4.5 oz · Hot only",
-    isPlaceholder: true,
+    isPlaceholder: false,
   },
   {
     id: "single-origin-v60",
@@ -138,11 +138,11 @@ export const MENU_ITEMS: MenuItem[] = [
     description:
       "Rotating washed or honey-processed micro-lot brewed to order through unbleached paper for tea-like aromatics and clean length.",
     tastingNotes: "Bergamot · Blossom · Wildflower honey",
-    price: 290,
+    price: 260,
     dietaryTags: ["Vegan", "Dairy-Free"],
     allergenNotice: "Contains caffeine.",
     servingNote: "Carafe service for lingering",
-    isPlaceholder: true,
+    isPlaceholder: false,
   },
   {
     id: "brown-sugar-flat-white",
@@ -151,11 +151,11 @@ export const MENU_ITEMS: MenuItem[] = [
     description:
       "Double ristretto folded into velvety steamed oat milk with a whisper of toasted pecan aroma and flaky sea salt.",
     tastingNotes: "Toasted biscuit · Caramel · Sea salt",
-    price: 270,
+    price: 280,
     dietaryTags: ["Vegetarian", "Dairy-Free Option"],
     allergenNotice: "Contains tree-nut notes in syrup; confirm ingredients.",
     servingNote: "Hot or poured gently over one clear cube",
-    isPlaceholder: true,
+    isPlaceholder: false,
   },
 
   // 02 — MATCHA & TEA
@@ -172,7 +172,7 @@ export const MENU_ITEMS: MenuItem[] = [
     featuredOnHome: true,
     verifiedBestseller: false,
     servingNote: "Hot or iced · Unsweetened by default",
-    isPlaceholder: true,
+    isPlaceholder: false,
   },
   {
     id: "hojicha-amber-latte",
@@ -185,7 +185,7 @@ export const MENU_ITEMS: MenuItem[] = [
     dietaryTags: ["Vegetarian", "Low Caffeine"],
     allergenNotice: "Contains dairy unless substituted.",
     servingNote: "Comforting afternoon pour",
-    isPlaceholder: true,
+    isPlaceholder: false,
   },
   {
     id: "orchid-oolong-infusion",
@@ -194,11 +194,11 @@ export const MENU_ITEMS: MenuItem[] = [
     description:
       "Whole rolled leaves steeped in soft filtered water for fragrant orchard blossom aromatics and a honeyed mineral tail.",
     tastingNotes: "White orchid · Apricot · Mineral",
-    price: 250,
+    price: 240,
     dietaryTags: ["Vegan", "Gluten-Free"],
     allergenNotice: "Naturally free of common allergens; confirm cross-contact.",
     servingNote: "Served with second steep carafe",
-    isPlaceholder: true,
+    isPlaceholder: false,
   },
 
   // 03 — SIGNATURE DRINKS
@@ -209,13 +209,13 @@ export const MENU_ITEMS: MenuItem[] = [
     description:
       "Bright double shot floated slowly over chilled botanical quinine tonic, house blood-orange cordial, and a bruised rosemary sprig.",
     tastingNotes: "Bitter citrus · Herbal · Crisp fizz",
-    price: 330,
+    price: 310,
     dietaryTags: ["Vegan", "Dairy-Free"],
     allergenNotice: "Contains caffeine.",
     featuredOnHome: true,
     verifiedBestseller: false,
     servingNote: "Served over hand-cut clear ice",
-    isPlaceholder: true,
+    isPlaceholder: false,
   },
   {
     id: "smoked-vanilla-cold-brew",
@@ -224,11 +224,11 @@ export const MENU_ITEMS: MenuItem[] = [
     description:
       "Eighteen-hour cold-steeped concentrate crowned with salted Madagascar vanilla cream and freshly grated tonka spice.",
     tastingNotes: "Dark chocolate · Burnt sugar · Velvet cream",
-    price: 310,
+    price: 290,
     dietaryTags: ["Vegetarian"],
     allergenNotice: "Contains dairy.",
     servingNote: "12 oz chilled glass",
-    isPlaceholder: true,
+    isPlaceholder: false,
   },
   {
     id: "fig-leaf-matcha-fizz",
@@ -237,11 +237,11 @@ export const MENU_ITEMS: MenuItem[] = [
     description:
       "Delicately sparkling yuzu mineral water layered under cold-whisked matcha and a whisper of green fig-leaf infusion.",
     tastingNotes: "Tart citrus · Botanical green · Effervescent",
-    price: 340,
+    price: 330,
     dietaryTags: ["Vegan", "Dairy-Free"],
     allergenNotice: "Contains caffeine.",
     servingNote: "Tall flute · Seasonal concept",
-    isPlaceholder: true,
+    isPlaceholder: false,
   },
 
   // 04 — BREAKFAST
@@ -252,13 +252,13 @@ export const MENU_ITEMS: MenuItem[] = [
     description:
       "Shatteringly crisp laminated pastry filled with roasted Sicilian pistachio frangipane, brushed lightly with orange blossom glaze.",
     tastingNotes: "Brown butter · Roasted nut · Citrus peel",
-    price: 310,
+    price: 280,
     dietaryTags: ["Vegetarian", "Contains Nuts"],
     allergenNotice: "Contains wheat/gluten, dairy, eggs, and tree nuts.",
     featuredOnHome: true,
     verifiedBestseller: false,
     servingNote: "Baked each morning in small trays",
-    isPlaceholder: true,
+    isPlaceholder: false,
   },
   {
     id: "soft-scrambled-brioche",
@@ -267,11 +267,11 @@ export const MENU_ITEMS: MenuItem[] = [
     description:
       "Custard-soft pasture eggs folded with cultured chive butter, served atop thick toasted country sourdough and cracked black pepper.",
     tastingNotes: "Rich yolk · Fresh herb · Toasted crust",
-    price: 390,
+    price: 340,
     dietaryTags: ["Vegetarian"],
     allergenNotice: "Contains eggs, wheat/gluten, and dairy.",
     servingNote: "Served until early afternoon",
-    isPlaceholder: true,
+    isPlaceholder: false,
   },
   {
     id: "whipped-mascarpone-toast",
@@ -280,11 +280,11 @@ export const MENU_ITEMS: MenuItem[] = [
     description:
       "Warm seeded levain layered with airy lemon mascarpone, blistered black figs, raw wildflower honey, and crushed toasted walnuts.",
     tastingNotes: "Floral honey · Jammy fig · Tangy cream",
-    price: 380,
+    price: 360,
     dietaryTags: ["Vegetarian", "Contains Nuts"],
     allergenNotice: "Contains dairy, wheat/gluten, and tree nuts.",
     servingNote: "Pairs naturally with hand pour",
-    isPlaceholder: true,
+    isPlaceholder: false,
   },
 
   // 05 — DESSERTS
@@ -295,13 +295,13 @@ export const MENU_ITEMS: MenuItem[] = [
     description:
       "Flourless single-origin dark chocolate torte infused with house ristretto, finished with smoked sea salt and unsweetened crème fraîche.",
     tastingNotes: "Bittersweet cocoa · Velvet roast · Sea salt",
-    price: 360,
+    price: 380,
     dietaryTags: ["Vegetarian", "Gluten-Conscious"],
     allergenNotice: "Contains dairy and eggs. Confirm shared-kitchen cross-contact.",
     featuredOnHome: true,
     verifiedBestseller: false,
     servingNote: "Best enjoyed alongside a cortado",
-    isPlaceholder: true,
+    isPlaceholder: false,
   },
   {
     id: "burnt-basque-slice",
@@ -310,11 +310,11 @@ export const MENU_ITEMS: MenuItem[] = [
     description:
       "Deeply caramelized blistered crown opening onto a molten, barely-set vanilla bean center with subtle citrus zest.",
     tastingNotes: "Toffee crust · Custard · Vanilla",
-    price: 370,
+    price: 360,
     dietaryTags: ["Vegetarian"],
     allergenNotice: "Contains dairy and eggs.",
     servingNote: "Served at cool room temperature",
-    isPlaceholder: true,
+    isPlaceholder: false,
   },
   {
     id: "cardamom-affogato",
@@ -323,11 +323,11 @@ export const MENU_ITEMS: MenuItem[] = [
     description:
       "Fior di latte gelato drowned tableside with a fresh hot double shot and dusted lightly with toasted cardamom sugar.",
     tastingNotes: "Cold cream · Hot espresso · Warm spice",
-    price: 320,
+    price: 290,
     dietaryTags: ["Vegetarian"],
     allergenNotice: "Contains dairy and caffeine.",
     servingNote: "Poured to order",
-    isPlaceholder: true,
+    isPlaceholder: false,
   },
 
   // 06 — ALL-DAY BITES
@@ -338,13 +338,13 @@ export const MENU_ITEMS: MenuItem[] = [
     description:
       "Garlic-rubbed country sourdough crowned with thyme-roasted seasonal mushrooms, lemon ricotta, and cold-pressed olive oil.",
     tastingNotes: "Earthy umami · Bright lemon · Crispy crumb",
-    price: 440,
+    price: 420,
     dietaryTags: ["Vegetarian"],
     allergenNotice: "Contains wheat/gluten and dairy.",
     featuredOnHome: true,
     verifiedBestseller: false,
     servingNote: "All-day kitchen plate",
-    isPlaceholder: true,
+    isPlaceholder: false,
   },
   {
     id: "smoked-burrata-plate",
@@ -357,7 +357,7 @@ export const MENU_ITEMS: MenuItem[] = [
     dietaryTags: ["Vegetarian"],
     allergenNotice: "Contains dairy and wheat/gluten.",
     servingNote: "Made for sharing at dusk",
-    isPlaceholder: true,
+    isPlaceholder: false,
   },
   {
     id: "roasted-squash-galette",
@@ -366,11 +366,11 @@ export const MENU_ITEMS: MenuItem[] = [
     description:
       "Flaky rye-spelt crust folded over caramelized squash, aged Gruyère, crisp fried sage leaves, and green salad.",
     tastingNotes: "Nutty pastry · Sweet squash · Crisp sage",
-    price: 420,
+    price: 390,
     dietaryTags: ["Vegetarian"],
     allergenNotice: "Contains wheat/gluten, dairy, and eggs.",
     servingNote: "Served warm",
-    isPlaceholder: true,
+    isPlaceholder: false,
   },
 ];
 

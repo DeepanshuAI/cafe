@@ -12,7 +12,7 @@ import {
 } from "@/lib/geo-seo-data";
 import {
   BUSINESS_CONFIG,
-  IS_USING_PLACEHOLDER_SITE_URL,
+  IS_USING_DEFAULT_VERCEL_URL,
   SITE_CONFIG,
 } from "@/lib/business-config";
 import { COFFEE_JOURNAL_ARTICLES } from "@/lib/coffee-journal-data";
@@ -66,7 +66,7 @@ export function GeoSeoDashboardClient({ guides }: { guides: SeoGuideEntry[] }) {
           </p>
           <p className="mt-4 font-mono text-[11px] text-taupe">
             NEXT_PUBLIC_SEO_MODE={SEO_MODE} · SITE_URL={SITE_CONFIG.siteUrl}
-            {IS_USING_PLACEHOLDER_SITE_URL ? " (PLACEHOLDER — SET PROD URL)" : ""}
+            {IS_USING_DEFAULT_VERCEL_URL ? " (DEFAULT VERCEL URL — OPTIONAL CUSTOM DOMAIN)" : ""}
           </p>
         </div>
 

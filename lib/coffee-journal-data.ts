@@ -71,9 +71,9 @@ export const COFFEE_JOURNAL_ARTICLES: JournalArticle[] = [
     searchIntent: "Informational — coffee drink comparison",
     excerpt:
       "All three begin with freshly pulled espresso and steamed milk, yet ratio, cup volume, and microfoam aeration transform the character of each cup.",
-    readTime: "5 min read",
+    readTime: "6 min read",
     publishedAt: "2026-12-31",
-    updatedAt: "2026-12-31",
+    updatedAt: "2027-01-01",
     image: "/images/story-craft.jpg",
     imageAlt:
       "Barista pouring glossy microfoam latte art into a dark ceramic coffee cup",
@@ -104,15 +104,15 @@ export const COFFEE_JOURNAL_ARTICLES: JournalArticle[] = [
       {
         heading: "Why identical ingredients taste so different",
         paragraphs: [
-          "Order a cappuccino, a latte, and a flat white from the same espresso grinder and you receive three noticeably distinct drinks. The difference is not the bean or the milk—it is the ratio of espresso to liquid milk and how much air is introduced with the steam wand.",
-          "Aerating milk longer traps fine steam bubbles that lift roasted cocoa notes into an aromatic foam layer, while stretching milk briefly creates dense, glossy microfoam that integrates straight into the crema.",
+          "Order a cappuccino, a latte, and a flat white from the same espresso grinder and you receive three noticeably distinct drinks. The difference is not the bean or the milk—it is the ratio of espresso to liquid milk, extraction temperature (typically 90–96°C brewed at 9 bars), and how much air is introduced with the steam wand.",
+          "Aerating milk longer traps fine steam bubbles that lift roasted cocoa notes into an aromatic foam layer, while stretching milk briefly creates dense, glossy microfoam at 60–65°C that preserves natural lactose caramelisation without scorching delicate proteins.",
         ],
       },
       {
         heading: "Cappuccino: balance of espresso intensity and airy foam",
         paragraphs: [
-          "A classic cappuccino follows a rough thirds structure: one part espresso, one part warm milk, and one part textured foam. Because total milk volume stays modest, the roasted depth of the espresso cuts cleanly through the sweetness of lactose or oat milk.",
-          "In a specialty café setting, cappuccino foam should feel spoonable and velvety rather than stiff or dry—holding cocoa or cinnamon aromatics gently at the rim.",
+          "A classic cappuccino follows a rough thirds structure: one part espresso (around 36–40g pulled from an 18–20g double dose in 26–30 seconds), one part warm milk, and one part textured foam. Because total milk volume stays modest, the roasted depth of the espresso cuts cleanly through milk sweetness.",
+          "In a specialty coffee shop setting, cappuccino foam should feel spoonable and velvety rather than stiff or dry—holding cocoa or warm spice aromatics gently at the rim alongside morning viennoiserie.",
         ],
       },
       {
@@ -154,9 +154,19 @@ export const COFFEE_JOURNAL_ARTICLES: JournalArticle[] = [
         note: "See our House Double Espresso, Smoked Cardamom Cortado, and Brown Butter Oat Flat White.",
       },
       {
+        label: "Morning Pastries & Breakfast",
+        href: "/menu?category=breakfast",
+        note: "Pair a cappuccino or flat white with Toasted Pistachio Twice-Baked Croissant or sourdough plates.",
+      },
+      {
         label: "What Is Cold Brew Coffee?",
         href: "/coffee-journal/what-is-cold-brew-coffee",
         note: "Compare cold-steeped extraction with hot espresso and iced coffee.",
+      },
+      {
+        label: "Visit EMBER & ORCHID in Rewari",
+        href: "/visit",
+        note: "Plan your table near the Model Town area or send a café visit enquiry.",
       },
     ],
   },
@@ -177,9 +187,9 @@ export const COFFEE_JOURNAL_ARTICLES: JournalArticle[] = [
     searchIntent: "Informational — brewing method & drink guide",
     excerpt:
       "Cold brew never touches hot water. Slow steeping over 12 to 24 hours trades sharp brightness for deep cocoa smoothness and lower perceived acidity.",
-    readTime: "4 min read",
+    readTime: "5 min read",
     publishedAt: "2026-12-31",
-    updatedAt: "2026-12-31",
+    updatedAt: "2027-01-01",
     image: "/images/exp-afternoon-pause.jpg",
     imageAlt:
       "Chilled iced ceremonial matcha and cold citrus espresso pour served over clear ice",
@@ -194,12 +204,13 @@ export const COFFEE_JOURNAL_ARTICLES: JournalArticle[] = [
       {
         heading: "How cold brew is made step by step",
         paragraphs: [
-          "Time replaces heat in cold extraction. Coarsely ground coffee—roughly the texture of raw sugar—is immersed in cold filtered water for 12 to 24 hours before passing through a fine filter.",
+          "Time replaces heat in cold extraction. Coarsely ground coffee—roughly the texture of flaky sea salt or raw sugar—is immersed in cold filtered water (4–22°C) for 12 to 24 hours before passing through a dual fine filter.",
         ],
         bullets: [
-          "Coarse grind prevents muddy sediment and over-extracted astringency.",
-          "Ratio ranges from 1:4–1:5 for a concentrate (diluted with water or milk) to 1:8–1:10 for ready-to-drink cold brew.",
-          "Double filtration through mesh and unbleached paper keeps the cup syrupy yet clean on the palate.",
+          "Coarse grind size keeps sediment out and prevents papery astringency during overnight contact.",
+          "Ratios range from 1:4–1:5 for a slow concentrate (diluted with water, milk, or tonic) to 1:8–1:10 for ready-to-drink cold brew.",
+          "Double filtration through stainless mesh and unbleached paper clarifies oils for a syrupy yet clean finish.",
+          "Refrigerate sealed batches below 4°C for peak sweetness within 5 days before bright aromatics oxidize.",
         ],
       },
       {
@@ -238,6 +249,16 @@ export const COFFEE_JOURNAL_ARTICLES: JournalArticle[] = [
         href: "/coffee-journal/how-to-choose-coffee-beans-and-brewing-methods",
         note: "Find which roast level and grind size fits cold brew, V60, or espresso.",
       },
+      {
+        label: "Single-Origin Coffee Chapter",
+        href: "/menu?category=coffee",
+        note: "Compare cold-steeped drinks with dialed hot espresso and pour-over pours.",
+      },
+      {
+        label: "Plan a Rewari Café Visit",
+        href: "/visit",
+        note: "Check visit status, dietary FAQs, and morning or afternoon availability in Rewari.",
+      },
     ],
   },
   {
@@ -257,9 +278,9 @@ export const COFFEE_JOURNAL_ARTICLES: JournalArticle[] = [
     searchIntent: "Informational — coffee selection & brewing education",
     excerpt:
       "From origin notes and roast date to matching grind size with V60 pour-over, French press, or espresso extraction.",
-    readTime: "6 min read",
+    readTime: "7 min read",
     publishedAt: "2026-12-31",
-    updatedAt: "2026-12-31",
+    updatedAt: "2027-01-01",
     image: "/images/gallery-details.jpg",
     imageAlt:
       "Whole roasted coffee beans beside a matte ceramic pour-over dripper and natural linen",
@@ -276,20 +297,21 @@ export const COFFEE_JOURNAL_ARTICLES: JournalArticle[] = [
         ],
       },
       {
-        heading: "Always check the roast date and buy whole beans",
+        heading: "Always check the roast date and Indian & global origins",
         paragraphs: [
-          "Ground coffee loses volatile aromatics rapidly after exposure to air. Looking for a recent 'roasted on' date—ideally enjoying beans between one and six weeks post-roast—and grinding fresh immediately before brewing makes a larger difference than expensive gadgets.",
+          "Ground coffee loses volatile aromatics rapidly after exposure to air. Looking for a recent 'roasted on' date—ideally enjoying beans between one and six weeks post-roast—and grinding fresh immediately before brewing makes a larger difference than expensive equipment.",
+          "Across Indian specialty roasters, shade-grown high-elevation Arabica from Chikmagalur, Coorg, and the Nilgiris or Biligirirangana (BR) Hills commonly brings roasted almond, jaggery caramel, warm spice, and clean chocolate balance that suits both pour-over and milk espresso drinks.",
         ],
       },
       {
-        heading: "Matching the brewing method to the mood",
+        heading: "Matching the brewing method and water temperature",
         paragraphs: [
-          "Each brewing method emphasizes a different texture and aromatic layer of the coffee bean:",
+          "Each brewing method emphasizes a different texture and aromatic layer of the coffee bean when paired with clean, low-mineral filtered water around 90–96°C (slightly cooler around 90–93°C for medium-dark roasts, hotter around 93–96°C for dense light roasts):",
         ],
         bullets: [
-          "Pour-Over (V60 / Chemex): Paper filters trap heavy oils, creating a clean, aromatic cup that spotlights single-origin complexity.",
-          "Espresso: High pressure through a fine grind produces concentrated sweetness and velvety crema—the foundation for cortados, flat whites, and lattes.",
-          "French Press (Full Immersion): Metal mesh allows natural coffee oils into the cup, yielding rich body and comforting mouthfeel.",
+          "Pour-Over (V60 / Chemex, medium-fine table-salt grind): Paper filters trap heavy oils, creating a clean, aromatic cup that spotlights single-origin complexity.",
+          "Espresso (fine grind, 9-bar pressure): Produces concentrated sweetness and velvety crema—the foundation for cortados, flat whites, and lattes.",
+          "French Press (coarse sea-salt grind, 4-minute full immersion): Metal mesh allows natural coffee oils into the cup, yielding rich body and comforting mouthfeel.",
           "AeroPress: Blends gentle immersion and air pressure for clean, repeatable single cups at home or while travelling.",
         ],
       },
@@ -318,9 +340,19 @@ export const COFFEE_JOURNAL_ARTICLES: JournalArticle[] = [
         note: "See how we dial single-origin pours and espresso daily.",
       },
       {
+        label: "Cappuccino vs Latte vs Flat White",
+        href: "/coffee-journal/cappuccino-vs-latte-vs-flat-white",
+        note: "Compare how milk aeration and espresso ratio change drink character.",
+      },
+      {
         label: "Read Our Café Story & Philosophy",
         href: "/our-story",
-        note: "Learn why small-batch extraction and stoneware service shape every cup.",
+        note: "Learn why small-batch extraction and stoneware service shape every cup in Rewari.",
+      },
+      {
+        label: "Visit EMBER & ORCHID in Rewari",
+        href: "/visit",
+        note: "Plan your visit near the Model Town area or submit a table enquiry.",
       },
     ],
   },
@@ -341,9 +373,9 @@ export const COFFEE_JOURNAL_ARTICLES: JournalArticle[] = [
     searchIntent: "Informational & commercial investigation — menu discovery",
     excerpt:
       "Thoughtful contrast turns a quick coffee and pastry into an unhurried ritual—from bittersweet espresso beside dark cocoa torte to umami matcha with pistachio.",
-    readTime: "4 min read",
+    readTime: "5 min read",
     publishedAt: "2026-12-31",
-    updatedAt: "2026-12-31",
+    updatedAt: "2027-01-01",
     image: "/images/cinematic-pour.jpg",
     imageAlt:
       "Glossy dark chocolate espresso ganache pouring over a cocoa torte with flaky sea salt",
@@ -357,8 +389,8 @@ export const COFFEE_JOURNAL_ARTICLES: JournalArticle[] = [
       {
         heading: "Morning pastries with espresso, matcha, and hand pours",
         paragraphs: [
-          "Buttery, nutty viennoiserie such as a Toasted Pistachio Twice-Baked Croissant shines beside an unsweetened Ceremonial Whisked Matcha or a Single-Origin Hand Pour. The grassy umami of first-harvest matcha balances cultured butter without adding extra sugar.",
-          "For savoury morning plates like Chive Butter Eggs & Sourdough or Charred Fig & Whipped Mascarpone, a silky Flat White or Cortado keeps warmth and depth without overwhelming delicate herbs and fruit.",
+          "Buttery, nutty viennoiserie such as a Toasted Pistachio Twice-Baked Croissant shines beside an unsweetened Ceremonial Whisked Matcha (whisked at 75–80°C to unlock sweet umami without boiling astringency) or a Single-Origin Hand Pour.",
+          "For savoury breakfast plates like Chive Butter Eggs & Sourdough or Charred Fig & Whipped Mascarpone, a silky Flat White or Cortado keeps warmth and depth without overwhelming delicate herbs and fruit.",
         ],
       },
       {
@@ -383,12 +415,22 @@ export const COFFEE_JOURNAL_ARTICLES: JournalArticle[] = [
     ],
     relatedLinks: [
       {
-        label: "Explore Matcha, Breakfast & Desserts",
-        href: "/menu",
-        note: "Browse all six chapters of our seasonal coffee and kitchen menu.",
+        label: "Explore Matcha & Tea Chapter",
+        href: "/menu?category=matcha-tea",
+        note: "See Ceremonial Whisked Matcha and oolong pairings alongside morning viennoiserie.",
       },
       {
-        label: "Plan Your Visit",
+        label: "Breakfast Viennoiserie & Desserts",
+        href: "/menu?category=desserts",
+        note: "Explore our 70% Espresso Ganache Torte and Burnt Cheesecake alongside morning breakfast.",
+      },
+      {
+        label: "What Is Cold Brew Coffee?",
+        href: "/coffee-journal/what-is-cold-brew-coffee",
+        note: "Discover why slow cold extraction pairs cleanly with rich chocolate pastries.",
+      },
+      {
+        label: "Plan Your Rewari Café Visit",
         href: "/visit",
         note: "Check visit details, accessibility notes, and send a table enquiry.",
       },

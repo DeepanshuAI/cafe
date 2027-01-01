@@ -32,9 +32,9 @@ export function SignatureExperiencesSection() {
           </Reveal>
           <Reveal delay={0.1} className="lg:col-span-5 lg:pl-8">
             <p className="text-base leading-relaxed text-cream/75">
-              Some places are meant to be found at the hour you need them most.
-              Whether you arrive early with a notebook or settle in after dusk,
-              the room shifts with you.
+              Shaped for guests seeking a relaxed breakfast café in Rewari, a
+              midday ceremonial matcha pause, or unhurried coffee and desserts
+              after dusk.
             </p>
           </Reveal>
         </div>

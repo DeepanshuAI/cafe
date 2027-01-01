@@ -25,15 +25,15 @@ const neighbourhoodPrefix =
 
 export const metadata: Metadata = buildPageMetadata({
   title: verifiedCityState
-    ? `Café in ${verifiedCityState} | Coffee, Matcha & Plates`
+    ? `Café in ${verifiedCityState} | Coffee, Breakfast & Desserts`
     : "Specialty Coffee, Matcha & Café Plates",
   description: verifiedCityState
-    ? `Discover ${SITE_CONFIG.brandName}, a welcoming café in ${neighbourhoodPrefix}${verifiedCityState}. Explore single-origin espresso, ceremonial matcha, baked pastries, desserts, and calm all-day dining.`
+    ? `Discover ${SITE_CONFIG.brandName}, a calm specialty coffee shop and breakfast café in ${neighbourhoodPrefix}${verifiedCityState} for espresso, matcha, pastries & desserts.`
     : `Discover ${SITE_CONFIG.brandName} — thoughtfully brewed espresso, ceremonial matcha, laminated pastries, desserts, and seasonal plates crafted for unhurried moments${citySuffix}.`,
   path: "/",
   image: "/images/hero-cafe-interior.jpg",
   imageAlt:
-    "EMBER & ORCHID specialty café interior at dusk with travertine counter and warm amber pendant lights",
+    "EMBER & ORCHID specialty café interior in Rewari at dusk with travertine counter and warm amber pendant lights",
 });
 
 export default function HomePage() {

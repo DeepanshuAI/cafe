@@ -18,9 +18,9 @@ const verifiedCityState = getVerifiedCityState();
 
 export const metadata: Metadata = buildPageMetadata({
   title: verifiedCityState
-    ? `Our Story — Café in ${BUSINESS_CONFIG.address.city}`
+    ? `Our Story — Coffee Shop in ${BUSINESS_CONFIG.address.city}, ${BUSINESS_CONFIG.address.state}`
     : "Our Story — Coffee Craft & Hospitality",
-  description: `Discover the story behind ${SITE_CONFIG.brandName}: small-batch espresso extraction, natural travertine and oak interiors, seasonal plates, and unhurried hospitality.`,
+  description: `Discover the story behind ${SITE_CONFIG.brandName}, a specialty coffee shop in ${verifiedCityState ?? "Haryana"} shaped around small-batch espresso extraction, natural travertine, and quiet hospitality.`,
   path: "/our-story",
   image: "/images/story-craft.jpg",
   imageAlt: "Barista pouring microfoam latte art inside EMBER & ORCHID",
@@ -64,7 +64,9 @@ export default function OurStoryPage() {
               style={{ fontSize: "var(--type-display)" }}
               className="mt-4 font-display-serif font-light leading-[1.01] tracking-[-0.02em]"
             >
-              A Café Built Around{" "}
+              {verifiedCityState
+                ? `A ${BUSINESS_CONFIG.address.city} Café Built Around `
+                : "A Café Built Around "}
               <em className="italic font-normal text-caramel-dark">
                 Coffee Craft &amp; Quiet Hospitality.
               </em>

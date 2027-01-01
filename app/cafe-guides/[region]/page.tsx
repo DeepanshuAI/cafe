@@ -46,13 +46,13 @@ export async function generateMetadata({
 
   return buildPageMetadata({
     title:
-      normalized === "haryana"
-        ? "Best Cafés in Haryana — District Coffee Directory"
-        : `${label} Café Guide`,
+      normalized === "haryana" && isMultiGuideHub
+        ? "Haryana Café Guides — District Coffee Directory"
+        : `${label} Café Guide (Draft)`,
     description:
-      normalized === "haryana"
-        ? "Explore verified cafés and coffee shops across Haryana—Gurugram, Faridabad, Sonipat, Rohtak, Karnal, Panchkula, Kurukshetra, Hisar, and Ambala."
-        : `Editorial café guide directory for ${label}, Haryana.`,
+      normalized === "haryana" && isMultiGuideHub
+        ? "Editorial café directory across Haryana districts with verified addresses and local details."
+        : `Editorial café guide archive for ${label}, currently paused in draft mode pending direct venue verification.`,
     path: `/cafe-guides/${normalized}`,
     noIndex: !isMultiGuideHub,
   });
@@ -125,29 +125,38 @@ export default async function CafeGuideRegionPage({ params }: RegionPageProps) {
             {label} <em className="italic font-normal">Café Guide.</em>
           </h1>
           <p className="mt-4 max-w-3xl text-sm leading-relaxed text-espresso/78">
-            {isHaryana
-              ? "City and district coffee guides across Haryana—featuring independently operated cafés with verified local addresses, neighbourhoods, and travel corridor tips. Visiting Rewari? Stop by our own café in Model Town."
-              : `Independently researched café guide directory for ${label}.`}
+            {isHaryana && publishedGuides.length > 0
+              ? "City and district coffee guides across Haryana—featuring independently operated cafés with verified local addresses, neighbourhoods, and travel corridor tips. Visiting Rewari? Stop by our own café."
+              : `Regional guides for ${label} are held in draft (noindex) until independent venues are first-hand verified. Looking for our café in Rewari? Visit our local menu and visit page.`}
           </p>
         </header>
 
         {publishedGuides.length === 0 ? (
           <div className="mt-12 max-w-2xl border border-espresso/14 bg-cream-muted/45 p-8">
             <h2 className="font-display-serif text-3xl font-light text-espresso">
-              Regional guides coming soon
+              Regional guides paused in draft
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-espresso/78">
-              Destination guides for {label} are currently in editorial review
-              and will publish once venue addresses and local details are
-              verified.
+              Destination guides for {label} remain marked <code>noindex</code>{" "}
+              and excluded from the sitemap until complete street addresses,
+              verified hours, and original photography are confirmed.
             </p>
-            <Link
-              href="/cafe-guides/haryana"
-              className="editorial-link mt-5 text-xs uppercase tracking-[0.18em] text-caramel-dark hover:text-espresso"
-            >
-              Browse published Haryana guides
-              <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-            </Link>
+            <div className="mt-6 flex flex-wrap gap-5">
+              <Link
+                href="/visit"
+                className="editorial-link text-xs uppercase tracking-[0.18em] text-caramel-dark hover:text-espresso"
+              >
+                Visit EMBER &amp; ORCHID in Rewari
+                <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </Link>
+              <Link
+                href="/coffee-journal"
+                className="editorial-link text-xs uppercase tracking-[0.18em] text-espresso hover:text-caramel-dark"
+              >
+                Explore Coffee Journal
+                <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </Link>
+            </div>
           </div>
         ) : (
           <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
@@ -180,7 +189,7 @@ export default async function CafeGuideRegionPage({ params }: RegionPageProps) {
           </div>
         )}
 
-        {isHaryana ? (
+        {isHaryana && publishedGuides.length > 0 ? (
           <section className="mt-20 border-t border-espresso/14 pt-12">
             <p className="editorial-label text-caramel-dark">
               District-by-District Overview

@@ -49,11 +49,11 @@ export function OurStorySection() {
 
             <Reveal delay={0.12} className="mt-8 grid gap-7 sm:grid-cols-2">
               <p className="text-base leading-relaxed text-cream/80">
-                Ember & Orchid began with a simple observation: too many
-                neighbourhood cafés feel rushed the moment you sit down. We
-                balanced precision coffee craft with the warmth of a quiet
-                living room—where textures stay honest and hospitality never
-                feels stiff.
+                Ember &amp; Orchid began with a simple idea for a neighbourhood
+                coffee shop in Rewari: too many rooms feel rushed the moment you
+                sit down. We balanced precision coffee craft with the warmth of
+                a quiet living room—where textures stay honest and hospitality
+                never feels stiff.
               </p>
               <p className="text-base leading-relaxed text-cream/74">
                 Every choice is deliberate: balanced single-origin espresso over

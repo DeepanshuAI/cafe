@@ -75,7 +75,7 @@
         "lastVerified": "2026-12-31"
       }
     ],
-    "methodology": "Every featured café is an independently operated business verified against official brand locators and public Haryana commercial directory records. Opening hours vary seasonally and should be confirmed on Google Maps before travel.",
+    "methodology": "Draft editorial notes pending direct venue verification, complete street addresses, confirmed opening hours, and original photography before publication.",
     "images": [],
     "sources": [
       "https://haryana.gov.in",
@@ -83,9 +83,10 @@
       "https://www.thirdwavecoffeeroasters.com"
     ],
     "lastUpdated": "2026-12-31",
-    "status": "published",
-    "indexable": true,
-    "isEditorialGuide": true
+    "status": "draft",
+    "indexable": false,
+    "isEditorialGuide": true,
+    "lastVerified": "pending-verification"
   },
   {
     "id": "gurugram-breakfast",
@@ -154,7 +155,7 @@
         "lastVerified": "2026-12-31"
       }
     ],
-    "methodology": "Selected based on verified physical addresses in Gurugram commercial and residential café hubs, specialty coffee focus, and morning menu availability.",
+    "methodology": "Draft editorial notes pending direct venue verification, complete street addresses, confirmed opening hours, and original photography before publication.",
     "images": [],
     "sources": [
       "https://gurugram.gov.in",
@@ -163,9 +164,10 @@
       "https://firstcoffee.co.in"
     ],
     "lastUpdated": "2026-12-31",
-    "status": "published",
-    "indexable": true,
-    "isEditorialGuide": true
+    "status": "draft",
+    "indexable": false,
+    "isEditorialGuide": true,
+    "lastVerified": "pending-verification"
   },
   {
     "id": "faridabad-best-cafes",
@@ -234,7 +236,7 @@
         "lastVerified": "2026-12-31"
       }
     ],
-    "methodology": "Compiled from official specialty coffee store directories and verified Faridabad market addresses; independent businesses are operated separately from EMBER & ORCHID.",
+    "methodology": "Draft editorial notes pending direct venue verification, complete street addresses, confirmed opening hours, and original photography before publication.",
     "images": [],
     "sources": [
       "https://faridabad.nic.in",
@@ -242,9 +244,10 @@
       "https://www.thirdwavecoffeeroasters.com"
     ],
     "lastUpdated": "2026-12-31",
-    "status": "published",
-    "indexable": true,
-    "isEditorialGuide": true
+    "status": "draft",
+    "indexable": false,
+    "isEditorialGuide": true,
+    "lastVerified": "pending-verification"
   },
   {
     "id": "sonipat-best-cafes",
@@ -318,15 +321,16 @@
         "lastVerified": "2026-12-31"
       }
     ],
-    "methodology": "Every listed Sonipat and Murthal café is independently operated and verified via local commercial records; verify current hours via Google Maps before visiting.",
+    "methodology": "Draft editorial notes pending direct venue verification, complete street addresses, confirmed opening hours, and original photography before publication.",
     "images": [],
     "sources": [
       "https://sonipat.nic.in"
     ],
     "lastUpdated": "2026-12-31",
-    "status": "published",
-    "indexable": true,
-    "isEditorialGuide": true
+    "status": "draft",
+    "indexable": false,
+    "isEditorialGuide": true,
+    "lastVerified": "pending-verification"
   },
   {
     "id": "rohtak-best-cafes",
@@ -392,15 +396,16 @@
         "lastVerified": "2026-12-31"
       }
     ],
-    "methodology": "Independently operated Rohtak cafés mapped along Model Town and Delhi Road corridors; verify opening hours on Google Maps before visiting.",
+    "methodology": "Draft editorial notes pending direct venue verification, complete street addresses, confirmed opening hours, and original photography before publication.",
     "images": [],
     "sources": [
       "https://rohtak.gov.in"
     ],
     "lastUpdated": "2026-12-31",
-    "status": "published",
-    "indexable": true,
-    "isEditorialGuide": true
+    "status": "draft",
+    "indexable": false,
+    "isEditorialGuide": true,
+    "lastVerified": "pending-verification"
   },
   {
     "id": "karnal-best-cafes",
@@ -466,15 +471,16 @@
         "lastVerified": "2026-12-31"
       }
     ],
-    "methodology": "Independent Karnal cafés and highway stops verified with local street/sector locations; confirm current hours on Google Maps prior to travel.",
+    "methodology": "Draft editorial notes pending direct venue verification, complete street addresses, confirmed opening hours, and original photography before publication.",
     "images": [],
     "sources": [
       "https://karnal.gov.in"
     ],
     "lastUpdated": "2026-12-31",
-    "status": "published",
-    "indexable": true,
-    "isEditorialGuide": true
+    "status": "draft",
+    "indexable": false,
+    "isEditorialGuide": true,
+    "lastVerified": "pending-verification"
   },
   {
     "id": "panchkula-best-cafes",
@@ -541,16 +547,17 @@
         "lastVerified": "2026-12-31"
       }
     ],
-    "methodology": "Independently operated cafés across Panchkula's sector markets verified via official brand directories and local records.",
+    "methodology": "Draft editorial notes pending direct venue verification, complete street addresses, confirmed opening hours, and original photography before publication.",
     "images": [],
     "sources": [
       "https://panchkula.nic.in",
       "https://www.thirdwavecoffeeroasters.com"
     ],
     "lastUpdated": "2026-12-31",
-    "status": "published",
-    "indexable": true,
-    "isEditorialGuide": true
+    "status": "draft",
+    "indexable": false,
+    "isEditorialGuide": true,
+    "lastVerified": "pending-verification"
   },
   {
     "id": "kurukshetra-best-cafes",
@@ -612,15 +619,16 @@
         "lastVerified": "2026-12-31"
       }
     ],
-    "methodology": "Independent Kurukshetra cafés compiled from public sector and local commercial listings; verify current hours on Google Maps before travel.",
+    "methodology": "Draft editorial notes pending direct venue verification, complete street addresses, confirmed opening hours, and original photography before publication.",
     "images": [],
     "sources": [
       "https://kurukshetra.gov.in"
     ],
     "lastUpdated": "2026-12-31",
-    "status": "published",
-    "indexable": true,
-    "isEditorialGuide": true
+    "status": "draft",
+    "indexable": false,
+    "isEditorialGuide": true,
+    "lastVerified": "pending-verification"
   },
   {
     "id": "hisar-best-cafes",
@@ -682,15 +690,16 @@
         "lastVerified": "2026-12-31"
       }
     ],
-    "methodology": "Independent Hisar venues mapped across Red Square Market and PLA Complex; check Google Maps for current daily hours.",
+    "methodology": "Draft editorial notes pending direct venue verification, complete street addresses, confirmed opening hours, and original photography before publication.",
     "images": [],
     "sources": [
       "https://hisar.gov.in"
     ],
     "lastUpdated": "2026-12-31",
-    "status": "published",
-    "indexable": true,
-    "isEditorialGuide": true
+    "status": "draft",
+    "indexable": false,
+    "isEditorialGuide": true,
+    "lastVerified": "pending-verification"
   },
   {
     "id": "ambala-best-cafes",
@@ -744,15 +753,16 @@
         "lastVerified": "2026-12-31"
       }
     ],
-    "methodology": "Independent Ambala Cantt venues verified via local commercial records; verify current opening hours via Google Maps.",
+    "methodology": "Draft editorial notes pending direct venue verification, complete street addresses, confirmed opening hours, and original photography before publication.",
     "images": [],
     "sources": [
       "https://ambala.gov.in"
     ],
     "lastUpdated": "2026-12-31",
-    "status": "published",
-    "indexable": true,
-    "isEditorialGuide": true
+    "status": "draft",
+    "indexable": false,
+    "isEditorialGuide": true,
+    "lastVerified": "pending-verification"
   },
   {
     "id": "jaipur-best-cafes",
@@ -762,7 +772,10 @@
     "title": "A Coffee Lover's Guide to Jaipur (Editorial Blueprint)",
     "metaDescription": "Draft blueprint for a verified Jaipur café travel guide. Excluded from search indexing until factual café details and original photography are supplied.",
     "targetKeyword": "Cafe in Jaipur",
-    "secondaryKeywords": ["Best cafes in Jaipur", "Courtyard coffee shops Jaipur"],
+    "secondaryKeywords": [
+      "Best cafes in Jaipur",
+      "Courtyard coffee shops Jaipur"
+    ],
     "searchIntent": "Travel planning / editorial discovery",
     "city": "Jaipur",
     "district": "Jaipur",
@@ -792,7 +805,10 @@
     "title": "Best Café Experiences in Goa (Editorial Blueprint)",
     "metaDescription": "Draft editorial shell for a verified North & South Goa coffee guide. Noindex until factual listings and photos are verified.",
     "targetKeyword": "Best coffee shops in Goa",
-    "secondaryKeywords": ["Best cafes in Goa", "Slow coffee North Goa"],
+    "secondaryKeywords": [
+      "Best cafes in Goa",
+      "Slow coffee North Goa"
+    ],
     "searchIntent": "Travel planning / editorial discovery",
     "city": "North & South Goa",
     "district": "North Goa / South Goa",
@@ -822,7 +838,10 @@
     "title": "Coffee Shops Worth Discovering in Manali (Editorial Blueprint)",
     "metaDescription": "Draft blueprint for verified mountain cafés in Old Manali and Vashisht. Kept noindex until real business details and photography are verified.",
     "targetKeyword": "Best cafe in Manali",
-    "secondaryKeywords": ["Cafes with a view in Manali", "Old Manali coffee shops"],
+    "secondaryKeywords": [
+      "Cafes with a view in Manali",
+      "Old Manali coffee shops"
+    ],
     "searchIntent": "Travel planning / editorial discovery",
     "city": "Manali",
     "district": "Kullu",
