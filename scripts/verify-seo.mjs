@@ -155,8 +155,14 @@ async function main() {
   assert(Boolean(robotsTxt), "robots.txt is generated and readable");
   if (robotsTxt) {
     assert(
-      /Sitemap:\s*https:\/\/cafe-green-seven\.vercel\.app\/sitemap\.xml/i.test(robotsTxt),
-      "robots.txt declares live production sitemap URL"
+      robotsTxt.trim() ===
+        [
+          "User-agent: *",
+          "Allow: /",
+          "",
+          "Sitemap: https://cafe-green-seven.vercel.app/sitemap.xml",
+        ].join("\n"),
+      "robots.txt matches exact requested User-agent/Allow/Sitemap format"
     );
     assert(
       !/Disallow:\s*\/\s*$/m.test(robotsTxt),
